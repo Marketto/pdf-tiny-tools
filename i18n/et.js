@@ -334,5 +334,10 @@
   capKind: "Mida pildistad?",
   capKindPages: "Eraldi lehed",
   capKindPieces: "Tükid ühendamiseks",
-  capPiecesTip: "Pildista lehte tükkhaaval, üks teise järel, nii et igal fotol oleks järgmisega veidi ühist: ühendan need ise."
+  capPiecesTip: "Pildista lehte tükkhaaval, üks teise järel, nii et igal fotol oleks järgmisega veidi ühist: ühendan need ise.",
+  pzT: "Tükk {n} tehtud",
+  pzP: "Pildista järgmine tükk nii, et sellel oleks selle tükiga ühine osa. Kui oled valmis, panen kõik kokku.",
+  pzMore: "Veel",
+  pzEnd: "Valmis, ühenda",
+  pzWait: "Ühendamist ootavaid tükke: {n}"
 };

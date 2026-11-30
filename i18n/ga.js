@@ -334,5 +334,10 @@
   capKind: "Cad atá á sciobadh agat?",
   capKindPages: "Leathanaigh ar leith",
   capKindPieces: "Píosaí le ceangal",
-  capPiecesTip: "Sciob an leathanach ina phíosaí, ceann i ndiaidh a chéile, le cuid i gcoiteann idir gach grianghraf agus an chéad cheann eile: ceanglóidh mise iad."
+  capPiecesTip: "Sciob an leathanach ina phíosaí, ceann i ndiaidh a chéile, le cuid i gcoiteann idir gach grianghraf agus an chéad cheann eile: ceanglóidh mise iad.",
+  pzT: "Píosa {n} tógtha",
+  pzP: "Tóg grianghraf den chéad phíosa eile, le cuid i bpáirt leis an gceann seo. Nuair a bheidh tú réidh, cuirfidh mé le chéile iad go léir.",
+  pzMore: "Tuilleadh",
+  pzEnd: "Críochnaithe, ceangail",
+  pzWait: "Píosaí le ceangal: {n}"
 };

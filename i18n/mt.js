@@ -334,5 +334,10 @@
   capKind: "X'qed tieħu ritratt?",
   capKindPages: "Paġni separati",
   capKindPieces: "Biċċiet biex jingħaqdu",
-  capPiecesTip: "Ħu ritratt tal-folja biċċa biċċa, waħda wara l-oħra, b'parti komuni bejn kull ritratt u l-ieħor: ngħaqqadhom jien."
+  capPiecesTip: "Ħu ritratt tal-folja biċċa biċċa, waħda wara l-oħra, b'parti komuni bejn kull ritratt u l-ieħor: ngħaqqadhom jien.",
+  pzT: "Biċċa {n} meħuda",
+  pzP: "Ħu ritratt tal-biċċa li jmiss, b'parti komuni ma' din. Meta tlesti, ngħaqqadhom kollha flimkien.",
+  pzMore: "Oħra",
+  pzEnd: "Lest, għaqqad",
+  pzWait: "Biċċiet li jridu jingħaqdu: {n}"
 };

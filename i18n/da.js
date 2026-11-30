@@ -334,5 +334,10 @@
   capKind: "Hvad knipser du?",
   capKindPages: "Separate sider",
   capKindPieces: "Stykker at sætte sammen",
-  capPiecesTip: "Knips arket stykke for stykke, ét ad gangen, så hvert billede overlapper lidt med det næste: jeg sætter dem sammen."
+  capPiecesTip: "Knips arket stykke for stykke, ét ad gangen, så hvert billede overlapper lidt med det næste: jeg sætter dem sammen.",
+  pzT: "Stykke {n} taget",
+  pzP: "Tag det næste stykke med et overlap til dette. Når du er færdig, sætter jeg dem alle sammen.",
+  pzMore: "Flere",
+  pzEnd: "Færdig, sæt sammen",
+  pzWait: "Stykker der venter på at blive sat sammen: {n}"
 };

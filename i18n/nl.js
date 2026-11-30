@@ -334,5 +334,10 @@
   capKind: "Wat fotografeer je?",
   capKindPages: "Losse pagina's",
   capKindPieces: "Stukken samenvoegen",
-  capPiecesTip: "Fotografeer het vel in stukken, het ene na het andere, met telkens een stukje overlap met de volgende foto: ik voeg ze samen."
+  capPiecesTip: "Fotografeer het vel in stukken, het ene na het andere, met telkens een stukje overlap met de volgende foto: ik voeg ze samen.",
+  pzT: "Stuk {n} gemaakt",
+  pzP: "Fotografeer het volgende stuk, met een deel dat overlapt met dit. Als je klaar bent, voeg ik ze allemaal samen.",
+  pzMore: "Nog een",
+  pzEnd: "Klaar, samenvoegen",
+  pzWait: "Stukken om samen te voegen: {n}"
 };

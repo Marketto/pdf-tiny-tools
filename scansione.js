@@ -976,6 +976,32 @@ async function versoLeggibile(cv,a,b,prima){
     return best;
   }catch(e){return prima}
 }
+/* R-SCN-44: verso e inclinazione di un foglio unito (pezzi di scontrino: l'OSD da solo sbaglia spesso il verso). Su un
+   ritaglio quadrato centrale l'OSD propone l'asse; una lettura vera nei due versi di quell'asse (o nei quattro, se l'OSD non
+   risponde) decide. Restituisce {deg, skew, script} come autoOrient */
+async function versoLetto(cv){
+  var s=Math.min(cv.width,cv.height),k=Math.min(1,CFG.scan.sideReadW/s),c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(s*k));c.height=c.width;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);
+  g.drawImage(cv,(cv.width-s)/2,(cv.height-s)/2,s,s,0,0,c.width,c.height);
+  var cand=[0,180,90,270],script=null,deg=0;
+  if(!ocrBad){
+    try{var w=await ocrWorker();ocrTouch();var r=(await w.detect(c)).data;
+      if(r&&r.orientation_degrees!=null&&r.orientation_confidence>=.5){var od=r.orientation_degrees;cand=[od,(od+180)%360]}
+      if(r&&r.script_confidence>=1)script=r.script}catch(e){}
+    try{
+      var wr=await ocrRecWorker(recLang||"eng"),bc=-1;
+      for(var d of cand){
+        var q=turnCanvas(c,d,0),h0=Math.round(q.height*.3),hh=Math.round(q.height*.4),b=document.createElement("canvas");b.width=q.width;b.height=hh;
+        b.getContext("2d").drawImage(q,0,h0,q.width,hh,0,0,q.width,hh);if(q!==c)q.width=q.height=0;
+        var rr=(await wr.recognize(b)).data,conf=rr&&rr.confidence||0;b.width=b.height=0;
+        if(conf>bc){bc=conf;deg=d}
+      }
+    }catch(e){deg=cand[0]===0||cand.length>2?0:cand[0]}
+  }
+  /* inclinazione sul ritaglio centrale: sul foglio intero, lungo e stretto, le righe rimpicciolite non si vedono */
+  var t=turnCanvas(c,deg,0),skew=-findSkew(t);if(t!==c)t.width=t.height=0;c.width=c.height=0;
+  return {deg:deg,skew:skew,script:script};
+}
 var recP=null,recLang="",recSeen={};
 async function ocrRecWorker(code,onNew){
   var base=url("vendor/tesseract/");
@@ -1445,7 +1471,7 @@ async function costruisci(p,style,hooks){
     if(!ocrP&&!ocrBad&&hooks.ocrLoad)hooks.ocrLoad();
     /* l'orientamento è facoltativo: se Tesseract non risponde (schermo spento, motore chiuso) si va avanti dritti (R-SCN-39) */
     var tmo,late=new Promise(function(res){tmo=setTimeout(function(){ocrFree();res({deg:0,script:null,late:true})},CFG.scan.orientMs||25000)});
-    p.auto=await Promise.race([autoOrient(cv),late]);clearTimeout(tmo);
+    p.auto=await Promise.race([p.merged?versoLetto(cv):autoOrient(cv),late]);clearTimeout(tmo);
   }
   /* pieghe (R-SCN-27): la mappa si calcola una volta per pagina (finché non cambiano i bordi); distesa, le righe sono già dritte
      e l'inclinazione fine (R-SCN-21) non serve più */
@@ -1538,28 +1564,39 @@ function uniRansac(M){
 function uniComp(A,B){return {c:A.c*B.c-A.s*B.s,s:A.s*B.c+A.c*B.s,tx:A.c*B.tx-A.s*B.ty+A.tx,ty:A.s*B.tx+A.c*B.ty+A.ty}}
 function uniInv(T){var d=T.c*T.c+T.s*T.s,c=T.c/d,s=-T.s/d;return {c:c,s:s,tx:-(c*T.tx-s*T.ty),ty:-(s*T.tx+c*T.ty)}}
 function uniBox(w,h,T){var b=[1e9,1e9,-1e9,-1e9];[[0,0],[w,0],[0,h],[w,h]].forEach(function(p){var x=T.c*p[0]-T.s*p[1]+T.tx,y=T.s*p[0]+T.c*p[1]+T.ty;b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)});return b}
-function uniTurn(cv){var c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;var g=c.getContext("2d");g.translate(c.width,c.height);g.rotate(Math.PI);g.drawImage(cv,0,0);return c}
-/* posa dei pezzi: lati tra tutte le coppie (secondo pezzo dritto o girato), albero di peso massimo */
+/* pezzo girato di q quarti di giro in senso orario, e la similitudine che porta un punto del pezzo dritto in quello girato */
+function uniGiro(cv,q){var c=document.createElement("canvas"),W=cv.width,H=cv.height;c.width=q%2?H:W;c.height=q%2?W:H;var g=c.getContext("2d");
+  g.translate(q===1||q===2?c.width:0,q===2||q===3?c.height:0);g.rotate(q*Math.PI/2);g.drawImage(cv,0,0);return c}
+function uniGiroT(W,H,q){return [{c:1,s:0,tx:0,ty:0},{c:0,s:1,tx:H,ty:0},{c:-1,s:0,tx:W,ty:H},{c:0,s:-1,tx:0,ty:W}][q]}
+/* posa dei pezzi: lati tra tutte le coppie (secondo pezzo nei quattro quarti di giro, R-SCN-44), albero di peso massimo.
+   Si prova prima dritto, poi capovolto, poi di lato; ci si ferma appena un verso è sicuro */
 function uniPosa(cvs,onStep){
-  var U=CFG.scan.unisci,n=cvs.length,F=[],FR=[],E=[],a,b;
-  for(a=0;a<n;a++){F.push(uniFeats(cvs[a]));var rc=uniTurn(cvs[a]);FR.push(uniFeats(rc));rc.width=rc.height=0;if(onStep)onStep(a+1,n)}
+  var U=CFG.scan.unisci,n=cvs.length,F=[],E=[],a,b;
+  for(a=0;a<n;a++){F.push([uniFeats(cvs[a])]);if(onStep)onStep(a+1,n)}
+  function feat(i,q){if(!F[i][q]){var rc=uniGiro(cvs[i],q);F[i][q]=uniFeats(rc);rc.width=rc.height=0}return F[i][q]}
   function full(r,ka,kb){var T=r.T;return {c:T.c*kb/ka,s:T.s*kb/ka,tx:T.tx/ka,ty:T.ty/ka}}
-  for(a=0;a<n;a++)for(b=a+1;b<n;b++){
-    var r0=uniRansac(uniMatch(F[a],F[b])),r1=uniRansac(uniMatch(F[a],FR[b])),r=r0,fl=false;
-    if(r1&&(!r0||r1.n>r0.n)){r=r1;fl=true}
-    if(r&&r.n>=U.minIn)E.push({a:a,b:b,n:r.n,flip:fl,T:full(r,F[a].k,F[b].k)});
+  /* prima dritto e capovolto per tutte le coppie; di lato (quarti di giro) solo per i pezzi rimasti senza lati: un pezzo di
+     lato non trova lati per sbaglio, perché RANSAC accetta solo rotazioni piccole */
+  function pair(a,b,qs){
+    var r=null,qb=0;
+    for(var q of qs){var rq=uniRansac(uniMatch(F[a][0],feat(b,q)));if(rq&&(!r||rq.n>r.n)){r=rq;qb=q}if(r&&r.n>=U.sicura)break}
+    if(r&&r.n>=U.minIn)E.push({a:a,b:b,n:r.n,q:qb,T:full(r,F[a][0].k,feat(b,qb).k)});
   }
+  for(a=0;a<n;a++)for(b=a+1;b<n;b++)pair(a,b,[0,2]);
+  var solo=[];for(a=0;a<n;a++)if(!E.some(function(e){return e.a===a||e.b===a}))solo.push(a);
+  if(solo.length&&solo.length<n)solo.forEach(function(s){for(a=0;a<n;a++)if(a!==s&&solo.indexOf(a)<0)pair(a,s,[1,3])});
+  else if(solo.length)for(a=0;a<n;a++)for(b=a+1;b<n;b++)pair(a,b,[1,3]);
   E.sort(function(x,y){return y.n-x.n});
   var deg=new Array(n).fill(0);E.forEach(function(e){deg[e.a]+=e.n;deg[e.b]+=e.n});
   var root=deg.indexOf(Math.max.apply(null,deg)),pose=new Array(n).fill(null);
   pose[root]={c:1,s:0,tx:0,ty:0};
-  /* ogni posa porta il pezzo com'è (dritto) nel foglio; un pezzo capovolto ha una posa girata di 180° */
-  E.forEach(function(e){var W=cvs[e.b].width,H=cvs[e.b].height;e.Td=e.flip?uniComp(e.T,{c:-1,s:0,tx:W,ty:H}):e.T});
+  /* ogni posa porta il pezzo com'è (dritto) nel foglio; un pezzo girato ha una posa girata */
+  E.forEach(function(e){e.Td=e.q?uniComp(e.T,uniGiroT(cvs[e.b].width,cvs[e.b].height,e.q)):e.T});
   for(var grow=true;grow;){grow=false;
     for(var i=0;i<E.length;i++){var e=E[i];
       if(pose[e.a]&&!pose[e.b]){pose[e.b]=uniComp(pose[e.a],e.Td);grow=true;break}
       if(pose[e.b]&&!pose[e.a]){pose[e.a]=uniComp(pose[e.b],uniInv(e.Td));grow=true;break}}}
-  var flip=pose.map(function(T){return !!T&&T.c<0});
+  var flip=pose.map(function(T){return !!T&&Math.abs(Math.atan2(T.s,T.c))>Math.PI/4});
   return {pose:pose,flip:flip,lati:E.map(function(e){return {a:e.a,b:e.b,n:e.n}}),root:root};
 }
 /* composizione: in fila (fasce e giunte) o a griglia (ogni punto dal pezzo in cui è più lontano dal bordo) */
@@ -1631,6 +1668,12 @@ function unisciProva(cvs){
   var B=ps.pose.map(function(T,i){return uniBox(cvs[i].width,cvs[i].height,T)}),u=[1e9,1e9,-1e9,-1e9],mw=0,mh=0;
   B.forEach(function(b){u=[Math.min(u[0],b[0]),Math.min(u[1],b[1]),Math.max(u[2],b[2]),Math.max(u[3],b[3])];mw=Math.max(mw,b[2]-b[0]);mh=Math.max(mh,b[3]-b[1])});
   return Math.max((u[2]-u[0])/mw,(u[3]-u[1])/mh)>1.15;
+}
+/* gira tutto il foglio unito di g gradi in senso orario (verso e inclinazione trovati con versoLetto, R-SCN-44) e ricompone */
+function uniGira(st,g){
+  if(!g)return null;var a=g*Math.PI/180,R={c:Math.cos(a),s:Math.sin(a),tx:0,ty:0};
+  st.pose=st.pose.map(function(T){return T?uniComp(R,T):T});
+  var r=uniComponi(st.cvs,st);r.stato=st;return r;
 }
 /* sposta di d (frazione della lunghezza media dei pezzi, segno = verso) i pezzi dopo la giunta g e ricompone */
 function uniSposta(st,giunta,d){
@@ -1767,7 +1810,7 @@ var S={
   version:"dev",
   setPerf:function(on){PERF=!!on},
   ocrState:function(){return {started:!!ocrP,bad:ocrBad}},
-  unisci:unisci,uniSposta:uniSposta,unisciProva:unisciProva,_uni:{sim2:uniSim2,fit:uniFit,ransac:uniRansac,comp:uniComp,inv:uniInv,ham:uniHam},
+  unisci:unisci,uniSposta:uniSposta,unisciProva:unisciProva,uniGira:uniGira,versoLetto:versoLetto,_uni:{giroT:uniGiroT,sim2:uniSim2,fit:uniFit,ransac:uniRansac,comp:uniComp,inv:uniInv,ham:uniHam},
   pagina:pagina,testo:testo,costruisci:costruisci,quadSane:quadSane,parole:parole,perOcr:perOcr,luceUniforme:luceUniforme,luceIrregolare:luceIrregolare,fasceInclinate:fasceInclinate,tsvParole:tsvParole,
   dist:dist,
   homography:homography,

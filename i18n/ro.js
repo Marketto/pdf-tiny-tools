@@ -334,5 +334,10 @@
   capKind: "Ce pozezi?",
   capKindPages: "Pagini separate",
   capKindPieces: "Bucăți de unit",
-  capPiecesTip: "Pozează foaia pe bucăți, una după alta, cu o porțiune comună între fiecare poză și următoarea: le unesc eu."
+  capPiecesTip: "Pozează foaia pe bucăți, una după alta, cu o porțiune comună între fiecare poză și următoarea: le unesc eu.",
+  pzT: "Bucata {n} făcută",
+  pzP: "Fotografiază bucata următoare, cu o parte comună cu aceasta. Când termini, le unesc pe toate.",
+  pzMore: "Încă una",
+  pzEnd: "Gata, unește",
+  pzWait: "Bucăți de unit: {n}"
 };

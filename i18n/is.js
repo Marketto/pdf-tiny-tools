@@ -334,5 +334,10 @@
   capKind: "Hvað ertu að mynda?",
   capKindPages: "Stakar síður",
   capKindPieces: "Bútar til að skeyta saman",
-  capPiecesTip: "Myndaðu blaðið í bútum, einn í einu, þannig að hver mynd skarist aðeins við þá næstu: ég skeyti þá saman."
+  capPiecesTip: "Myndaðu blaðið í bútum, einn í einu, þannig að hver mynd skarist aðeins við þá næstu: ég skeyti þá saman.",
+  pzT: "Hluti {n} tekinn",
+  pzP: "Taktu mynd af næsta hluta, með smá skörun við þennan. Þegar þú ert búin(n) set ég þá alla saman.",
+  pzMore: "Fleiri",
+  pzEnd: "Búið, sameina",
+  pzWait: "Hlutar sem bíða sameiningar: {n}"
 };

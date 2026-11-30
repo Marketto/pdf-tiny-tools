@@ -334,5 +334,10 @@
   capKind: "Vad fotar du?",
   capKindPages: "Separata sidor",
   capKindPieces: "Bitar att foga ihop",
-  capPiecesTip: "Fota papperet bit för bit, en i taget, så att varje bild överlappar lite med nästa: jag fogar ihop dem."
+  capPiecesTip: "Fota papperet bit för bit, en i taget, så att varje bild överlappar lite med nästa: jag fogar ihop dem.",
+  pzT: "Bit {n} tagen",
+  pzP: "Fota nästa bit med en del gemensam med den här. När du är klar sätter jag ihop alla.",
+  pzMore: "En till",
+  pzEnd: "Klar, sätt ihop",
+  pzWait: "Bitar att sätta ihop: {n}"
 };

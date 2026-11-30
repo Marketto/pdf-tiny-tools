@@ -334,5 +334,10 @@
   capKind: "Apa yang Anda foto?",
   capKindPages: "Halaman terpisah",
   capKindPieces: "Potongan untuk digabung",
-  capPiecesTip: "Foto lembarannya per potongan, satu per satu, dengan bagian yang sama di antara tiap foto dan foto berikutnya: biar saya yang menggabungkan."
+  capPiecesTip: "Foto lembarannya per potongan, satu per satu, dengan bagian yang sama di antara tiap foto dan foto berikutnya: biar saya yang menggabungkan.",
+  pzT: "Bagian {n} diambil",
+  pzP: "Foto bagian berikutnya, dengan sedikit bagian yang sama dengan ini. Setelah selesai, aku gabungkan semuanya.",
+  pzMore: "Lagi",
+  pzEnd: "Selesai, gabungkan",
+  pzWait: "Bagian yang menunggu digabung: {n}"
 };

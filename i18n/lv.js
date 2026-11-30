@@ -334,5 +334,10 @@
   capKind: "Ko fotografē?",
   capKindPages: "Atsevišķas lapas",
   capKindPieces: "Gabali apvienošanai",
-  capPiecesTip: "Fotografē lapu pa gabaliem, vienu pēc otra, lai katrs foto nedaudz pārklātos ar nākamo: apvienošu tos es."
+  capPiecesTip: "Fotografē lapu pa gabaliem, vienu pēc otra, lai katrs foto nedaudz pārklātos ar nākamo: apvienošu tos es.",
+  pzT: "Gabals {n} uzņemts",
+  pzP: "Nofotografē nākamo gabalu ar kopīgu daļu ar šo. Kad būsi beidzis, es tos visus savienošu.",
+  pzMore: "Vēl",
+  pzEnd: "Gatavs, savienot",
+  pzWait: "Gabali savienošanai: {n}"
 };

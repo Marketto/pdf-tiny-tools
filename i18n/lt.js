@@ -334,5 +334,10 @@
   capKind: "Ką fotografuoji?",
   capKindPages: "Atskiri puslapiai",
   capKindPieces: "Gabalai sujungimui",
-  capPiecesTip: "Fotografuok lapą gabalais, vieną po kito, kad kiekviena nuotrauka šiek tiek persidengtų su kita: sujungsiu juos aš."
+  capPiecesTip: "Fotografuok lapą gabalais, vieną po kito, kad kiekviena nuotrauka šiek tiek persidengtų su kita: sujungsiu juos aš.",
+  pzT: "Dalis {n} nufotografuota",
+  pzP: "Nufotografuok kitą dalį, kad ji šiek tiek sutaptų su šia. Kai baigsi, sujungsiu visas.",
+  pzMore: "Dar",
+  pzEnd: "Baigta, sujungti",
+  pzWait: "Dalys, laukiančios sujungimo: {n}"
 };

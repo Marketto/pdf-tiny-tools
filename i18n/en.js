@@ -334,5 +334,10 @@
   capKind: "What are you shooting?",
   capKindPages: "Separate pages",
   capKindPieces: "Pieces to join",
-  capPiecesTip: "Shoot the sheet in pieces, one after the other, with a bit in common between each photo and the next: I'll join them."
+  capPiecesTip: "Shoot the sheet in pieces, one after the other, with a bit in common between each photo and the next: I'll join them.",
+  pzT: "Piece {n} taken",
+  pzP: "Shoot the next piece, with a bit in common with this one. When you're done I'll join them all together.",
+  pzMore: "More",
+  pzEnd: "Done, join",
+  pzWait: "Pieces waiting to be joined: {n}"
 };

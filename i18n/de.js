@@ -334,5 +334,10 @@
   capKind: "Was fotografierst du?",
   capKindPages: "Einzelne Seiten",
   capKindPieces: "Teile zum Zusammenfügen",
-  capPiecesTip: "Fotografiere das Blatt in Teilen, eins nach dem anderen, und lass jedes Foto ein Stück mit dem nächsten überlappen: Ich füge sie zusammen."
+  capPiecesTip: "Fotografiere das Blatt in Teilen, eins nach dem anderen, und lass jedes Foto ein Stück mit dem nächsten überlappen: Ich füge sie zusammen.",
+  pzT: "Teil {n} aufgenommen",
+  pzP: "Fotografiere das nächste Teil mit einem gemeinsamen Stück zu diesem. Wenn du fertig bist, setze ich alle zusammen.",
+  pzMore: "Noch eins",
+  pzEnd: "Fertig, zusammensetzen",
+  pzWait: "Teile zum Zusammensetzen: {n}"
 };

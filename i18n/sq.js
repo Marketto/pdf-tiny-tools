@@ -334,5 +334,10 @@
   capKind: "Çfarë po fotografon?",
   capKindPages: "Faqe më vete",
   capKindPieces: "Copa për t'u bashkuar",
-  capPiecesTip: "Fotografo fletën copë-copë, njërën pas tjetrës, me një pjesë të përbashkët mes çdo fotoje dhe tjetrës: i bashkoj unë."
+  capPiecesTip: "Fotografo fletën copë-copë, njërën pas tjetrës, me një pjesë të përbashkët mes çdo fotoje dhe tjetrës: i bashkoj unë.",
+  pzT: "Pjesa {n} u bë",
+  pzP: "Fotografo pjesën tjetër, me një pjesë të përbashkët me këtë. Kur të mbarosh, i bashkoj të gjitha.",
+  pzMore: "Edhe një",
+  pzEnd: "Mbarova, bashko",
+  pzWait: "Pjesë për t'u bashkuar: {n}"
 };

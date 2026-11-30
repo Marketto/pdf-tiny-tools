@@ -334,5 +334,10 @@
   capKind: "Mitä kuvaat?",
   capKindPages: "Erilliset sivut",
   capKindPieces: "Yhdistettävät palat",
-  capPiecesTip: "Kuvaa paperi paloina, yksi kerrallaan, niin että jokaisessa kuvassa on vähän samaa kuin seuraavassa: minä yhdistän ne."
+  capPiecesTip: "Kuvaa paperi paloina, yksi kerrallaan, niin että jokaisessa kuvassa on vähän samaa kuin seuraavassa: minä yhdistän ne.",
+  pzT: "Pala {n} otettu",
+  pzP: "Kuvaa seuraava pala niin, että siinä on vähän yhteistä tämän kanssa. Kun olet valmis, yhdistän ne kaikki.",
+  pzMore: "Lisää",
+  pzEnd: "Valmis, yhdistä",
+  pzWait: "Yhdistettäviä paloja: {n}"
 };

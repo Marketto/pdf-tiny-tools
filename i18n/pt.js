@@ -334,5 +334,10 @@
   capKind: "O que você vai fotografar?",
   capKindPages: "Páginas separadas",
   capKindPieces: "Pedaços para juntar",
-  capPiecesTip: "Fotografe a folha em pedaços, um depois do outro, com um trecho em comum entre cada foto e a seguinte: eu junto tudo."
+  capPiecesTip: "Fotografe a folha em pedaços, um depois do outro, com um trecho em comum entre cada foto e a seguinte: eu junto tudo.",
+  pzT: "Pedaço {n} tirado",
+  pzP: "Fotografa o pedaço seguinte, com uma parte em comum com este. Quando acabares, junto-os todos.",
+  pzMore: "Mais",
+  pzEnd: "Pronto, juntar",
+  pzWait: "Pedaços por juntar: {n}"
 };

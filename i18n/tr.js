@@ -334,5 +334,10 @@
   capKind: "Neyi çekiyorsun?",
   capKindPages: "Ayrı sayfalar",
   capKindPieces: "Birleştirilecek parçalar",
-  capPiecesTip: "Kâğıdı parça parça, birbiri ardına çek; her fotoğraf bir sonrakiyle biraz örtüşsün: birleştirmeyi ben yaparım."
+  capPiecesTip: "Kâğıdı parça parça, birbiri ardına çek; her fotoğraf bir sonrakiyle biraz örtüşsün: birleştirmeyi ben yaparım.",
+  pzT: "{n}. parça çekildi",
+  pzP: "Sonraki parçayı bununla biraz çakışacak şekilde çek. Bitirince hepsini birleştiririm.",
+  pzMore: "Devam",
+  pzEnd: "Bitti, birleştir",
+  pzWait: "Birleştirilecek parçalar: {n}"
 };

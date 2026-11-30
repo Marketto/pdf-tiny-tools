@@ -334,5 +334,10 @@
   capKind: "Cosa fotografi?",
   capKindPages: "Pagine separate",
   capKindPieces: "Pezzi da unire",
-  capPiecesTip: "Fotografa il foglio a pezzi, uno dopo l'altro, con un tratto in comune tra una foto e la successiva: li unisco io."
+  capPiecesTip: "Fotografa il foglio a pezzi, uno dopo l'altro, con un tratto in comune tra una foto e la successiva: li unisco io.",
+  pzT: "Pezzo {n} preso",
+  pzP: "Scatta il pezzo dopo, con un tratto in comune con questo. Quando hai finito li unisco tutti insieme.",
+  pzMore: "Ancora",
+  pzEnd: "Fine, unisci",
+  pzWait: "Pezzi scattati da unire: {n}"
 };

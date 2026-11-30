@@ -334,5 +334,10 @@
   capKind: "Que photographiez-vous ?",
   capKindPages: "Pages séparées",
   capKindPieces: "Morceaux à assembler",
-  capPiecesTip: "Photographiez la feuille morceau par morceau, l'un après l'autre, avec une partie en commun entre chaque photo et la suivante : je m'occupe de les assembler."
+  capPiecesTip: "Photographiez la feuille morceau par morceau, l'un après l'autre, avec une partie en commun entre chaque photo et la suivante : je m'occupe de les assembler.",
+  pzT: "Morceau {n} pris",
+  pzP: "Photographie le morceau suivant, avec une partie en commun avec celui-ci. Quand tu as fini, je les assemble tous.",
+  pzMore: "Encore",
+  pzEnd: "Fini, assembler",
+  pzWait: "Morceaux à assembler : {n}"
 };

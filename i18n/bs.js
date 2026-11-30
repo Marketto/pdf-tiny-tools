@@ -334,5 +334,10 @@
   capKind: "Šta slikaš?",
   capKindPages: "Zasebne stranice",
   capKindPieces: "Dijelovi za spajanje",
-  capPiecesTip: "Slikaj list u dijelovima, jedan za drugim, tako da se svaka slika malo preklapa sa sljedećom: ja ću ih spojiti."
+  capPiecesTip: "Slikaj list u dijelovima, jedan za drugim, tako da se svaka slika malo preklapa sa sljedećom: ja ću ih spojiti.",
+  pzT: "Komad {n} snimljen",
+  pzP: "Snimi sljedeći komad tako da ima zajednički dio s ovim. Kad završiš, sve ću ih spojiti.",
+  pzMore: "Još",
+  pzEnd: "Gotovo, spoji",
+  pzWait: "Komadi za spajanje: {n}"
 };

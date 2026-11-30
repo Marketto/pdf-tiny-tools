@@ -334,5 +334,10 @@
   capKind: "Čo fotíš?",
   capKindPages: "Samostatné strany",
   capKindPieces: "Kúsky na spojenie",
-  capPiecesTip: "Odfoť papier po kúskoch, jeden po druhom, aby sa každá fotka s ďalšou kúsok prekrývala: spojím ich ja."
+  capPiecesTip: "Odfoť papier po kúskoch, jeden po druhom, aby sa každá fotka s ďalšou kúsok prekrývala: spojím ich ja.",
+  pzT: "Kus {n} odfotený",
+  pzP: "Odfoť ďalší kus tak, aby mal s týmto spoločnú časť. Keď skončíš, spojím ich všetky.",
+  pzMore: "Ďalší",
+  pzEnd: "Hotovo, spojiť",
+  pzWait: "Kusy na spojenie: {n}"
 };

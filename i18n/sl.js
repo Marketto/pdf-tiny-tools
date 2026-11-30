@@ -334,5 +334,10 @@
   capKind: "Kaj fotografiraš?",
   capKindPages: "Ločene strani",
   capKindPieces: "Kosi za združitev",
-  capPiecesTip: "Fotografiraj list po kosih, enega za drugim, tako da se vsaka fotografija malo prekriva z naslednjo: združim jih jaz."
+  capPiecesTip: "Fotografiraj list po kosih, enega za drugim, tako da se vsaka fotografija malo prekriva z naslednjo: združim jih jaz.",
+  pzT: "Kos {n} posnet",
+  pzP: "Fotografiraj naslednji kos, ki naj ima nekaj skupnega s tem. Ko končaš, jih vse združim.",
+  pzMore: "Še",
+  pzEnd: "Končano, združi",
+  pzWait: "Kosi za združitev: {n}"
 };

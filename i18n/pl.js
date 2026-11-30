@@ -334,5 +334,10 @@
   capKind: "Co fotografujesz?",
   capKindPages: "Osobne strony",
   capKindPieces: "Kawałki do połączenia",
-  capPiecesTip: "Fotografuj kartkę po kawałku, jeden po drugim, tak żeby każde zdjęcie trochę zachodziło na następne: a ja je połączę."
+  capPiecesTip: "Fotografuj kartkę po kawałku, jeden po drugim, tak żeby każde zdjęcie trochę zachodziło na następne: a ja je połączę.",
+  pzT: "Kawałek {n} zrobiony",
+  pzP: "Zrób zdjęcie następnego kawałka, tak by miał wspólny fragment z tym. Gdy skończysz, połączę wszystkie.",
+  pzMore: "Jeszcze",
+  pzEnd: "Gotowe, połącz",
+  pzWait: "Kawałki do połączenia: {n}"
 };

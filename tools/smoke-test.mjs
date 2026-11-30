@@ -992,6 +992,41 @@ for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"
   check(errors.length === 0, `Unisci: nessun errore${errors.length ? " → " + errors.join("; ") : ""}`);
   await ctx.close();
 }
+// --- Pezzi da unire (R-SCN-44): gli scatti si mettono da parte («Ancora» / «Fine, unisci»), un pezzo è di lato, uno capovolto
+{
+  const ctx = await browser.newContext({ locale: "it-IT", viewport: { width: 400, height: 860 } });
+  await ctx.addInitScript(() => { try { localStorage.setItem("capJoin", "1"); } catch (e) {} });
+  const page = await ctx.newPage(); const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(url); await page.waitForTimeout(600);
+  const parts = await page.evaluate(async () => {
+    const W = 700, H = 2600, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+    g.fillStyle = "#fbfaf6"; g.fillRect(0, 0, W, H); g.fillStyle = "#222"; let s = 23; const r = () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+    for (let y = 60; y < H - 60; y += 34) { g.font = `${18 + Math.floor(r() * 6)}px monospace`; let t = ""; const n = 6 + Math.floor(r() * 14); for (let i = 0; i < n; i++) t += "ABCDEFGHKLMNPRSTUVZ0123456789"[Math.floor(r() * 29)]; g.fillText(t, 50 + r() * 40, y); g.fillText((r() * 99).toFixed(2), W - 150, y); }
+    for (let i = 0; i < 25; i++) { g.strokeStyle = "#555"; g.lineWidth = 2; g.strokeRect(r() * (W - 80), r() * (H - 80), 20 + r() * 60, 10 + r() * 40); }
+    const cut = (y0, y1, q) => { const w = W + 80, h = y1 - y0 + 80, p = document.createElement("canvas"); p.width = q % 2 ? h : w; p.height = q % 2 ? w : h; const x = p.getContext("2d"); x.fillStyle = "#3b3f46"; x.fillRect(0, 0, p.width, p.height);
+      x.translate(p.width / 2, p.height / 2); x.rotate(q * Math.PI / 2); x.drawImage(c, 0, y0, W, y1 - y0, 40 - w / 2, 40 - h / 2, W, y1 - y0); return p.toDataURL("image/jpeg", 0.92).split(",")[1]; };
+    return [cut(0, 1100, 0), cut(800, 1900, 1), cut(1600, 2600, 2)];
+  });
+  await page.click("#actBtn"); await page.waitForTimeout(800);
+  const sheet = [];
+  for (let i = 0; i < 3; i++) {
+    await page.setInputFiles("#camInput", { name: `pezzo${i + 1}.jpg`, mimeType: "image/jpeg", buffer: Buffer.from(parts[i], "base64") });
+    for (let k = 0; k < 40 && (await page.evaluate(() => document.getElementById("modal").hidden)); k++) await page.waitForTimeout(150);
+    sheet.push(await page.evaluate(() => ({ open: !document.getElementById("modal").hidden, title: document.getElementById("modalTitle").textContent, imgs: document.querySelectorAll("#modalBody .pzStrip img").length, btns: [...document.querySelectorAll("#modalBtns .btn")].map((b) => b.textContent), pages: window.__cap ? __cap.pages.length : document.querySelectorAll("#capture .thumb").length, loader: !document.getElementById("loader").hidden })));
+    if (i < 2) { page.once("filechooser", () => {}); await page.click("#modalBtns .btn >> text=Ancora"); await page.waitForTimeout(200); }
+  }
+  check(sheet.every((x, i) => x.open && x.title.includes(String(i + 1)) && x.imgs === i + 1 && x.btns.length === 2 && x.pages === 0 && !x.loader), `Pezzi: dopo ogni scatto solo «Ancora» o «Fine», senza elaborare (${JSON.stringify(sheet.map((x) => x.title + "/" + x.imgs))})`);
+  await page.click("#modalBtns .btn.go");
+  for (let i = 0; i < 200 && (await page.evaluate(() => document.getElementById("unione").hidden)); i++) await page.waitForTimeout(500);
+  const pz = await page.evaluate(() => { const cv = document.querySelector("#uniBox canvas"); return { open: !document.getElementById("unione").hidden, w: cv && cv.width, h: cv && cv.height, title: document.getElementById("uniTitle").textContent }; });
+  check(pz.open && /3/.test(pz.title) && pz.h > pz.w * 3 && pz.h < 2600 * 1.25, `Pezzi: «Fine» unisce tutto insieme, anche il pezzo di lato e quello capovolto (${pz.w}×${pz.h}, «${pz.title}»)`);
+  await page.click("#uniDone");
+  for (let i = 0; i < 200 && (await page.evaluate(() => document.querySelectorAll("#capture .thumb").length !== 1 || !document.getElementById("loader").hidden)); i++) await page.waitForTimeout(500);
+  check(await page.evaluate(() => document.querySelectorAll("#capture .thumb").length === 1), "Pezzi: alla fine una pagina sola");
+  check(errors.length === 0, `Pezzi: nessun errore${errors.length ? " → " + errors.join("; ") : ""}`);
+  await ctx.close();
+}
 // --- Scegliere dove salvare dove manca «Salva con nome» (R-SAV-09): finestra, condivisione o download
 {
   const ctx = await browser.newContext({ locale: "it-IT", viewport: { width: 400, height: 860 }, acceptDownloads: true });

@@ -334,5 +334,10 @@
   capKind: "Mit fotózol?",
   capKindPages: "Külön oldalak",
   capKindPieces: "Összefűzendő darabok",
-  capPiecesTip: "Fotózd le a lapot darabonként, egymás után, úgy, hogy minden kép kicsit átfedjen a következővel: az összefűzést bízd rám."
+  capPiecesTip: "Fotózd le a lapot darabonként, egymás után, úgy, hogy minden kép kicsit átfedjen a következővel: az összefűzést bízd rám.",
+  pzT: "{n}. darab kész",
+  pzP: "Fotózd le a következő darabot úgy, hogy legyen közös része ezzel. Ha végeztél, mindet összeillesztem.",
+  pzMore: "Még",
+  pzEnd: "Kész, összeillesztés",
+  pzWait: "Összeillesztésre váró darabok: {n}"
 };

@@ -105,3 +105,15 @@ test("Unisci: RANSAC trova lo spostamento giusto tra molti accoppiamenti sbaglia
 test("Unisci: distanza di Hamming tra descrittori", () => {
   assert.equal(SC._uni.ham(new Uint32Array([0xff, 0]), new Uint32Array([0x0f, 1])), 5);
 });
+
+test("Unisci: quarti di giro di un pezzo (R-SCN-44), gli angoli finiscono negli angoli", () => {
+  const W = 300, H = 800, ap = (T, p) => [T.c * p[0] - T.s * p[1] + T.tx, T.s * p[0] + T.c * p[1] + T.ty];
+  const dim = [[W, H], [H, W], [W, H], [H, W]];
+  for (let q = 0; q < 4; q++) {
+    const T = SC._uni.giroT(W, H, q), [w, h] = dim[q];
+    const got = [[0, 0], [W, 0], [W, H], [0, H]].map((p) => ap(T, p)).map(([x, y]) => `${Math.round(x)},${Math.round(y)}`).sort();
+    assert.deepEqual(got, [`0,0`, `${w},0`, `${w},${h}`, `0,${h}`].sort(), `quarto ${q}`);
+  }
+  // un quarto in senso orario: l'angolo in alto a sinistra va in alto a destra
+  assert.deepEqual(ap(SC._uni.giroT(W, H, 1), [0, 0]), [H, 0]);
+});

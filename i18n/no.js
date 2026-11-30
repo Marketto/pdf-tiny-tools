@@ -334,5 +334,10 @@
   capKind: "Hva knipser du?",
   capKindPages: "Enkeltsider",
   capKindPieces: "Biter å sette sammen",
-  capPiecesTip: "Knips arket bit for bit, én om gangen, så hvert bilde overlapper litt med det neste: jeg setter dem sammen."
+  capPiecesTip: "Knips arket bit for bit, én om gangen, så hvert bilde overlapper litt med det neste: jeg setter dem sammen.",
+  pzT: "Bit {n} tatt",
+  pzP: "Ta bilde av neste bit, med litt felles med denne. Når du er ferdig, setter jeg dem sammen.",
+  pzMore: "Flere",
+  pzEnd: "Ferdig, sett sammen",
+  pzWait: "Biter som skal settes sammen: {n}"
 };

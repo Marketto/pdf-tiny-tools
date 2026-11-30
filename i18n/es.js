@@ -334,5 +334,10 @@
   capKind: "¿Qué fotografías?",
   capKindPages: "Páginas sueltas",
   capKindPieces: "Trozos para unir",
-  capPiecesTip: "Fotografía la hoja por trozos, uno tras otro, con una parte en común entre cada foto y la siguiente: yo los uno."
+  capPiecesTip: "Fotografía la hoja por trozos, uno tras otro, con una parte en común entre cada foto y la siguiente: yo los uno.",
+  pzT: "Trozo {n} listo",
+  pzP: "Haz la foto del siguiente trozo, con una parte en común con este. Cuando acabes, los uno todos.",
+  pzMore: "Otro más",
+  pzEnd: "Listo, unir",
+  pzWait: "Trozos por unir: {n}"
 };
