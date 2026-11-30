@@ -1465,6 +1465,183 @@ async function costruisci(p,style,hooks){
   return out;
 }
 
+/* ---------- unisci (R-SCN-43): pezzi dello stesso foglio fotografato a parti, in fila o a griglia ----------
+   Punti di Harris + descrittori BRIEF, accoppiamenti reciproci, RANSAC su una similitudine (anche con il pezzo girato di 180°),
+   posa globale con l'albero di peso massimo, composizione a fasce lungo l'asse principale (programmazione dinamica). */
+var UNI_PATCH=15,UNI_NB=256;
+var UNI_PAIRS=(function(){var s=12345,r=function(){s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff},
+  g=function(){var u=r()+r()+r()+r()-2;return Math.max(-UNI_PATCH,Math.min(UNI_PATCH,Math.round(u*UNI_PATCH/1.6)))},o=[];
+  for(var i=0;i<UNI_NB;i++)o.push([g(),g(),g(),g()]);return o})();
+function uniGray(cv,side){
+  var k=Math.min(1,side/Math.max(cv.width,cv.height)),W=Math.max(1,Math.round(cv.width*k)),H=Math.max(1,Math.round(cv.height*k));
+  var c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d",{willReadFrequently:true});
+  g.drawImage(cv,0,0,W,H);var d=g.getImageData(0,0,W,H).data,o=new Float32Array(W*H);c.width=c.height=0;
+  for(var i=0;i<W*H;i++)o[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+  return {W:W,H:H,p:o,k:k};
+}
+function uniBlur(img,r){
+  var W=img.W,H=img.H,a=img.p,t=new Float32Array(W*H),o=new Float32Array(W*H),n=2*r+1,x,y,s;
+  for(y=0;y<H;y++){s=0;for(x=-r;x<=r;x++)s+=a[y*W+Math.min(W-1,Math.max(0,x))];for(x=0;x<W;x++){t[y*W+x]=s/n;s+=a[y*W+Math.min(W-1,x+r+1)]-a[y*W+Math.max(0,x-r)]}}
+  for(x=0;x<W;x++){s=0;for(y=-r;y<=r;y++)s+=t[Math.min(H-1,Math.max(0,y))*W+x];for(y=0;y<H;y++){o[y*W+x]=s/n;s+=t[Math.min(H-1,y+r+1)*W+x]-t[Math.max(0,y-r)*W+x]}}
+  return {W:W,H:H,p:o};
+}
+function uniCorners(img,max){
+  var W=img.W,H=img.H,a=img.p,n=W*H,xx={W:W,H:H,p:new Float32Array(n)},yy={W:W,H:H,p:new Float32Array(n)},xy={W:W,H:H,p:new Float32Array(n)},x,y,i;
+  for(y=1;y<H-1;y++)for(x=1;x<W-1;x++){i=y*W+x;var gx=a[i+1]-a[i-1],gy=a[i+W]-a[i-W];xx.p[i]=gx*gx;yy.p[i]=gy*gy;xy.p[i]=gx*gy}
+  xx=uniBlur(xx,2);yy=uniBlur(yy,2);xy=uniBlur(xy,2);
+  var R=new Float32Array(n),m=UNI_PATCH+2,pts=[];
+  for(y=m;y<H-m;y++)for(x=m;x<W-m;x++){i=y*W+x;var A=xx.p[i],B=yy.p[i],C=xy.p[i];R[i]=A*B-C*C-.05*(A+B)*(A+B)}
+  for(y=m;y<H-m;y++)for(x=m;x<W-m;x++){
+    i=y*W+x;var v=R[i];if(v<=1e3)continue;var ok=true;
+    for(var dy=-3;dy<=3&&ok;dy++)for(var dx=-3;dx<=3;dx++)if((dx||dy)&&R[i+dy*W+dx]>v){ok=false;break}
+    if(ok)pts.push({x:x,y:y,r:v});
+  }
+  /* distribuiti: al massimo una quota per cella di una griglia 12×12 */
+  var G=12,cells={},per=Math.ceil(max/(G*G))+2,out=[];pts.sort(function(p,q){return q.r-p.r});
+  for(var j=0;j<pts.length&&out.length<max;j++){var p=pts[j],key=Math.floor(p.x/W*G)+","+Math.floor(p.y/H*G);cells[key]=(cells[key]||0)+1;if(cells[key]<=per)out.push(p)}
+  return out;
+}
+function uniFeats(cv){
+  var U=CFG.scan.unisci,g=uniGray(cv,U.side),sm=uniBlur(g,2),pts=uniCorners(g,U.punti),W=g.W,a=sm.p;
+  var d=pts.map(function(p){var v=new Uint32Array(UNI_NB/32);for(var i=0;i<UNI_NB;i++){var q=UNI_PAIRS[i];if(a[(p.y+q[1])*W+p.x+q[0]]<a[(p.y+q[3])*W+p.x+q[2]])v[i>>5]|=1<<(i&31)}return v});
+  return {W:g.W,H:g.H,k:g.k,pts:pts,d:d};
+}
+function uniPop(v){v=v-((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);return(((v+(v>>>4))&0xf0f0f0f)*0x1010101)>>>24}
+function uniHam(a,b){var s=0;for(var i=0;i<a.length;i++)s+=uniPop(a[i]^b[i]);return s}
+/* accoppiamenti reciproci, con la prova del rapporto */
+function uniMatch(A,B){
+  function best(X,Y,i){var b1=1e9,b2=1e9,j1=-1;for(var j=0;j<Y.d.length;j++){var h=uniHam(X.d[i],Y.d[j]);if(h<b1){b2=b1;b1=h;j1=j}else if(h<b2)b2=h}return {j:j1,h:b1,h2:b2}}
+  var out=[];
+  for(var i=0;i<A.d.length;i++){var r=best(A,B,i);if(r.j<0||r.h>60||r.h>.85*r.h2)continue;if(best(B,A,r.j).j!==i)continue;out.push([A.pts[i],B.pts[r.j]])}
+  return out;
+}
+/* similitudine T (a = T·b): {c, s, tx, ty} con c = scala·cos, s = scala·sen */
+function uniSim2(m1,m2){var bx=m2[1].x-m1[1].x,by=m2[1].y-m1[1].y,ax=m2[0].x-m1[0].x,ay=m2[0].y-m1[0].y,d=bx*bx+by*by;if(d<100)return null;
+  var c=(ax*bx+ay*by)/d,s=(ay*bx-ax*by)/d;return {c:c,s:s,tx:m1[0].x-(c*m1[1].x-s*m1[1].y),ty:m1[0].y-(s*m1[1].x+c*m1[1].y)}}
+function uniFit(M){
+  var n=M.length,sbx=0,sby=0,sax=0,say=0;M.forEach(function(m){sbx+=m[1].x;sby+=m[1].y;sax+=m[0].x;say+=m[0].y});sbx/=n;sby/=n;sax/=n;say/=n;
+  var n1=0,n2=0,den=0;M.forEach(function(m){var bx=m[1].x-sbx,by=m[1].y-sby,ax=m[0].x-sax,ay=m[0].y-say;n1+=ax*bx+ay*by;n2+=ay*bx-ax*by;den+=bx*bx+by*by});
+  var c=n1/den,s=n2/den;return {c:c,s:s,tx:sax-(c*sbx-s*sby),ty:say-(s*sbx+c*sby)};
+}
+function uniInl(T,M){return M.filter(function(m){var x=T.c*m[1].x-T.s*m[1].y+T.tx,y=T.s*m[1].x+T.c*m[1].y+T.ty;return Math.hypot(x-m[0].x,y-m[0].y)<3})}
+function uniRansac(M){
+  if(M.length<6)return null;var bestIn=[],seed=7,rnd=function(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+  for(var it=0;it<800;it++){
+    var i=Math.floor(rnd()*M.length),j=Math.floor(rnd()*M.length);if(i===j)continue;var T=uniSim2(M[i],M[j]);if(!T)continue;
+    var sc=Math.hypot(T.c,T.s),ang=Math.atan2(T.s,T.c)*180/Math.PI;if(sc<.6||sc>1.6||Math.abs(ang)>12)continue;
+    var inl=uniInl(T,M);if(inl.length>bestIn.length)bestIn=inl;
+  }
+  if(bestIn.length<8)return null;
+  var T2=uniFit(bestIn);bestIn=uniInl(T2,M);if(bestIn.length<8)return null;
+  return {T:uniFit(bestIn),n:bestIn.length};
+}
+function uniComp(A,B){return {c:A.c*B.c-A.s*B.s,s:A.s*B.c+A.c*B.s,tx:A.c*B.tx-A.s*B.ty+A.tx,ty:A.s*B.tx+A.c*B.ty+A.ty}}
+function uniInv(T){var d=T.c*T.c+T.s*T.s,c=T.c/d,s=-T.s/d;return {c:c,s:s,tx:-(c*T.tx-s*T.ty),ty:-(s*T.tx+c*T.ty)}}
+function uniBox(w,h,T){var b=[1e9,1e9,-1e9,-1e9];[[0,0],[w,0],[0,h],[w,h]].forEach(function(p){var x=T.c*p[0]-T.s*p[1]+T.tx,y=T.s*p[0]+T.c*p[1]+T.ty;b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)});return b}
+function uniTurn(cv){var c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;var g=c.getContext("2d");g.translate(c.width,c.height);g.rotate(Math.PI);g.drawImage(cv,0,0);return c}
+/* posa dei pezzi: lati tra tutte le coppie (secondo pezzo dritto o girato), albero di peso massimo */
+function uniPosa(cvs,onStep){
+  var U=CFG.scan.unisci,n=cvs.length,F=[],FR=[],E=[],a,b;
+  for(a=0;a<n;a++){F.push(uniFeats(cvs[a]));var rc=uniTurn(cvs[a]);FR.push(uniFeats(rc));rc.width=rc.height=0;if(onStep)onStep(a+1,n)}
+  function full(r,ka,kb){var T=r.T;return {c:T.c*kb/ka,s:T.s*kb/ka,tx:T.tx/ka,ty:T.ty/ka}}
+  for(a=0;a<n;a++)for(b=a+1;b<n;b++){
+    var r0=uniRansac(uniMatch(F[a],F[b])),r1=uniRansac(uniMatch(F[a],FR[b])),r=r0,fl=false;
+    if(r1&&(!r0||r1.n>r0.n)){r=r1;fl=true}
+    if(r&&r.n>=U.minIn)E.push({a:a,b:b,n:r.n,flip:fl,T:full(r,F[a].k,F[b].k)});
+  }
+  E.sort(function(x,y){return y.n-x.n});
+  var deg=new Array(n).fill(0);E.forEach(function(e){deg[e.a]+=e.n;deg[e.b]+=e.n});
+  var root=deg.indexOf(Math.max.apply(null,deg)),pose=new Array(n).fill(null);
+  pose[root]={c:1,s:0,tx:0,ty:0};
+  /* ogni posa porta il pezzo com'è (dritto) nel foglio; un pezzo capovolto ha una posa girata di 180° */
+  E.forEach(function(e){var W=cvs[e.b].width,H=cvs[e.b].height;e.Td=e.flip?uniComp(e.T,{c:-1,s:0,tx:W,ty:H}):e.T});
+  for(var grow=true;grow;){grow=false;
+    for(var i=0;i<E.length;i++){var e=E[i];
+      if(pose[e.a]&&!pose[e.b]){pose[e.b]=uniComp(pose[e.a],e.Td);grow=true;break}
+      if(pose[e.b]&&!pose[e.a]){pose[e.a]=uniComp(pose[e.b],uniInv(e.Td));grow=true;break}}}
+  var flip=pose.map(function(T){return !!T&&T.c<0});
+  return {pose:pose,flip:flip,lati:E.map(function(e){return {a:e.a,b:e.b,n:e.n}}),root:root};
+}
+/* composizione: in fila (fasce e giunte) o a griglia (ogni punto dal pezzo in cui è più lontano dal bordo) */
+function uniComponi(cvs,st){
+  var U=CFG.scan.unisci,ids=[],B=[],bb=[1e9,1e9,-1e9,-1e9];
+  st.pose.forEach(function(T,i){if(!T)return;ids.push(i);var b=uniBox(cvs[i].width,cvs[i].height,T);B.push(b);bb=[Math.min(bb[0],b[0]),Math.min(bb[1],b[1]),Math.max(bb[2],b[2]),Math.max(bb[3],b[3])]});
+  var P=ids.length,cx=B.map(function(b){return (b[0]+b[2])/2}),cy=B.map(function(b){return (b[1]+b[3])/2});
+  var spx=Math.max.apply(null,cx)-Math.min.apply(null,cx),spy=Math.max.apply(null,cy)-Math.min.apply(null,cy),ax=spy>=spx?1:0;
+  var mw=B.reduce(function(s,b){return s+(b[2]-b[0])},0)/P,mh=B.reduce(function(s,b){return s+(b[3]-b[1])},0)/P;
+  var grid=P>2&&(ax?spx>mw*.35:spy>mh*.35);
+  /* misure: il lato più lungo e l'area restano entro i limiti (si rimpicciolisce tutto insieme) */
+  var W0=bb[2]-bb[0],H0=bb[3]-bb[1],z=Math.min(1,U.maxSide/Math.max(W0,H0),Math.sqrt(U.maxArea/(W0*H0)));
+  var W=Math.max(1,Math.round(W0*z)),H=Math.max(1,Math.round(H0*z)),out=document.createElement("canvas");out.width=W;out.height=H;
+  var g=out.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);
+  var src=ids.map(function(i){var cv=cvs[i];return {cv:cv,w:cv.width,h:cv.height,d:cv.getContext("2d",{willReadFrequently:true}).getImageData(0,0,cv.width,cv.height).data,I:uniInv(st.pose[i])}});
+  function at(s,X,Y){var u=s.I.c*X-s.I.s*Y+s.I.tx,v=s.I.s*X+s.I.c*Y+s.I.ty;if(u<0||v<0||u>s.w-1||v>s.h-1)return -1;var p=((v|0)*s.w+(u|0))*4;return .3*s.d[p]+.59*s.d[p+1]+.11*s.d[p+2]}
+  function draw(k,clip){g.save();g.beginPath();g.rect(clip[0],clip[1],clip[2],clip[3]);g.clip();var T=st.pose[ids[k]];
+    g.setTransform(T.c*z,T.s*z,-T.s*z,T.c*z,(T.tx-bb[0])*z,(T.ty-bb[1])*z);g.drawImage(src[k].cv,0,0);g.restore()}
+  if(grid){
+    var od=g.getImageData(0,0,W,H),o=od.data;
+    for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+      var X=x/z+bb[0],Y=y/z+bb[1],best=-1,bd=0,bu=0,bv=0;
+      for(var k=0;k<P;k++){var s=src[k],u=s.I.c*X-s.I.s*Y+s.I.tx,v=s.I.s*X+s.I.c*Y+s.I.ty;if(u<0||v<0||u>s.w-1||v>s.h-1)continue;var dd=Math.min(u,v,s.w-1-u,s.h-1-v);if(dd>bd){bd=dd;best=k;bu=u;bv=v}}
+      if(best<0)continue;var S=src[best],q=(y*W+x)*4,p=((bv|0)*S.w+(bu|0))*4;o[q]=S.d[p];o[q+1]=S.d[p+1];o[q+2]=S.d[p+2];o[q+3]=255;
+    }
+    g.putImageData(od,0,0);
+    return {canvas:out,asse:ax,griglia:true,giunte:[],z:z,bb:bb};
+  }
+  /* fasce: costo di ogni pezzo per fascia (copertura di traverso, vicinanza ai suoi capi) e costo di ogni cambio */
+  var step=U.passo,a0=ax?bb[1]:bb[0],a1=ax?bb[3]:bb[2],p0=ax?bb[0]:bb[1],p1=ax?bb[2]:bb[3],N=Math.max(1,Math.ceil((a1-a0)/step)),INF=1e12,n,k2,j;
+  function XY(t,q){return ax?[q,t]:[t,q]}
+  var C=[];
+  for(n=0;n<N;n++){
+    var t=a0+(n+.5)*step,wid=[],row=[];
+    for(k2=0;k2<P;k2++){var c=0,tot=0;for(var q=p0;q<p1;q+=6){var xy=XY(t,q);tot++;if(at(src[k2],xy[0],xy[1])>=0)c++}wid.push(c/Math.max(1,tot))}
+    var wmax=Math.max.apply(null,wid);
+    for(k2=0;k2<P;k2++){if(wid[k2]<.02){row.push(INF);continue}
+      var lo=ax?B[k2][1]:B[k2][0],hi=ax?B[k2][3]:B[k2][2],d=Math.min(t-lo,hi-t)/(hi-lo);
+      row.push(4*(wmax-wid[k2])+(d<.12?(.12-d)/.12*1.5:0))}
+    C.push(row);
+  }
+  function seam(k,j,t){var cost=0,m=0;for(var q=p0;q<p1;q+=3){var xy=XY(t,q),g1=at(src[k],xy[0],xy[1]),g2=at(src[j],xy[0],xy[1]);if(g1<0||g2<0)continue;cost+=Math.abs(g1-g2)+.6*(510-g1-g2);m++}return m?1+4*cost/m/255:INF}
+  var D=[C[0].slice()],back=[null];
+  for(n=1;n<N;n++){var t2=a0+n*step,Dn=[],bk=[];
+    for(k2=0;k2<P;k2++){var bst=D[n-1][k2],bj=k2;for(j=0;j<P;j++){if(j===k2||D[n-1][j]>=INF)continue;var vv=D[n-1][j]+seam(j,k2,t2);if(vv<bst){bst=vv;bj=j}}Dn.push(bst+C[n][k2]);bk.push(bj)}
+    D.push(Dn);back.push(bk)}
+  var last=D[N-1],kk=last.indexOf(Math.min.apply(null,last)),pick=new Array(N);
+  for(n=N-1;n>=0;n--){pick[n]=kk;if(n)kk=back[n][kk]}
+  var seg=[];for(n=0;n<N;n++){if(!seg.length||seg[seg.length-1].k!==pick[n])seg.push({k:pick[n],from:a0+n*step});seg[seg.length-1].to=a0+(n+1)*step}
+  seg.forEach(function(sg){var f=(sg.from-a0)*z,l=(sg.to-sg.from)*z;draw(sg.k,ax?[0,f,W,l]:[f,0,l,H])});
+  /* giunte: dove si cambia pezzo, sicure se i due pezzi hanno un lato forte tra loro */
+  var forte={};(st.lati||[]).forEach(function(e){forte[e.a+","+e.b]=forte[e.b+","+e.a]=e.n});
+  var giunte=[];for(var s2=1;s2<seg.length;s2++){var A=ids[seg[s2-1].k],Bq=ids[seg[s2].k];giunte.push({pos:(seg[s2].from-a0)*z,a:A,b:Bq,sicura:(forte[A+","+Bq]||0)>=U.sicura})}
+  return {canvas:out,asse:ax,griglia:false,giunte:giunte,z:z,bb:bb,ordine:seg.map(function(sg){return ids[sg.k]})};
+}
+/* unione completa: pezzi (canvas dritti) → {canvas, giunte, esclusi, stato}; stato serve a uniSposta */
+function unisci(cvs,opts){
+  opts=opts||{};
+  var t0=performance.now(),ps=uniPosa(cvs,opts.onStep);
+  var st={pose:ps.pose,lati:ps.lati,flip:ps.flip,root:ps.root,cvs:cvs},r=uniComponi(cvs,st);perf("unisci",t0);
+  var pose=ps.pose;
+  r.esclusi=[];pose.forEach(function(T,i){if(!T)r.esclusi.push(i)});r.stato=st;r.girati=ps.flip.slice();
+  return r;
+}
+/* prova veloce per l'avviso: tutti i pezzi trovano posto e insieme fanno un foglio più grande di ognuno (non la stessa pagina
+   fotografata più volte) */
+function unisciProva(cvs){
+  var ps=uniPosa(cvs);if(ps.pose.some(function(T){return !T}))return false;
+  var B=ps.pose.map(function(T,i){return uniBox(cvs[i].width,cvs[i].height,T)}),u=[1e9,1e9,-1e9,-1e9],mw=0,mh=0;
+  B.forEach(function(b){u=[Math.min(u[0],b[0]),Math.min(u[1],b[1]),Math.max(u[2],b[2]),Math.max(u[3],b[3])];mw=Math.max(mw,b[2]-b[0]);mh=Math.max(mh,b[3]-b[1])});
+  return Math.max((u[2]-u[0])/mw,(u[3]-u[1])/mh)>1.15;
+}
+/* sposta di d (frazione della lunghezza media dei pezzi, segno = verso) i pezzi dopo la giunta g e ricompone */
+function uniSposta(st,giunta,d){
+  var U=CFG.scan.unisci,ids=[];st.pose.forEach(function(T,i){if(T)ids.push(i)});
+  var B=ids.map(function(i){return uniBox(st.cvs[i].width,st.cvs[i].height,st.pose[i])}),cy=B.map(function(b){return (b[1]+b[3])/2}),cx=B.map(function(b){return (b[0]+b[2])/2});
+  var ax=(Math.max.apply(null,cy)-Math.min.apply(null,cy))>=(Math.max.apply(null,cx)-Math.min.apply(null,cx))?1:0,cen=ax?cy:cx;
+  var len=B.reduce(function(s,b){return s+(ax?b[3]-b[1]:b[2]-b[0])},0)/B.length,px=d*len*U.riga,from=cen[ids.indexOf(giunta.b)];
+  ids.forEach(function(i,k){if(cen[k]>=from-1){var T=st.pose[i];st.pose[i]={c:T.c,s:T.s,tx:T.tx+(ax?0:px),ty:T.ty+(ax?px:0)}}});
+  var r=uniComponi(st.cvs,st);r.stato=st;return r;
+}
+
 /* ---------- parole con la posizione, anche da fogli piegati (R-SCN-37) ---------- */
 /* copia per la lettura del testo: grigio, più contrasto, ingrandita di k */
 function perOcr(cv,k){
@@ -1590,6 +1767,7 @@ var S={
   version:"dev",
   setPerf:function(on){PERF=!!on},
   ocrState:function(){return {started:!!ocrP,bad:ocrBad}},
+  unisci:unisci,uniSposta:uniSposta,unisciProva:unisciProva,_uni:{sim2:uniSim2,fit:uniFit,ransac:uniRansac,comp:uniComp,inv:uniInv,ham:uniHam},
   pagina:pagina,testo:testo,costruisci:costruisci,quadSane:quadSane,parole:parole,perOcr:perOcr,luceUniforme:luceUniforme,luceIrregolare:luceIrregolare,fasceInclinate:fasceInclinate,tsvParole:tsvParole,
   dist:dist,
   homography:homography,

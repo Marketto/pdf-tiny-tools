@@ -586,6 +586,7 @@ for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"
   check(await page.evaluate(() => document.getElementById("scanner").hidden && document.getElementById("loader").hidden), "Cattura: «Automatico» già acceso non fa niente");
   await page.click("#capture .straightSeg button >> nth=1");
   await page.waitForSelector("#scanner:not([hidden])");
+  await page.waitForFunction(() => document.querySelectorAll("#scanSvg .hit").length === 8 && document.querySelectorAll("#scanSvg .mesh").length === 1, null, { timeout: 5000 }).catch(() => {});
   check(await page.locator("#scanSvg .hit").count() === 8 && await page.locator("#scanSvg .mesh").count() === 1, "Cattura: «Angoli a mano» apre l'editor con angoli, maniglie dei lati e reticolato");
   await page.click("#scanOk");
   await page.waitForFunction(() => document.getElementById("loader").hidden && document.querySelector("#capture .straightSeg button:nth-child(2)").getAttribute("aria-pressed") === "true", null, { timeout: 30000 });
@@ -603,7 +604,7 @@ for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"
   await page.waitForFunction(() => [...document.querySelectorAll("#capture .thumb img")].every((i) => i.complete && i.naturalWidth));
   const dims = await page.evaluate(() => [...document.querySelectorAll("#capture .thumb img")].map((i) => i.naturalWidth > i.naturalHeight));
   check(dims.length === 2 && dims[0] !== dims[1], `Cattura: «Ruota» gira solo la pagina selezionata (${dims})`);
-  await page.click("#capture .seg.sm:not(.straightSeg) button >> nth=2");
+  await page.click("#capture .seg.sm:not(.straightSeg):not(.capKind) button >> nth=2");
   await page.waitForFunction(() => document.getElementById("loader").hidden && !!document.querySelector("#capture .thumb .chip"), null, { timeout: 30000 });
   check(true, "Cattura: stile proprio della pagina (B/N) segnato sulla miniatura");
   // anteprima a tutto schermo (R-SCN-26): tocco sulla miniatura selezionata, doppio tocco ingrandisce, scorrimento cambia pagina, indietro chiude
@@ -948,6 +949,47 @@ for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"
   await page.click("#tourNext");await page.waitForTimeout(900);
   check(await page.evaluate(() => document.body.classList.contains("act-fill")), "Novità: «Provalo!» porta a Compila");
   check(errors.length === 0, `Benvenuto: nessun errore JavaScript${errors.length ? " → " + errors.join("; ") : ""}`);
+  await ctx.close();
+}
+// --- Unisci (R-SCN-43): tre pezzi sovrapposti di un foglio lungo (uno capovolto) diventano una pagina
+{
+  const ctx = await browser.newContext({ locale: "it-IT", viewport: { width: 400, height: 860 } });
+  const page = await ctx.newPage(); const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(url); await page.waitForTimeout(600);
+  // foglio finto: righe di «testo» a blocchi e numeri diversi, poi tre pezzi con un tratto in comune
+  const parts = await page.evaluate(async () => {
+    const W = 700, H = 2600, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+    g.fillStyle = "#fbfaf6"; g.fillRect(0, 0, W, H); g.fillStyle = "#222"; let s = 11; const r = () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+    for (let y = 60; y < H - 60; y += 34) { g.font = `${18 + Math.floor(r() * 6)}px monospace`; let t = ""; const n = 6 + Math.floor(r() * 14); for (let i = 0; i < n; i++) t += "ABCDEFGHKLMNPRSTUVZ0123456789"[Math.floor(r() * 29)]; g.fillText(t, 50 + r() * 40, y); g.fillText((r() * 99).toFixed(2), W - 150, y); }
+    for (let i = 0; i < 25; i++) { g.strokeStyle = "#555"; g.lineWidth = 2; g.strokeRect(r() * (W - 80), r() * (H - 80), 20 + r() * 60, 10 + r() * 40); }
+    const cut = (y0, y1, flip) => { const p = document.createElement("canvas"); p.width = W + 80; p.height = y1 - y0 + 80; const q = p.getContext("2d"); q.fillStyle = "#3b3f46"; q.fillRect(0, 0, p.width, p.height);
+      if (flip) { q.translate(p.width, p.height); q.rotate(Math.PI); } q.drawImage(c, 0, y0, W, y1 - y0, 40, 40, W, y1 - y0); return p.toDataURL("image/jpeg", 0.92).split(",")[1]; };
+    return [cut(0, 1100, false), cut(800, 1900, true), cut(1600, 2600, false)];
+  });
+  await page.click("#actBtn"); await page.waitForTimeout(800);
+  await page.setInputFiles("#galInput", parts.map((b, i) => ({ name: `pezzo${i + 1}.jpg`, mimeType: "image/jpeg", buffer: Buffer.from(b, "base64") })));
+  for (let i = 0; i < 120 && !(await page.evaluate(() => !!document.querySelector(".uniHint"))); i++) await page.waitForTimeout(500);
+  check(await page.evaluate(() => !!document.querySelector(".uniHint") && !!document.querySelector(".uniBtn")), "Unisci: con pezzi dello stesso foglio l'app propone di unirli");
+  await page.click(".uniHint .btn.go");
+  for (let i = 0; i < 120 && (await page.evaluate(() => document.getElementById("unione").hidden)); i++) await page.waitForTimeout(500);
+  const sc = await page.evaluate(() => { const cv = document.querySelector("#uniBox canvas"); return { open: !document.getElementById("unione").hidden, w: cv && cv.width, h: cv && cv.height, seams: document.querySelectorAll(".uniSeam").length, title: document.getElementById("uniTitle").textContent }; });
+  check(sc.open && /3/.test(sc.title) && sc.seams === 2 && sc.h > sc.w * 3 && sc.h < 2600 * 1.25, `Unisci: un foglio lungo con due giunte (${sc.w}×${sc.h}, «${sc.title}»)`);
+  await page.click(".uniMark .btn >> nth=1"); await page.waitForTimeout(400);
+  check(await page.evaluate(() => document.querySelectorAll(".uniSeam").length >= 1), "Unisci: le frecce spostano e ricompongono");
+  await page.click("#uniDone");
+  for (let i = 0; i < 120 && (await page.evaluate(() => document.querySelectorAll("#capture .thumb").length !== 1 || !document.getElementById("loader").hidden)); i++) await page.waitForTimeout(500);
+  const af = await page.evaluate(() => ({ n: document.querySelectorAll("#capture .thumb").length, chip: (document.querySelector("#capture .thumb .chip") || {}).textContent, split: [...document.querySelectorAll("#capture .tools .btn")].some((b) => /Separa/.test(b.textContent)), straight: !!document.querySelector(".straightSeg") }));
+  check(af.n === 1 && af.chip === "unita" && af.split && !af.straight, "Unisci: «Fatto» lascia una pagina sola, «unita», con «Separa» e senza raddrizzamento");
+  await page.click("#capture .tools .btn >> text=Separa"); await page.waitForTimeout(400);
+  check(await page.evaluate(() => document.querySelectorAll("#capture .thumb").length === 3), "Unisci: «Separa» riporta i tre pezzi");
+  await page.click(".capKind button >> nth=1"); await page.waitForTimeout(300);
+  const kind = await page.evaluate(() => ({ on: document.querySelector(".capKind button:nth-child(2)").getAttribute("aria-pressed"), ls: localStorage.getItem("capJoin"), hint: !!document.querySelector(".uniHint"), go: document.querySelector(".uniBtn").classList.contains("go") }));
+  check(kind.on === "true" && kind.ls === "1" && !kind.hint && kind.go, "Unisci: «Pezzi da unire» resta scelto e fa di «Unisci» il pulsante principale");
+  await page.click("#capture .btns .btn.ok");
+  for (let i = 0; i < 120 && (await page.evaluate(() => document.getElementById("unione").hidden)); i++) await page.waitForTimeout(500);
+  check(await page.evaluate(() => !document.getElementById("unione").hidden), "Unisci: con i pezzi, «Salva» apre prima «Unisci»");
+  check(errors.length === 0, `Unisci: nessun errore${errors.length ? " → " + errors.join("; ") : ""}`);
   await ctx.close();
 }
 // --- Scegliere dove salvare dove manca «Salva con nome» (R-SAV-09): finestra, condivisione o download

@@ -76,6 +76,9 @@ window.CONFIG = {
        dentro e fuori; carta = luce − sat × colore; il foglio si tocca solo se la mediana della carta dentro vale almeno paper; un punto vale se dentro vale almeno inner volte quella mediana e supera lo sfondo fuori di almeno step;
        un lato si sposta solo se valgono almeno min dei suoi punti; alla fine i lati rientrano di inset px della copia */
     fit: { on: true, size: 1000, n: 28, band: 0.035, sat: 1.2, paper: 160, inner: 0.7, step: 30, min: 0.6, inset: 2 },
+    /* unisci (R-SCN-43): lato dei pezzi per i punti caratteristici, quanti punti, corrispondenze minime per un lato e per una
+       giunta «sicura», passo delle fasce, misure massime del foglio unito, quanto sposta una freccia (frazione del pezzo) */
+    unisci: { side: 1200, punti: 2000, minIn: 12, sicura: 40, passo: 6, maxSide: 16000, maxArea: 16000000, riga: 0.018, hintMax: 8 },
     edges: { size: 480, minGrad: 3, lines: 28, outside: 0.15, minArea: 0.08,
       miss: 1, unseen: 0.3, cont: 2, contReach: 0.1, contPaper: 60, contInk: 50, growSat: 60,
       keep: 5, sideRange: 0.3, sideTilt: 12, paperSat: 35, cutInk: 0.4,
@@ -118,7 +121,7 @@ window.CONFIG = {
     split: { size: 600, minDiff: 10, noise: 1.5, close: 4, open: 2, minArea: 0.02, fill: 0.88, grow: 10 } },
   /* novità per versione (R-BEN-03): una voce per funzione nuova, con i testi (chiavi <key>T e <key>P) e dove porta «Provalo!».
      Le versioni con sole correzioni non hanno voci: per loro niente fumetti */
-  news: [ { v: "4.0.0", key: "newsFill", go: "fill" }, { v: "4.2.0", key: "newsEdit", go: "edit" }, { v: "4.7.0", key: "newsLook" }, { v: "4.9.0", key: "newsCall" } ],
+  news: [ { v: "4.0.0", key: "newsFill", go: "fill" }, { v: "4.2.0", key: "newsEdit", go: "edit" }, { v: "4.7.0", key: "newsLook" }, { v: "4.9.0", key: "newsCall" }, { v: "4.10.0", key: "newsJoin", go: "capture" } ],
   /* mascotte che reagisce (R-UI-19): quanto resta il fumetto, dopo quanto parla durante un lavoro */
   mascot: { bubbleMs: 2500, waitMs: 8000 },
   /* condizioni d'uso e note legali (R-PRI-06/07): version = versione delle condizioni accettate (cambiandola, la finestra torna una

@@ -79,3 +79,29 @@ test("Modifica: immagine incorporata (BI … ID … EI) saltata per intero, anch
   const rotto = json(MD._tokenize("q BI /W 2 /H 1 EI q"));
   assert.ok(rotto.length <= 3 && rotto[1].op === "BI");
 });
+
+test("Unisci: similitudine da due coppie e ai minimi quadrati", () => {
+  const T = { c: 0.98 * Math.cos(0.05), s: 0.98 * Math.sin(0.05), tx: 12, ty: -340 };
+  const ap = (p) => ({ x: T.c * p.x - T.s * p.y + T.tx, y: T.s * p.x + T.c * p.y + T.ty });
+  const B = [{ x: 10, y: 20 }, { x: 300, y: 40 }, { x: 120, y: 500 }, { x: 250, y: 610 }];
+  const M = B.map((b) => [ap(b), b]);
+  for (const R of [SC._uni.sim2(M[0], M[2]), SC._uni.fit(M)]) for (const k of ["c", "s", "tx", "ty"]) vicino(R[k], T[k], 1e-6);
+  const I = SC._uni.comp(T, SC._uni.inv(T));
+  vicino(I.c, 1, 1e-9); vicino(I.s, 0, 1e-9); vicino(I.tx, 0, 1e-6); vicino(I.ty, 0, 1e-6);
+});
+
+test("Unisci: RANSAC trova lo spostamento giusto tra molti accoppiamenti sbagliati", () => {
+  let s = 3; const r = () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const M = [];
+  for (let i = 0; i < 60; i++) { const b = { x: r() * 400, y: r() * 800 }; M.push([{ x: b.x + 5, y: b.y + 620 }, b]); }
+  // righe ripetute: accoppiamenti spostati di una riga (40 px), meno numerosi; più rumore a caso
+  for (let i = 0; i < 25; i++) { const b = { x: r() * 400, y: r() * 800 }; M.push([{ x: b.x + 5, y: b.y + 660 }, b]); }
+  for (let i = 0; i < 40; i++) M.push([{ x: r() * 400, y: r() * 1400 }, { x: r() * 400, y: r() * 800 }]);
+  const R = SC._uni.ransac(M);
+  assert.ok(R && R.n >= 55, "consenso");
+  vicino(R.T.tx, 5, 0.5); vicino(R.T.ty, 620, 0.5); vicino(Math.hypot(R.T.c, R.T.s), 1, 1e-3);
+});
+
+test("Unisci: distanza di Hamming tra descrittori", () => {
+  assert.equal(SC._uni.ham(new Uint32Array([0xff, 0]), new Uint32Array([0x0f, 1])), 5);
+});
