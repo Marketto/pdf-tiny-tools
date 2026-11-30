@@ -940,7 +940,7 @@ async function autoOrient(cv){
            allora la pagina va girata di un quarto, e da che parte lo dice Tesseract (anche con poca fiducia) o una seconda
            domanda sulla pagina già girata */
         var ld=lineDir(cv),vert=ld.v>=2*ld.h+2,od=r.orientation_degrees;
-        if(vert&&(od===90||od===270)&&r.orientation_confidence>=.5)deg=od;
+        if(vert&&(od===90||od===270)&&r.orientation_confidence>=.5)deg=r.orientation_confidence>=CFG.scan.sideSureConf?od:await versoLeggibile(cv,90,270,od);
         /* R-SCN-40: lettere strette e alte (scontrini) fanno sembrare verticali le righe; se Tesseract dice già «dritto»
            con fiducia almeno 1, la pagina non si gira */
         else if(vert&&!(od===0&&r.orientation_confidence>=1)){
@@ -948,6 +948,9 @@ async function autoOrient(cv){
           /* girata di un quarto risulta ancora coricata: era giusta com'era */
           var o2=r2&&r2.orientation_degrees;
           deg=o2===180&&r2.orientation_confidence>=.5?270:(o2===90||o2===270)&&r2.orientation_confidence>=.5?0:90;
+          /* R-SCN-41: il verso di una pagina coricata (90 o 270) lo decide una lettura vera, se Tesseract non è più che sicuro:
+             con caratteri chiari o stretti l'OSD dice «capovolta» in tutti e due i versi */
+          if(deg&&!(r2&&r2.orientation_confidence>=CFG.scan.sideSureConf))deg=await versoLeggibile(cv,90,270,deg);
         }
       }
       if(r&&r.script_confidence>=1)script=r.script;
@@ -956,6 +959,22 @@ async function autoOrient(cv){
   var turned=turnCanvas(cv,deg,0),skew=-findSkew(turned);
   if(turned!==cv)turned.width=turned.height=0;
   return {deg:deg,skew:skew,script:script};
+}
+/* R-SCN-41: dei due giri a e b tiene quello in cui il testo si legge meglio (fiducia media di Tesseract su una fascia
+   centrale ridotta); col motore di lettura già acceso nella sua lingua, o in inglese; se la lettura fallisce resta «prima» */
+async function versoLeggibile(cv,a,b,prima){
+  try{
+    var w=await ocrRecWorker(recLang||"eng"),best=prima,bc=-1;
+    for(var d of [a,b]){
+      var q=turnCanvas(cv,d,0),k=Math.min(1,CFG.scan.sideReadW/q.width),h0=Math.round(q.height*.3),hh=Math.round(q.height*.35);
+      var c=document.createElement("canvas");c.width=Math.round(q.width*k);c.height=Math.round(hh*k);
+      var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(q,0,h0,q.width,hh,0,0,c.width,c.height);
+      if(q!==cv)q.width=q.height=0;
+      var r=(await w.recognize(c)).data,conf=r&&r.confidence||0;c.width=c.height=0;
+      if(conf>bc){bc=conf;best=d}
+    }
+    return best;
+  }catch(e){return prima}
 }
 var recP=null,recLang="",recSeen={};
 async function ocrRecWorker(code,onNew){
@@ -1412,7 +1431,7 @@ function flatScan(w){
   if(n&&ok/n>=CFG.scan.flat.share){var q=[[0,0],[W,0],[W,H],[0,H]];return {q:q,mids:projMids(q),edge:true,flat:true}}
   return null;
 }
-function insetQuad(w){var W=w.width,H=w.height,m=.06,q=[[W*m,H*m],[W*(1-m),H*m],[W*(1-m),H*(1-m)],[W*m,H*(1-m)]];return {q:q,mids:projMids(q)}}
+function insetQuad(w,m){var W=w.width,H=w.height;m=m==null?.06:m;var q=[[W*m,H*m],[W*(1-m),H*m],[W*(1-m),H*(1-m)],[W*m,H*(1-m)]];return {q:q,mids:projMids(q)}}
 
 async function costruisci(p,style,hooks){
   hooks=hooks||{};
@@ -1550,8 +1569,10 @@ async function pagina(file,opts){
   opts=opts||{};
   var work=await workFrom(file,opts.lavoro);if(!work)throw new Error("foto");
   var f=null;try{f=flatScan(work)||detectPage(work)}catch(e){}
-  if(!f)f=insetQuad(work);
-  var p={work:work,q:f.q,mids:f.mids,rot:0,style:null,refined:!!f.edge,flat:!!f.flat,max:opts.max};
+  /* R-SCN-42: foglio non trovato (scontrino che esce dalla foto): si tiene tutta la foto, non il riquadro rientrato
+     degli angoli a mano, che taglierebbe il testo vicino ai bordi */
+  var full=!f;if(full)f=insetQuad(work,0);
+  var p={work:work,q:f.q,mids:f.mids,rot:0,style:null,refined:!!f.edge||full,flat:!!f.flat,max:opts.max};
   var cv=await costruisci(p,opts.stile||"doc",opts.hooks);
   work.width=work.height=0;
   return {canvas:cv,deg:p.auto?p.auto.deg:0,script:p.auto?p.auto.script:null,trovato:!!(f.edge||f.flat||f.q)};
