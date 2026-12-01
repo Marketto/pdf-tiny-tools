@@ -339,5 +339,7 @@
   pzP: "Photographie le morceau suivant, avec une partie en commun avec celui-ci. Quand tu as fini, je les assemble tous.",
   pzMore: "Encore",
   pzEnd: "Fini, assembler",
-  pzWait: "Morceaux à assembler : {n}"
+  pzWait: "Morceaux à assembler : {n}",
+  uniRead: "Je lis le texte des morceaux…",
+  uniFila: "Je n'ai pas trouvé seul tous les points de raccord : j'ai mis les morceaux à la suite. Ajuste les raccords jaunes avec les flèches."
 };

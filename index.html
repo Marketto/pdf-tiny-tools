@@ -2348,11 +2348,17 @@ async function uniOpen(sel){
     for(var i=0;i<list.length;i++){$("loaderN").textContent=nf(i+1)+" / "+nf(list.length);cvs.push(await uniCanvas(list[i]))}
     $("loaderN").textContent="";await new Promise(function(res){setTimeout(res,30)});
     r=SC.unisci(cvs);
+    /* R-SCN-45: pezzi rimasti fuori → si legge il testo e, se ancora non basta, si mettono in fila da sistemare a mano */
+    if(r&&r.esclusi.length){
+      $("loaderTitle").textContent=t("uniRead");
+      r=await SC.unisciTesto(cvs,r.stato,{onStep:function(i,n){$("loaderN").textContent=nf(i)+" / "+nf(n)}});
+      $("loaderN").textContent="";$("loaderTitle").textContent=t("uniWork");
+    }
     /* verso e inclinazione del foglio intero (R-SCN-44), prima di mostrarlo: i pezzi non hanno un verso loro */
     if(r&&list.length-r.esclusi.length>=2){
       var tmo,late=new Promise(function(res){tmo=setTimeout(function(){res(null)},CFG.scan.orientMs||25000)});
       var au=await Promise.race([SC.versoLetto(r.canvas),late]);clearTimeout(tmo);
-      if(au){uni.script=au.script;var r2=SC.uniGira(r.stato,au.deg+au.skew);if(r2){r2.esclusi=r.esclusi;r2.girati=r.girati;r.canvas.width=r.canvas.height=0;r=r2}}
+      if(au){uni.script=au.script;var r2=SC.uniGira(r.stato,au.deg+au.skew);if(r2){r2.esclusi=r.esclusi;r2.girati=r.girati;r2.fila=r.fila;r.canvas.width=r.canvas.height=0;r=r2}}
     }
   }catch(e){r=null}
   await loaderOff();
@@ -2366,7 +2372,7 @@ function uniShow(){
   if(!open)try{history.pushState({unione:1},"",location.href)}catch(e){}
   var n=uni.list.length-r.esclusi.length;
   $("uniTitle").textContent=t("uniT",{n:nf(n)});
-  $("uniTip").textContent=r.giunte.some(function(g){return !g.sicura})?t("uniTip"):"";
+  $("uniTip").textContent=r.fila&&r.fila.length?t("uniFila"):r.giunte.some(function(g){return !g.sicura})?t("uniTip"):"";
   box.textContent="";box.className="uniBox"+(r.asse?"":" oriz");
   var cv=r.canvas;box.appendChild(cv);
   /* misura: in verticale largo quanto lo schermo (al massimo 520 px), in orizzontale alto quanto lo spazio */
@@ -2388,7 +2394,7 @@ function uniShow(){
 /* le frecce spostano di una riga i pezzi dopo la giunta; si ricompone e si tiene lo stesso punto sullo schermo */
 function uniNudge(j,d){
   var g=uni.r.giunte[j];if(!g)return;var stage=$("uniStage"),x=stage.scrollLeft,y=stage.scrollTop;
-  var old=uni.r,nr=SC.uniSposta(uni.st,g,d);nr.esclusi=old.esclusi;nr.girati=old.girati;uni.r=nr;old.canvas.width=old.canvas.height=0;uniShow();stage.scrollLeft=x;stage.scrollTop=y;
+  var old=uni.r,nr=SC.uniSposta(uni.st,g,d);nr.esclusi=old.esclusi;nr.girati=old.girati;nr.fila=old.fila;uni.r=nr;old.canvas.width=old.canvas.height=0;uniShow();stage.scrollLeft=x;stage.scrollTop=y;
 }
 function uniShut(){
   var v=$("unione");if(v.hidden)return;v.hidden=true;$("app").inert=appBusyScreen();$("uniBox").textContent="";

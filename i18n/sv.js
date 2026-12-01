@@ -339,5 +339,7 @@
   pzP: "Fota nästa bit med en del gemensam med den här. När du är klar sätter jag ihop alla.",
   pzMore: "En till",
   pzEnd: "Klar, sätt ihop",
-  pzWait: "Bitar att sätta ihop: {n}"
+  pzWait: "Bitar att sätta ihop: {n}",
+  uniRead: "Jag läser texten på bitarna…",
+  uniFila: "Jag hittade inte alla skarvar själv, så jag lade bitarna i rad. Justera de gula skarvarna med pilarna."
 };

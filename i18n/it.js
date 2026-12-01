@@ -339,5 +339,7 @@
   pzP: "Scatta il pezzo dopo, con un tratto in comune con questo. Quando hai finito li unisco tutti insieme.",
   pzMore: "Ancora",
   pzEnd: "Fine, unisci",
-  pzWait: "Pezzi scattati da unire: {n}"
+  pzWait: "Pezzi scattati da unire: {n}",
+  uniRead: "Leggo il testo dei pezzi…",
+  uniFila: "Non ho trovato da solo tutti i punti d'unione: ho messo i pezzi in fila. Sistema le giunte gialle con le frecce."
 };

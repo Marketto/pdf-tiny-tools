@@ -339,5 +339,7 @@
   pzP: "Taktu mynd af næsta hluta, með smá skörun við þennan. Þegar þú ert búin(n) set ég þá alla saman.",
   pzMore: "Fleiri",
   pzEnd: "Búið, sameina",
-  pzWait: "Hlutar sem bíða sameiningar: {n}"
+  pzWait: "Hlutar sem bíða sameiningar: {n}",
+  uniRead: "Ég les textann á hlutunum…",
+  uniFila: "Ég fann ekki alla samskeytin sjálf(ur), svo ég raðaði hlutunum í röð. Lagaðu gulu samskeytin með örvunum."
 };

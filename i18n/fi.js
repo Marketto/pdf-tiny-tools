@@ -339,5 +339,7 @@
   pzP: "Kuvaa seuraava pala niin, että siinä on vähän yhteistä tämän kanssa. Kun olet valmis, yhdistän ne kaikki.",
   pzMore: "Lisää",
   pzEnd: "Valmis, yhdistä",
-  pzWait: "Yhdistettäviä paloja: {n}"
+  pzWait: "Yhdistettäviä paloja: {n}",
+  uniRead: "Luen palojen tekstiä…",
+  uniFila: "En löytänyt kaikkia liitoskohtia itse, joten laitoin palat jonoon. Korjaa keltaiset saumat nuolilla."
 };

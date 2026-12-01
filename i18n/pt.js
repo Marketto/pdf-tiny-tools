@@ -339,5 +339,7 @@
   pzP: "Fotografa o pedaço seguinte, com uma parte em comum com este. Quando acabares, junto-os todos.",
   pzMore: "Mais",
   pzEnd: "Pronto, juntar",
-  pzWait: "Pedaços por juntar: {n}"
+  pzWait: "Pedaços por juntar: {n}",
+  uniRead: "A ler o texto dos pedaços…",
+  uniFila: "Não encontrei sozinho todos os pontos de união: pus os pedaços em fila. Acerta as junções amarelas com as setas."
 };

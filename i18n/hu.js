@@ -339,5 +339,7 @@
   pzP: "Fotózd le a következő darabot úgy, hogy legyen közös része ezzel. Ha végeztél, mindet összeillesztem.",
   pzMore: "Még",
   pzEnd: "Kész, összeillesztés",
-  pzWait: "Összeillesztésre váró darabok: {n}"
+  pzWait: "Összeillesztésre váró darabok: {n}",
+  uniRead: "Olvasom a darabok szövegét…",
+  uniFila: "Nem találtam meg magamtól minden illesztési pontot, ezért egymás alá tettem a darabokat. A sárga illesztéseket igazítsd a nyilakkal."
 };

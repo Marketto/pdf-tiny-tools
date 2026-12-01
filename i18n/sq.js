@@ -339,5 +339,7 @@
   pzP: "Fotografo pjesën tjetër, me një pjesë të përbashkët me këtë. Kur të mbarosh, i bashkoj të gjitha.",
   pzMore: "Edhe një",
   pzEnd: "Mbarova, bashko",
-  pzWait: "Pjesë për t'u bashkuar: {n}"
+  pzWait: "Pjesë për t'u bashkuar: {n}",
+  uniRead: "Po lexoj tekstin e pjesëve…",
+  uniFila: "Nuk i gjeta vetë të gjitha pikat e bashkimit, ndaj i vura pjesët në radhë. Rregulloji bashkimet e verdha me shigjetat."
 };

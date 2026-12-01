@@ -1528,7 +1528,7 @@ function uniCorners(img,max){
   return out;
 }
 function uniFeats(cv){
-  var U=CFG.scan.unisci,g=uniGray(cv,U.side),sm=uniBlur(g,2),pts=uniCorners(g,U.punti),W=g.W,a=sm.p;
+  var U=CFG.scan.unisci,g=uniGray(cv,U.side),sm=uniBlur(g,CFG.scan.unisci.sfoca||2),pts=uniCorners(g,U.punti),W=g.W,a=sm.p;
   var d=pts.map(function(p){var v=new Uint32Array(UNI_NB/32);for(var i=0;i<UNI_NB;i++){var q=UNI_PAIRS[i];if(a[(p.y+q[1])*W+p.x+q[0]]<a[(p.y+q[3])*W+p.x+q[2]])v[i>>5]|=1<<(i&31)}return v});
   return {W:g.W,H:g.H,k:g.k,pts:pts,d:d};
 }
@@ -1538,7 +1538,7 @@ function uniHam(a,b){var s=0;for(var i=0;i<a.length;i++)s+=uniPop(a[i]^b[i]);ret
 function uniMatch(A,B){
   function best(X,Y,i){var b1=1e9,b2=1e9,j1=-1;for(var j=0;j<Y.d.length;j++){var h=uniHam(X.d[i],Y.d[j]);if(h<b1){b2=b1;b1=h;j1=j}else if(h<b2)b2=h}return {j:j1,h:b1,h2:b2}}
   var out=[];
-  for(var i=0;i<A.d.length;i++){var r=best(A,B,i);if(r.j<0||r.h>60||r.h>.85*r.h2)continue;if(best(B,A,r.j).j!==i)continue;out.push([A.pts[i],B.pts[r.j]])}
+  for(var i=0;i<A.d.length;i++){var r=best(A,B,i);if(r.j<0||r.h>(CFG.scan.unisci.hmax||60)||r.h>(CFG.scan.unisci.rapporto||.85)*r.h2)continue;if(best(B,A,r.j).j!==i)continue;out.push([A.pts[i],B.pts[r.j]])}
   return out;
 }
 /* similitudine T (a = T·b): {c, s, tx, ty} con c = scala·cos, s = scala·sen */
@@ -1549,7 +1549,7 @@ function uniFit(M){
   var n1=0,n2=0,den=0;M.forEach(function(m){var bx=m[1].x-sbx,by=m[1].y-sby,ax=m[0].x-sax,ay=m[0].y-say;n1+=ax*bx+ay*by;n2+=ay*bx-ax*by;den+=bx*bx+by*by});
   var c=n1/den,s=n2/den;return {c:c,s:s,tx:sax-(c*sbx-s*sby),ty:say-(s*sbx+c*sby)};
 }
-function uniInl(T,M){return M.filter(function(m){var x=T.c*m[1].x-T.s*m[1].y+T.tx,y=T.s*m[1].x+T.c*m[1].y+T.ty;return Math.hypot(x-m[0].x,y-m[0].y)<3})}
+function uniInl(T,M){return M.filter(function(m){var x=T.c*m[1].x-T.s*m[1].y+T.tx,y=T.s*m[1].x+T.c*m[1].y+T.ty;return Math.hypot(x-m[0].x,y-m[0].y)<(CFG.scan.unisci.scarto||3)})}
 function uniRansac(M){
   if(M.length<6)return null;var bestIn=[],seed=7,rnd=function(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
   for(var it=0;it<800;it++){
@@ -1570,7 +1570,7 @@ function uniGiro(cv,q){var c=document.createElement("canvas"),W=cv.width,H=cv.he
 function uniGiroT(W,H,q){return [{c:1,s:0,tx:0,ty:0},{c:0,s:1,tx:H,ty:0},{c:-1,s:0,tx:W,ty:H},{c:0,s:-1,tx:0,ty:W}][q]}
 /* posa dei pezzi: lati tra tutte le coppie (secondo pezzo nei quattro quarti di giro, R-SCN-44), albero di peso massimo.
    Si prova prima dritto, poi capovolto, poi di lato; ci si ferma appena un verso è sicuro */
-function uniPosa(cvs,onStep){
+function uniLati(cvs,onStep){
   var U=CFG.scan.unisci,n=cvs.length,F=[],E=[],a,b;
   for(a=0;a<n;a++){F.push([uniFeats(cvs[a])]);if(onStep)onStep(a+1,n)}
   function feat(i,q){if(!F[i][q]){var rc=uniGiro(cvs[i],q);F[i][q]=uniFeats(rc);rc.width=rc.height=0}return F[i][q]}
@@ -1586,6 +1586,11 @@ function uniPosa(cvs,onStep){
   var solo=[];for(a=0;a<n;a++)if(!E.some(function(e){return e.a===a||e.b===a}))solo.push(a);
   if(solo.length&&solo.length<n)solo.forEach(function(s){for(a=0;a<n;a++)if(a!==s&&solo.indexOf(a)<0)pair(a,s,[1,3])});
   else if(solo.length)for(a=0;a<n;a++)for(b=a+1;b<n;b++)pair(a,b,[1,3]);
+  return E;
+}
+/* albero di peso massimo dai lati (dei punti e, se servono, del testo) */
+function uniAlbero(cvs,E){
+  var n=cvs.length;E=E.slice();
   E.sort(function(x,y){return y.n-x.n});
   var deg=new Array(n).fill(0);E.forEach(function(e){deg[e.a]+=e.n;deg[e.b]+=e.n});
   var root=deg.indexOf(Math.max.apply(null,deg)),pose=new Array(n).fill(null);
@@ -1597,8 +1602,9 @@ function uniPosa(cvs,onStep){
       if(pose[e.a]&&!pose[e.b]){pose[e.b]=uniComp(pose[e.a],e.Td);grow=true;break}
       if(pose[e.b]&&!pose[e.a]){pose[e.a]=uniComp(pose[e.b],uniInv(e.Td));grow=true;break}}}
   var flip=pose.map(function(T){return !!T&&Math.abs(Math.atan2(T.s,T.c))>Math.PI/4});
-  return {pose:pose,flip:flip,lati:E.map(function(e){return {a:e.a,b:e.b,n:e.n}}),root:root};
+  return {pose:pose,flip:flip,lati:E.map(function(e){return {a:e.a,b:e.b,n:e.n,testo:!!e.testo}}),root:root,E:E};
 }
+function uniPosa(cvs,onStep){return uniAlbero(cvs,uniLati(cvs,onStep))}
 /* composizione: in fila (fasce e giunte) o a griglia (ogni punto dal pezzo in cui è più lontano dal bordo) */
 function uniComponi(cvs,st){
   var U=CFG.scan.unisci,ids=[],B=[],bb=[1e9,1e9,-1e9,-1e9];
@@ -1656,10 +1662,121 @@ function uniComponi(cvs,st){
 function unisci(cvs,opts){
   opts=opts||{};
   var t0=performance.now(),ps=uniPosa(cvs,opts.onStep);
-  var st={pose:ps.pose,lati:ps.lati,flip:ps.flip,root:ps.root,cvs:cvs},r=uniComponi(cvs,st);perf("unisci",t0);
+  var st={pose:ps.pose,lati:ps.lati,flip:ps.flip,root:ps.root,cvs:cvs,E:ps.E},r=uniComponi(cvs,st);perf("unisci",t0);
   var pose=ps.pose;
   r.esclusi=[];pose.forEach(function(T,i){if(!T)r.esclusi.push(i)});r.stato=st;r.girati=ps.flip.slice();
   return r;
+}
+/* ---- lati dal testo (R-SCN-45): quando i punti non bastano (carta stropicciata, tratto in comune corto, pezzi a scale diverse)
+   si leggono le righe di ogni pezzo e si cercano le righe uguali ai bordi, come farebbe una persona ---- */
+function uniNorm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"")}
+function uniSimile(x,y){
+  if(x===y)return 1;var n=x.length,m=y.length;if(!n||!m)return 0;var p=new Array(m+1),i,j;for(j=0;j<=m;j++)p[j]=j;
+  for(i=1;i<=n;i++){var d=p[0];p[0]=i;for(j=1;j<=m;j++){var t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,d+(x[i-1]===y[j-1]?0:1));d=t}}
+  return 1-p[m]/Math.max(n,m);
+}
+/* parole lette → parole normalizzate con il centro e l'altezza; quelle ripetute più di due volte nel pezzo (sugli scontrini
+   «Coupon Lidl Points») non servono a trovare il punto giusto */
+function uniParole(ws){
+  var out=[],cnt={};
+  ws.forEach(function(w){var k=uniNorm(w.t);if(k.length<3)return;cnt[k]=(cnt[k]||0)+1;out.push({k:k,x:(w.x+w.x1)/2,y:(w.y+w.y1)/2,h:w.y1-w.y})});
+  return out.filter(function(w){return cnt[w.k]<=2});
+}
+/* RANSAC su una similitudine con uno scarto dato */
+function uniRansacTol(M,tol,min){
+  if(M.length<min)return null;var best=[],seed=11,rnd=function(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+  function inl(T){return M.filter(function(m){var x=T.c*m[1].x-T.s*m[1].y+T.tx,y=T.s*m[1].x+T.c*m[1].y+T.ty;return Math.hypot(x-m[0].x,y-m[0].y)<tol})}
+  for(var it=0;it<400;it++){var i=Math.floor(rnd()*M.length),j=Math.floor(rnd()*M.length);if(i===j)continue;var T=uniSim2(M[i],M[j]);if(!T)continue;
+    var sc=Math.hypot(T.c,T.s),ang=Math.atan2(T.s,T.c)*180/Math.PI;if(sc<.6||sc>1.6||Math.abs(ang)>12)continue;var I=inl(T);if(I.length>best.length)best=I}
+  if(best.length<min)return null;var T2=uniFit(best);best=inl(T2);if(best.length<min)return null;return {T:uniFit(best),n:best.length};
+}
+/* lato tra due pezzi dalle parole: coppie di parole uguali (o quasi, lette male) e poco ripetute, poi la similitudine che ne
+   mette d'accordo di più. Il testo resiste dove i punti no: carta stropicciata, luce diversa, scale diverse */
+function uniTestoLato(A,B){
+  var U=CFG.scan.unisci,M=[],hs=[];
+  A.forEach(function(wa){B.forEach(function(wb){
+    if(wa.k===wb.k||(wa.k.length>=5&&wb.k.length>=5&&(uniSimile(wa.k,wb.k)>=(U.parola_simile||.8)||wa.k.indexOf(wb.k)>=0||wb.k.indexOf(wa.k)>=0))){M.push([{x:wa.x,y:wa.y},{x:wb.x,y:wb.y}]);hs.push(wa.h)}})});
+  if(M.length<4)return null;
+  hs.sort(function(a,b){return a-b});var h=hs[hs.length>>1]||10;
+  var r=uniRansacTol(M,Math.max(3,h*.7),U.parole_min||3);if(!r)return null;
+  /* almeno due righe diverse, se no una parola ripetuta può fingere un lato */
+  var T=r.T,ys=M.filter(function(m){var x=T.c*m[1].x-T.s*m[1].y+T.tx,y=T.s*m[1].x+T.c*m[1].y+T.ty;return Math.hypot(x-m[0].x,y-m[0].y)<Math.max(3,h*.7)}).map(function(m){return m[0].y});
+  if(Math.max.apply(0,ys)-Math.min.apply(0,ys)<h*1.5)return null;
+  return {T:T,n:r.n};
+}
+/* R-SCN-45: pezzo in fila (dritto e alla stessa larghezza) attaccato sotto (o sopra) agli altri senza sovrapporsi: si cerca
+   quanto deve risalire (o scendere) perché il tratto in comune coincida, sulle immagini piccole e sfocate (la carta
+   stropicciata sposta le lettere di qualche pixel, il disegno delle righe resta). Restituisce {dx, dy} o null */
+function uniScorri(cvs,sopra,pezzo,x0,w,cima,hB,below){
+  var U=CFG.scan.unisci,Z=(U.scorriW||160)/w,Wz=Math.round(w*Z),Hb=Math.round(hB*Z*(U.scorriMax||.6));
+  function strip(list,y0){var c=document.createElement("canvas");c.width=Wz;c.height=Hb;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,Wz,Hb);
+    try{g.filter="blur(1px)"}catch(e){}
+    list.forEach(function(o){var T=o.T;g.setTransform(T.c*Z,T.s*Z,-T.s*Z,T.c*Z,(T.tx-x0)*Z,(T.ty-y0)*Z);g.drawImage(o.cv,0,0)});
+    var d=g.getImageData(0,0,Wz,Hb).data,a=new Float32Array(Wz*Hb);for(var i=0;i<a.length;i++)a[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;c.width=c.height=0;return a}
+  /* A: la striscia che sta dalla parte della giunta negli altri pezzi; B: quella del pezzo nuovo */
+  /* anche un poco girato (fondo di un pezzo che si curva): rotazione attorno al centro della giunta */
+  var A=strip(sopra,below?cima-Hb/Z:cima),cx=x0+w/2,BB=[],angs=U.scorriGradi||[0,-1.5,1.5,-3,3];
+  angs.forEach(function(gd){var a=gd*Math.PI/180,R={c:Math.cos(a),s:Math.sin(a),tx:0,ty:0};R.tx=cx-(R.c*cx-R.s*cima);R.ty=cima-(R.s*cx+R.c*cima);
+    BB.push(strip([{cv:pezzo.cv,T:uniComp(R,pezzo.T)}],below?cima:cima-Hb/Z))});
+  var m0=Math.round(Wz*.06),best=-2,bo=0,bx=0,ba=0,omin=Math.max(6,Math.round(Hb*(U.scorriMin||.05)));
+  for(var ai=0;ai<BB.length;ai++){var B=BB[ai];
+  for(var o=omin;o<Hb;o++)for(var dx=-4;dx<=4;dx+=2){
+    var n=0,sa=0,sb=0,saa=0,sbb=0,sab=0;
+    for(var r=0;r<o;r+=1){var ya=below?Hb-o+r:r,yb=below?r:Hb-o+r;
+      for(var x=m0;x<Wz-m0;x+=2){var xb=x-dx;if(xb<0||xb>=Wz)continue;var va=A[ya*Wz+x],vb=B[yb*Wz+xb];n++;sa+=va;sb+=vb;saa+=va*va;sbb+=vb*vb;sab+=va*vb}}
+    var cov=sab-sa*sb/n,den=Math.sqrt((saa-sa*sa/n)*(sbb-sb*sb/n));if(den<1e-6)continue;
+    var ncc=cov/den;if(ncc>best){best=ncc;bo=o;bx=dx;ba=angs[ai]}
+  }}
+  if(best<(U.scorriNcc||.5))return null;
+  return {dx:bx/Z,dy:(below?-bo:bo)/Z,gradi:ba,cx:cx,cy:cima,ncc:best};
+}
+/* aggiunge al risultato di unisci i lati trovati leggendo il testo (async: usa Tesseract) e ricompone.
+   opts.lingua, opts.onStep(i, n) */
+async function unisciTesto(cvs,st,opts){
+  opts=opts||{};var U=CFG.scan.unisci,n=cvs.length,L=[],t0=performance.now();
+  for(var i=0;i<n;i++){
+    var o={deg:0};try{o=await versoLetto(cvs[i])}catch(e){}
+    var q=(((o.deg/90)|0)%4+4)%4,tc=turnCanvas(cvs[i],q*90,0),ws=[];
+    try{ws=await parole(tc,{lingua:opts.lingua||recLang||"eng"})}catch(e){}
+    if(tc!==cvs[i])tc.width=tc.height=0;
+    L.push({G:uniGiroT(cvs[i].width,cvs[i].height,q),parole:uniParole(ws)});
+    if(opts.onStep)opts.onStep(i+1,n);
+  }
+  var E=(st.E||[]).slice(),have={};E.forEach(function(e){have[Math.min(e.a,e.b)+"-"+Math.max(e.a,e.b)]=1});
+  for(var a=0;a<n;a++)for(var b=a+1;b<n;b++){
+    if(have[a+"-"+b])continue;var r=uniTestoLato(L[a].parole,L[b].parole);if(!r)continue;
+    /* dalle coordinate dei pezzi girati a quelle dei pezzi come sono */
+    var T=uniComp(uniInv(L[a].G),uniComp(r.T,L[b].G));
+    E.push({a:a,b:b,n:Math.max(U.minIn,Math.min(r.n,U.sicura-1)),q:0,T:T,testo:true});
+  }
+  var ps=uniAlbero(cvs,E),fila=[];
+  /* chi resta ancora fuori va in fila (R-SCN-45): dritto, alla stessa larghezza, sotto i pezzi scattati prima o sopra quelli
+     scattati dopo; le giunte restano da controllare e si sistemano con le frecce */
+  if(opts.inFila!==false&&ps.pose.some(function(T){return !T})){
+    var R=ps.root,Up=uniComp(L[R].G,uniInv(ps.pose[R])),UpI=uniInv(Up);
+    var boxOf=function(j){return uniBox(cvs[j].width,cvs[j].height,uniComp(Up,ps.pose[j]))};
+    for(var i2=0;i2<n;i2++){
+      if(ps.pose[i2])continue;
+      var prima=[],tutti=[];for(var j=0;j<n;j++)if(ps.pose[j]){tutti.push(j);if(j<i2)prima.push(j)}
+      var BB=tutti.map(boxOf),u=[1e9,1e9,-1e9,-1e9];BB.forEach(function(b){u=[Math.min(u[0],b[0]),Math.min(u[1],b[1]),Math.max(u[2],b[2]),Math.max(u[3],b[3])]});
+      var G=L[i2].G,wU=Math.abs(G.s)>.5?cvs[i2].height:cvs[i2].width,hU=Math.abs(G.s)>.5?cvs[i2].width:cvs[i2].height,k=(u[2]-u[0])/wU;
+      var below=prima.length>0,ub=u;if(below){ub=[1e9,1e9,-1e9,-1e9];prima.map(boxOf).forEach(function(b){ub=[Math.min(ub[0],b[0]),Math.min(ub[1],b[1]),Math.max(ub[2],b[2]),Math.max(ub[3],b[3])]})}
+      var ov=hU*k*(U.filaSopra||.03),dy=below?ub[3]-ov:u[1]-hU*k+ov,P={c:k*G.c,s:k*G.s,tx:k*G.tx+u[0],ty:k*G.ty+dy};
+      /* sovrapposizione cercata sulle immagini sfocate: il tratto in comune tra il fondo di sopra e la cima di sotto */
+      var sopra=below?prima:tutti,cima=below?ub[3]:u[1];
+      try{
+        var P0={c:P.c,s:P.s,tx:P.tx,ty:P.ty+(below?ov:-ov)},sc=uniScorri(cvs,sopra.map(function(j){return {cv:cvs[j],T:uniComp(Up,ps.pose[j])}}),{cv:cvs[i2],T:P0},u[0],u[2]-u[0],cima,hU*k,below);
+        if(sc){var a3=sc.gradi*Math.PI/180,R3={c:Math.cos(a3),s:Math.sin(a3),tx:0,ty:0};R3.tx=sc.cx-(R3.c*sc.cx-R3.s*sc.cy);R3.ty=sc.cy-(R3.s*sc.cx+R3.c*sc.cy);
+          P=uniComp({c:1,s:0,tx:sc.dx,ty:sc.dy},uniComp(R3,P0))}
+      }catch(e){}
+      ps.pose[i2]=uniComp(UpI,P);fila.push(i2);
+    }
+    ps.flip=ps.pose.map(function(T){return Math.abs(Math.atan2(T.s,T.c))>Math.PI/4});
+  }
+  st.pose=ps.pose;st.lati=ps.lati;st.flip=ps.flip;st.root=ps.root;st.E=ps.E;
+  var res=uniComponi(cvs,st);perf("unisciTesto",t0);
+  res.esclusi=[];ps.pose.forEach(function(T,i){if(!T)res.esclusi.push(i)});res.stato=st;res.girati=ps.flip.slice();res.fila=fila;
+  return res;
 }
 /* prova veloce per l'avviso: tutti i pezzi trovano posto e insieme fanno un foglio più grande di ognuno (non la stessa pagina
    fotografata più volte) */
@@ -1810,7 +1927,7 @@ var S={
   version:"dev",
   setPerf:function(on){PERF=!!on},
   ocrState:function(){return {started:!!ocrP,bad:ocrBad}},
-  unisci:unisci,uniSposta:uniSposta,unisciProva:unisciProva,uniGira:uniGira,versoLetto:versoLetto,_uni:{giroT:uniGiroT,sim2:uniSim2,fit:uniFit,ransac:uniRansac,comp:uniComp,inv:uniInv,ham:uniHam},
+  unisci:unisci,unisciTesto:unisciTesto,uniSposta:uniSposta,unisciProva:unisciProva,uniGira:uniGira,versoLetto:versoLetto,_uni:{giroT:uniGiroT,parole:uniParole,testoLato:uniTestoLato,simile:uniSimile,norm:uniNorm,feats:uniFeats,match:uniMatch,giro:uniGiro,sim2:uniSim2,fit:uniFit,ransac:uniRansac,comp:uniComp,inv:uniInv,ham:uniHam},
   pagina:pagina,testo:testo,costruisci:costruisci,quadSane:quadSane,parole:parole,perOcr:perOcr,luceUniforme:luceUniforme,luceIrregolare:luceIrregolare,fasceInclinate:fasceInclinate,tsvParole:tsvParole,
   dist:dist,
   homography:homography,

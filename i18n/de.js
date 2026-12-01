@@ -339,5 +339,7 @@
   pzP: "Fotografiere das nächste Teil mit einem gemeinsamen Stück zu diesem. Wenn du fertig bist, setze ich alle zusammen.",
   pzMore: "Noch eins",
   pzEnd: "Fertig, zusammensetzen",
-  pzWait: "Teile zum Zusammensetzen: {n}"
+  pzWait: "Teile zum Zusammensetzen: {n}",
+  uniRead: "Ich lese den Text der Teile…",
+  uniFila: "Ich habe nicht alle Verbindungsstellen allein gefunden und die Teile untereinander gelegt. Richte die gelben Übergänge mit den Pfeilen aus."
 };

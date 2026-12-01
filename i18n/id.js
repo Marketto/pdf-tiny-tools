@@ -339,5 +339,7 @@
   pzP: "Foto bagian berikutnya, dengan sedikit bagian yang sama dengan ini. Setelah selesai, aku gabungkan semuanya.",
   pzMore: "Lagi",
   pzEnd: "Selesai, gabungkan",
-  pzWait: "Bagian yang menunggu digabung: {n}"
+  pzWait: "Bagian yang menunggu digabung: {n}",
+  uniRead: "Membaca teks potongan…",
+  uniFila: "Aku tidak menemukan semua titik sambungan sendiri, jadi potongannya kujajarkan. Rapikan sambungan kuning dengan panah."
 };

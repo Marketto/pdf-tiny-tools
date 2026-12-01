@@ -339,5 +339,7 @@
   pzP: "Ta bilde av neste bit, med litt felles med denne. Når du er ferdig, setter jeg dem sammen.",
   pzMore: "Flere",
   pzEnd: "Ferdig, sett sammen",
-  pzWait: "Biter som skal settes sammen: {n}"
+  pzWait: "Biter som skal settes sammen: {n}",
+  uniRead: "Jeg leser teksten på bitene…",
+  uniFila: "Jeg fant ikke alle skjøtene selv, så jeg la bitene etter hverandre. Juster de gule skjøtene med pilene."
 };

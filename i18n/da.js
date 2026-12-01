@@ -339,5 +339,7 @@
   pzP: "Tag det næste stykke med et overlap til dette. Når du er færdig, sætter jeg dem alle sammen.",
   pzMore: "Flere",
   pzEnd: "Færdig, sæt sammen",
-  pzWait: "Stykker der venter på at blive sat sammen: {n}"
+  pzWait: "Stykker der venter på at blive sat sammen: {n}",
+  uniRead: "Jeg læser teksten på stykkerne…",
+  uniFila: "Jeg fandt ikke alle samlingspunkter selv, så jeg har sat stykkerne i række. Ret de gule samlinger med pilene."
 };

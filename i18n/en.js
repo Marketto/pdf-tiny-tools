@@ -339,5 +339,7 @@
   pzP: "Shoot the next piece, with a bit in common with this one. When you're done I'll join them all together.",
   pzMore: "More",
   pzEnd: "Done, join",
-  pzWait: "Pieces waiting to be joined: {n}"
+  pzWait: "Pieces waiting to be joined: {n}",
+  uniRead: "Reading the text of the pieces…",
+  uniFila: "I couldn't find every joining point on my own, so I lined the pieces up. Fix the yellow joins with the arrows."
 };

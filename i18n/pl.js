@@ -339,5 +339,7 @@
   pzP: "Zrób zdjęcie następnego kawałka, tak by miał wspólny fragment z tym. Gdy skończysz, połączę wszystkie.",
   pzMore: "Jeszcze",
   pzEnd: "Gotowe, połącz",
-  pzWait: "Kawałki do połączenia: {n}"
+  pzWait: "Kawałki do połączenia: {n}",
+  uniRead: "Czytam tekst kawałków…",
+  uniFila: "Nie znalazłem sam wszystkich miejsc połączenia, więc ułożyłem kawałki jeden pod drugim. Popraw żółte łączenia strzałkami."
 };

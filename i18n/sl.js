@@ -339,5 +339,7 @@
   pzP: "Fotografiraj naslednji kos, ki naj ima nekaj skupnega s tem. Ko končaš, jih vse združim.",
   pzMore: "Še",
   pzEnd: "Končano, združi",
-  pzWait: "Kosi za združitev: {n}"
+  pzWait: "Kosi za združitev: {n}",
+  uniRead: "Berem besedilo kosov…",
+  uniFila: "Nisem sam našel vseh stičišč, zato sem kose postavil v vrsto. Popravi rumene stike s puščicami."
 };

@@ -339,5 +339,7 @@
   pzP: "Odfoť ďalší kus tak, aby mal s týmto spoločnú časť. Keď skončíš, spojím ich všetky.",
   pzMore: "Ďalší",
   pzEnd: "Hotovo, spojiť",
-  pzWait: "Kusy na spojenie: {n}"
+  pzWait: "Kusy na spojenie: {n}",
+  uniRead: "Čítam text kúskov…",
+  uniFila: "Sám som nenašiel všetky miesta spojenia, tak som kúsky zoradil za sebou. Uprav žlté spoje šípkami."
 };

@@ -339,5 +339,7 @@
   pzP: "Fotografeer het volgende stuk, met een deel dat overlapt met dit. Als je klaar bent, voeg ik ze allemaal samen.",
   pzMore: "Nog een",
   pzEnd: "Klaar, samenvoegen",
-  pzWait: "Stukken om samen te voegen: {n}"
+  pzWait: "Stukken om samen te voegen: {n}",
+  uniRead: "Ik lees de tekst van de stukken…",
+  uniFila: "Ik heb niet alle aansluitpunten zelf gevonden, dus ik heb de stukken onder elkaar gezet. Zet de gele naden goed met de pijlen."
 };

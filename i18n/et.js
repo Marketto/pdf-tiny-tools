@@ -339,5 +339,7 @@
   pzP: "Pildista järgmine tükk nii, et sellel oleks selle tükiga ühine osa. Kui oled valmis, panen kõik kokku.",
   pzMore: "Veel",
   pzEnd: "Valmis, ühenda",
-  pzWait: "Ühendamist ootavaid tükke: {n}"
+  pzWait: "Ühendamist ootavaid tükke: {n}",
+  uniRead: "Loen tükkide teksti…",
+  uniFila: "Ma ei leidnud kõiki liitekohti ise, seega panin tükid ritta. Paranda kollased liitekohad nooltega."
 };

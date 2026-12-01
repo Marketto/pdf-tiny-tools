@@ -339,5 +339,7 @@
   pzP: "Snimi sljedeći komad tako da ima zajednički dio s ovim. Kad završiš, sve ću ih spojiti.",
   pzMore: "Još",
   pzEnd: "Gotovo, spoji",
-  pzWait: "Komadi za spajanje: {n}"
+  pzWait: "Komadi za spajanje: {n}",
+  uniRead: "Čitam tekst komada…",
+  uniFila: "Nisam sam pronašao sva mjesta spajanja pa sam komade složio u red. Namjesti žute spojeve strelicama."
 };

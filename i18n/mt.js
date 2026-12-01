@@ -339,5 +339,7 @@
   pzP: "Ħu ritratt tal-biċċa li jmiss, b'parti komuni ma' din. Meta tlesti, ngħaqqadhom kollha flimkien.",
   pzMore: "Oħra",
   pzEnd: "Lest, għaqqad",
-  pzWait: "Biċċiet li jridu jingħaqdu: {n}"
+  pzWait: "Biċċiet li jridu jingħaqdu: {n}",
+  uniRead: "Qed naqra t-test tal-biċċiet…",
+  uniFila: "Ma sibtx waħdi l-punti kollha fejn jingħaqdu, għalhekk poġġejt il-biċċiet wara xulxin. Irranġa l-għaqdiet sofor bil-vleġeġ."
 };

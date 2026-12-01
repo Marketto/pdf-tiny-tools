@@ -339,5 +339,7 @@
   pzP: "Nofotografē nākamo gabalu ar kopīgu daļu ar šo. Kad būsi beidzis, es tos visus savienošu.",
   pzMore: "Vēl",
   pzEnd: "Gatavs, savienot",
-  pzWait: "Gabali savienošanai: {n}"
+  pzWait: "Gabali savienošanai: {n}",
+  uniRead: "Lasu gabalu tekstu…",
+  uniFila: "Es pats neatradu visas savienojuma vietas, tāpēc saliku gabalus rindā. Pielāgo dzeltenās šuves ar bultiņām."
 };

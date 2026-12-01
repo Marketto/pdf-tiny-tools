@@ -339,5 +339,7 @@
   pzP: "Haz la foto del siguiente trozo, con una parte en común con este. Cuando acabes, los uno todos.",
   pzMore: "Otro más",
   pzEnd: "Listo, unir",
-  pzWait: "Trozos por unir: {n}"
+  pzWait: "Trozos por unir: {n}",
+  uniRead: "Leyendo el texto de los trozos…",
+  uniFila: "No he encontrado solo todos los puntos de unión: he puesto los trozos en fila. Ajusta las uniones amarillas con las flechas."
 };

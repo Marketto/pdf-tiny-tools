@@ -339,5 +339,7 @@
   pzP: "Nufotografuok kitą dalį, kad ji šiek tiek sutaptų su šia. Kai baigsi, sujungsiu visas.",
   pzMore: "Dar",
   pzEnd: "Baigta, sujungti",
-  pzWait: "Dalys, laukiančios sujungimo: {n}"
+  pzWait: "Dalys, laukiančios sujungimo: {n}",
+  uniRead: "Skaitau dalių tekstą…",
+  uniFila: "Pats neradau visų sujungimo vietų, todėl sudėjau dalis eile. Sutvarkyk geltonas siūles rodyklėmis."
 };

@@ -339,5 +339,7 @@
   pzP: "Sonraki parçayı bununla biraz çakışacak şekilde çek. Bitirince hepsini birleştiririm.",
   pzMore: "Devam",
   pzEnd: "Bitti, birleştir",
-  pzWait: "Birleştirilecek parçalar: {n}"
+  pzWait: "Birleştirilecek parçalar: {n}",
+  uniRead: "Parçaların yazısını okuyorum…",
+  uniFila: "Tüm birleşme noktalarını kendim bulamadım, parçaları alt alta dizdim. Sarı birleşimleri oklarla düzelt."
 };

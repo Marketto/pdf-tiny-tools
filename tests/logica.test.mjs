@@ -117,3 +117,16 @@ test("Unisci: quarti di giro di un pezzo (R-SCN-44), gli angoli finiscono negli 
   // un quarto in senso orario: l'angolo in alto a sinistra va in alto a destra
   assert.deepEqual(ap(SC._uni.giroT(W, H, 1), [0, 0]), [H, 0]);
 });
+
+test("Unisci dal testo (R-SCN-45): parole uguali ai bordi danno lo spostamento, le ripetute non contano", () => {
+  const P = (k, x, y) => ({ k, x, y, h: 20 });
+  // pezzo A: in fondo «banane», «torrone amaretto», «esotici»; pezzo B: le stesse in cima, 900 px più su e 10 a destra
+  const A = [P("setciotole", 100, 50), P("banane", 60, 900), P("torrone", 70, 950), P("amaretto", 220, 950), P("esotici", 200, 1000)];
+  const B = [P("banane", 50, 0), P("torrone", 60, 50), P("amaretto", 210, 50), P("esotici", 190, 100), P("avocado", 80, 600)];
+  const r = Scansione_testo(A, B);
+  assert.ok(r && r.n >= 3);
+  vicino(r.T.tx, 10, 1); vicino(r.T.ty, 900, 1); vicino(r.T.c, 1, 1e-3);
+  assert.equal(Scansione_testo(A.slice(0, 2), B.slice(0, 1)), null, "una parola sola non basta");
+  assert.deepEqual(json(SC._uni.parole([{ t: "Coupon", x: 0, y: 0, x1: 9, y1: 9, line: "1" }, { t: "Coupon", x: 0, y: 20, x1: 9, y1: 29, line: "2" }, { t: "Coupon", x: 0, y: 40, x1: 9, y1: 49, line: "3" }, { t: "BANANE", x: 0, y: 60, x1: 9, y1: 69, line: "4" }]).map((w) => w.k)), ["banane"]);
+});
+function Scansione_testo(A, B) { return SC._uni.testoLato(A, B); }

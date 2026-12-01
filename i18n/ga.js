@@ -339,5 +339,7 @@
   pzP: "Tóg grianghraf den chéad phíosa eile, le cuid i bpáirt leis an gceann seo. Nuair a bheidh tú réidh, cuirfidh mé le chéile iad go léir.",
   pzMore: "Tuilleadh",
   pzEnd: "Críochnaithe, ceangail",
-  pzWait: "Píosaí le ceangal: {n}"
+  pzWait: "Píosaí le ceangal: {n}",
+  uniRead: "Ag léamh théacs na bpíosaí…",
+  uniFila: "Níor aimsigh mé féin gach pointe ceangail, mar sin chuir mé na píosaí i ndiaidh a chéile. Ceartaigh na ceangail bhuí leis na saighde."
 };

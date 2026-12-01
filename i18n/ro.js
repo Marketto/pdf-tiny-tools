@@ -339,5 +339,7 @@
   pzP: "Fotografiază bucata următoare, cu o parte comună cu aceasta. Când termini, le unesc pe toate.",
   pzMore: "Încă una",
   pzEnd: "Gata, unește",
-  pzWait: "Bucăți de unit: {n}"
+  pzWait: "Bucăți de unit: {n}",
+  uniRead: "Citesc textul bucăților…",
+  uniFila: "Nu am găsit singur toate punctele de îmbinare, așa că am pus bucățile la rând. Potrivește îmbinările galbene cu săgețile."
 };
