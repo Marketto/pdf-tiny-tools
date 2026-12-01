@@ -1720,7 +1720,7 @@ function uniScorri(cvs,sopra,pezzo,x0,w,cima,hB,below){
     BB.push(strip([{cv:pezzo.cv,T:uniComp(R,pezzo.T)}],below?cima:cima-Hb/Z))});
   var m0=Math.round(Wz*.06),best=-2,bo=0,bx=0,ba=0,omin=Math.max(6,Math.round(Hb*(U.scorriMin||.05)));
   for(var ai=0;ai<BB.length;ai++){var B=BB[ai];
-  for(var o=omin;o<Hb;o++)for(var dx=-4;dx<=4;dx+=2){
+  for(var o=omin;o<Hb;o++)for(var dx=-12;dx<=12;dx+=2){
     var n=0,sa=0,sb=0,saa=0,sbb=0,sab=0;
     for(var r=0;r<o;r+=1){var ya=below?Hb-o+r:r,yb=below?r:Hb-o+r;
       for(var x=m0;x<Wz-m0;x+=2){var xb=x-dx;if(xb<0||xb>=Wz)continue;var va=A[ya*Wz+x],vb=B[yb*Wz+xb];n++;sa+=va;sb+=vb;saa+=va*va;sbb+=vb*vb;sab+=va*vb}}
@@ -1739,7 +1739,9 @@ async function unisciTesto(cvs,st,opts){
     var q=(((o.deg/90)|0)%4+4)%4,tc=turnCanvas(cvs[i],q*90,0),ws=[];
     try{ws=await parole(tc,{lingua:opts.lingua||recLang||"eng"})}catch(e){}
     if(tc!==cvs[i])tc.width=tc.height=0;
-    L.push({G:uniGiroT(cvs[i].width,cvs[i].height,q),parole:uniParole(ws)});
+    /* altezza tipica delle parole: misura la scala del pezzo meglio della sua larghezza, che dipende dal ritaglio */
+    var hs=ws.map(function(w){return w.y1-w.y}).filter(function(h){return h>3}).sort(function(x,y){return x-y});
+    L.push({G:uniGiroT(cvs[i].width,cvs[i].height,q),parole:uniParole(ws),hm:hs.length>=8?hs[hs.length>>1]:0});
     if(opts.onStep)opts.onStep(i+1,n);
   }
   var E=(st.E||[]).slice(),have={};E.forEach(function(e){have[Math.min(e.a,e.b)+"-"+Math.max(e.a,e.b)]=1});
@@ -1759,9 +1761,13 @@ async function unisciTesto(cvs,st,opts){
       if(ps.pose[i2])continue;
       var prima=[],tutti=[];for(var j=0;j<n;j++)if(ps.pose[j]){tutti.push(j);if(j<i2)prima.push(j)}
       var BB=tutti.map(boxOf),u=[1e9,1e9,-1e9,-1e9];BB.forEach(function(b){u=[Math.min(u[0],b[0]),Math.min(u[1],b[1]),Math.max(u[2],b[2]),Math.max(u[3],b[3])]});
-      var G=L[i2].G,wU=Math.abs(G.s)>.5?cvs[i2].height:cvs[i2].width,hU=Math.abs(G.s)>.5?cvs[i2].width:cvs[i2].height,k=(u[2]-u[0])/wU;
+      var G=L[i2].G,wU=Math.abs(G.s)>.5?cvs[i2].height:cvs[i2].width,hU=Math.abs(G.s)>.5?cvs[i2].width:cvs[i2].height;
       var below=prima.length>0,ub=u;if(below){ub=[1e9,1e9,-1e9,-1e9];prima.map(boxOf).forEach(function(b){ub=[Math.min(ub[0],b[0]),Math.min(ub[1],b[1]),Math.max(ub[2],b[2]),Math.max(ub[3],b[3])]})}
-      var ov=hU*k*(U.filaSopra||.03),dy=below?ub[3]-ov:u[1]-hU*k+ov,P={c:k*G.c,s:k*G.s,tx:k*G.tx+u[0],ty:k*G.ty+dy};
+      /* vicino: il pezzo già messo più vicino alla giunta; scala dall'altezza delle parole (R-SCN-46), se no dalla larghezza */
+      var vic=-1,vb=null;(below?prima:tutti).forEach(function(j){var bj=boxOf(j);if(vic<0||(below?bj[3]>vb[3]:bj[1]<vb[1])){vic=j;vb=bj}});
+      var kw=(vb[2]-vb[0])/wU,k=kw;
+      if(L[i2].hm&&L[vic].hm){var Tv=uniComp(Up,ps.pose[vic]),kh=L[vic].hm*Math.hypot(Tv.c,Tv.s)/L[i2].hm;if(kh>kw*.6&&kh<kw*1.6)k=kh}
+      var ov=hU*k*(U.filaSopra||.03),dy=below?ub[3]-ov:u[1]-hU*k+ov,x0f=(vb[0]+vb[2])/2-wU*k/2,P={c:k*G.c,s:k*G.s,tx:k*G.tx+x0f,ty:k*G.ty+dy};
       /* sovrapposizione cercata sulle immagini sfocate: il tratto in comune tra il fondo di sopra e la cima di sotto */
       var sopra=below?prima:tutti,cima=below?ub[3]:u[1];
       try{

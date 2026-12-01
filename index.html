@@ -2339,7 +2339,11 @@ function fillCheck(){
 var uni={st:null,r:null,list:null,hint:"",no:""};
 if(PERF)window.__uni=uni;
 /* pagine (in ordine) da unire: tutte. Ognuna a colori, dritta e distesa, senza toccare la pagina vera */
-async function uniCanvas(p){var q={work:p.work,q:p.q,mids:p.mids,rot:p.rot,manual:p.manual,flat:p.flat,refined:true,auto:p.auto,unf:p.unf,max:p.max};return SC.costruisci(q,"photo")}
+async function uniCanvas(p){var q={work:p.work,q:p.q,mids:p.mids,rot:p.rot,manual:p.manual,flat:p.flat,refined:true,auto:p.auto,unf:p.unf,max:p.max};
+  var cv=await SC.costruisci(q,"photo");
+  /* pezzi (R-SCN-46): senza verso deciso, ma ognuno raddrizzato sulle sue righe, se no ogni pezzo resta storto a modo suo */
+  if(p.pezzo){var sk=-SC.findSkew(cv);if(Math.abs(sk)>=.3&&Math.abs(sk)<=15){var t2=SC.turnCanvas(cv,0,sk);cv.width=cv.height=0;cv=t2}}
+  return cv}
 async function uniOpen(sel){
   var list=Array.isArray(sel)?sel.slice():cap.pages.slice();if(list.length<2)return;
   await scLib();loaderOn("scan",t("uniWork"));
