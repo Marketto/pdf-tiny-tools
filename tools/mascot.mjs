@@ -2,27 +2,30 @@
 // Dopo ogni modifica: `node tools/build-icons.mjs` rigenera tutto.
 export const INK = "#3b2a4a";
 
+// Viso «Mochi» (R-UI-21): occhi con riflesso a stella e velo rosa, bocca «ω», guance a tratteggio, riflesso a mezzaluna.
+const star4 = (x, y, r) =>
+  `<path d="M${x} ${y - r}l${r * .28} ${r * .72}l${r * .72} ${r * .28}l-${r * .72} ${r * .28}l-${r * .28} ${r * .72}l-${r * .28} -${r * .72}l-${r * .72} -${r * .28}l${r * .72} -${r * .28}z" fill="#fff"/>`;
 const eye = (cx) =>
-  `<ellipse cx="${cx}" cy="222" rx="30" ry="36" fill="${INK}"/>` +
-  `<ellipse cx="${cx}" cy="240" rx="20" ry="14" fill="#8f6bd9" opacity=".75"/>` +
-  `<ellipse cx="${cx - 9}" cy="207" rx="12" ry="14" fill="#fff"/>` +
-  `<circle cx="${cx + 11}" cy="236" r="5.5" fill="#fff"/>`;
+  `<ellipse cx="${cx}" cy="224" rx="31" ry="34" fill="${INK}"/>` +
+  `<ellipse cx="${cx}" cy="240" rx="21" ry="13" fill="#ff8fb8" opacity=".7"/>` +
+  star4(cx - 9, 208, 15) +
+  `<circle cx="${cx + 12}" cy="236" r="5" fill="#fff"/>`;
 
-const LINE = `fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"`;
+const LINE = `fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"`;
 
 // Gli occhi hanno tre stati: aperti (e-open), strizzati a > < (e-c) e ad arco sorridente (e-d).
 // I due stati chiusi nascono nascosti (display="none"); la pagina li mostra a caso
 // mettendo per un attimo la classe wink-c o wink-d su <body>. Nelle icone non servono.
 export const face = (blink = true) =>
-  `<ellipse cx="196" cy="146" rx="46" ry="15" fill="#fff" opacity=".55" transform="rotate(-18 196 146)"/>` +
+  `<path d="M170 150q40 -26 100 -22" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/><circle cx="292" cy="130" r="6" fill="#fff" opacity=".7"/>` +
   `<g class="e-open">${eye(198)}${eye(314)}</g>` +
   (blink
     ? `<g class="e-c" display="none"><path d="M178 200l40 22l-40 22M334 200l-40 22l40 22" ${LINE}/></g>` +
       `<g class="e-d" display="none"><path d="M168 234q30 -32 60 0M284 234q30 -32 60 0" ${LINE}/></g>`
     : "") +
-  `<g class="blush"><ellipse cx="156" cy="266" rx="19" ry="10" fill="#ff7fa3" opacity=".8"/>` +
-  `<ellipse cx="356" cy="266" rx="19" ry="10" fill="#ff7fa3" opacity=".8"/></g>` +
-  `<path d="M240 258q8 11 16 0q8 11 16 0" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  `<g class="blush"><ellipse cx="152" cy="270" rx="22" ry="12" fill="#ff7fa3" opacity=".75"/><ellipse cx="360" cy="270" rx="22" ry="12" fill="#ff7fa3" opacity=".75"/>` +
+  `<path d="M142 274l8 -10M152 274l8 -10M162 274l8 -10M350 274l8 -10M360 274l8 -10M370 274l8 -10" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"/></g>` +
+  `<path d="M234 258q11 13 22 0q11 13 22 0" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 // Accessori di Cattura (R-UI-07, proposta E): occhialoni (dentro la testa, così la seguono), macchina fotografica
 // davanti ai fogli e flash al posto della scintilla. Nascono invisibili: li mostra la classe act-cap su <body>.
@@ -31,7 +34,7 @@ const glasses = () =>
   `<path d="M248 218q8 -8 16 0M148 214l-22 -8M364 214l22 -8" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>` +
   `<path d="M176 196l22 -14M292 196l22 -14" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/></g>`;
 const camera = () =>
-  `<g class="m-camera"><g stroke="${INK}" stroke-width="10" stroke-linejoin="round"><rect x="214" y="304" width="44" height="24" rx="8" fill="#cdb8ff"/>` +
+  `<g class="m-camera"><g stroke="${INK}" stroke-width="9" stroke-linejoin="round"><rect x="214" y="304" width="44" height="24" rx="8" fill="#cdb8ff"/>` +
   `<rect x="186" y="318" width="140" height="88" rx="22" fill="#e3d6ff"/><circle cx="256" cy="362" r="30" fill="${INK}"/></g>` +
   `<circle cx="256" cy="362" r="16" fill="#8f6bd9"/><circle cx="248" cy="354" r="6" fill="#fff"/><circle cx="302" cy="336" r="7" fill="#ff7fa3" stroke="${INK}" stroke-width="5"/></g>`;
 const flash = () =>
@@ -47,7 +50,7 @@ const pen = () =>
   `<rect x="-14" y="-80" width="28" height="120" rx="8" fill="#9ad7ff"/><rect x="-14" y="-80" width="28" height="26" rx="8" fill="#7b5cff"/>` +
   `<path d="M-14 40h28l-14 34z" fill="#fff6dc"/><path d="M-5 62l5 12l5-12z" fill="${INK}" stroke-width="4"/><path d="M14 -64v44" stroke-width="7" fill="none"/></g></g>`;
 const stamp = () =>
-  `<g class="m-stamp"><g transform="translate(256 376)" stroke="${INK}" stroke-width="10" stroke-linejoin="round">` +
+  `<g class="m-stamp"><g transform="translate(256 376)" stroke="${INK}" stroke-width="9" stroke-linejoin="round">` +
   `<circle cx="0" cy="-58" r="22" fill="#ff7fa3"/><rect x="-11" y="-42" width="22" height="30" fill="#cdb8ff"/>` +
   `<rect x="-62" y="-14" width="124" height="40" rx="12" fill="#e3d6ff"/><rect x="-54" y="26" width="108" height="14" rx="4" fill="#ef5b8b"/>` +
   `<circle cx="-9" cy="-64" r="6" fill="#fff" stroke="none"/></g></g>`;
@@ -97,12 +100,12 @@ export function mascot({ icon = false, hand = false, gear = false, holo = "" } =
   const [bx, bw] = icon ? [116, 280] : [84, 344];
   const spark = icon ? "" :
     `<path class="p-spark" d="M424 84l7 17l17 7l-17 7l-7 17l-7 -17l-17 -7l17 -7z" fill="#fff6a8" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
-  const paw = hand ? `<circle class="p-hand m-skin" cx="112" cy="250" r="24" fill="#ffb3c7" stroke="${INK}" stroke-width="10"/>` : "";
-  return `<g stroke="${INK}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">` +
+  const paw = hand ? `<circle class="p-hand m-skin" cx="112" cy="250" r="24" fill="#ffb3c7" stroke="${INK}" stroke-width="9"/>` : "";
+  return `<g stroke="${INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">` +
     `<rect x="100" y="150" width="36" height="250" rx="18" fill="#cdb8ff"/><rect x="376" y="150" width="36" height="250" rx="18" fill="#cdb8ff"/>` +
     `<g class="p-sheets">${under(icon)}</g>` +
     `<rect x="${bx}" y="392" width="${bw}" height="50" rx="25" fill="#a48cf0"/></g>` +
-    `${holo ? holoDefs(holo) : ""}<g class="p-head">${holo ? horn() : ""}<rect class="m-skin" x="128" y="112" width="256" height="206" rx="88" fill="#ffb3c7" stroke="${INK}" stroke-width="10"/>` +
+    `${holo ? holoDefs(holo) : ""}<g class="p-head">${holo ? horn() : ""}<rect class="m-skin" x="128" y="112" width="256" height="206" rx="88" fill="#ffb3c7" stroke="${INK}" stroke-width="9"/>` +
     `${holo ? gas(holo) : ""}${face(!icon)}${gear ? glasses() + halfGlasses() + pen() : ""}</g>` +
     `${gear ? camera() + stamp() : ""}${paw}${spark}${gear ? flash() + checkBadge() : ""}${holo && gear ? stars() : ""}`;
 }
