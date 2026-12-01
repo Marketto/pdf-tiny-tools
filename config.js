@@ -45,6 +45,7 @@ window.CONFIG = {
   },
   scan: {
     ocrIdleMs: 60000,      // R-APP-17: dopo quanto tempo senza usarli si spengono i motori di Tesseract
+    display: { side: 400, luce: 110, sat: 45, verde: 25, minPx: 150, largo: 1.6, pieno: .3, outW: 1400, soglia: .8, segmenti: 70 }, // R-SCN-46: display retroilluminato
     sideSureConf: 4,     // R-SCN-41: sotto questa fiducia dell'OSD il verso di una pagina coricata lo decide una lettura vera
     sideReadW: 1000,     // R-SCN-41: larghezza della fascia letta per la prova del verso
     orientMs: 25000,       // R-SCN-39: attesa massima della domanda sull orientamento, poi la pagina va avanti dritta

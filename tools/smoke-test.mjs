@@ -719,6 +719,15 @@ for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"
     return { deg: (await Scansione.autoOrient(c)).deg, v: Scansione.lineDir(c).v };
   });
   check(cond.deg === 0, `Scansione riusabile (R-SCN-40): scontrino a lettere strette e alte resta dritto (giro ${cond.deg}°, tratti verticali ${cond.v})`);
+  const disp = await page.evaluate(() => {
+    const c = document.createElement("canvas"); c.width = 900; c.height = 700; const g = c.getContext("2d");
+    g.fillStyle = "#ddd"; g.fillRect(0, 0, 900, 700); g.fillStyle = "#b4dc3c"; g.fillRect(150, 250, 600, 140);
+    g.fillStyle = "#1a2a10"; g.font = "bold 90px monospace"; g.fillText("006983", 230, 355);
+    const d = Scansione.display(c), none = Scansione.display((() => { const e = document.createElement("canvas"); e.width = 400; e.height = 300; const h = e.getContext("2d"); h.fillStyle = "#eee"; h.fillRect(0, 0, 400, 300); return e; })());
+    return { ok: !!d, w: d && d.width, h: d && d.height, none: none === null, uni: typeof Scansione.unisciFoto === "function" };
+  });
+  check(disp.ok && disp.w > disp.h * 2 && disp.none, `Scansione riusabile (R-SCN-46): display trovato e ritagliato (${disp.w}×${disp.h}), nessun display in un foglio grigio`);
+  check(disp.uni, "Scansione riusabile (R-SCN-47): Scansione.unisciFoto disponibile per le altre app");
   check(!errors.length, "Scansione riusabile: nessun errore JavaScript" + (errors.length ? " → " + errors.join("; ") : ""));
   await ctx.close();
 }

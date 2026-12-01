@@ -1916,9 +1916,68 @@ async function pagina(file,opts){
      degli angoli a mano, che taglierebbe il testo vicino ai bordi */
   var full=!f;if(full)f=insetQuad(work,0);
   var p={work:work,q:f.q,mids:f.mids,rot:0,style:null,refined:!!f.edge||full,flat:!!f.flat,max:opts.max};
+  /* pezzo da unire (R-SCN-47): niente verso suo, lo decide il foglio intero */
+  if(opts.dritto)p.auto={deg:0,skew:0,script:null};
   var cv=await costruisci(p,opts.stile||"doc",opts.hooks);
   work.width=work.height=0;
   return {canvas:cv,deg:p.auto?p.auto.deg:0,script:p.auto?p.auto.script:null,trovato:!!(f.edge||f.flat||f.q)};
+}
+/* R-SCN-47: Unisci da altre app (Kapibo, scontrini lunghi in più foto): foto → pezzi distesi e dritti come in «Pezzi da
+   unire», unisci, se servono le parole (R-SCN-45), verso e inclinazione del foglio intero (R-SCN-44). Lo stesso giro di
+   uniOpen nella pagina, senza la schermata. Ritorna {canvas, esclusi, giunte} o null (meno di due pezzi uniti). */
+async function unisciFoto(srcs,opts){
+  opts=opts||{};var cvs=[],r=null;
+  try{
+    for(var i=0;i<srcs.length;i++){if(opts.onStep)opts.onStep(i+1,srcs.length);cvs.push((await pagina(srcs[i],{stile:opts.stile||"photo",max:opts.max,dritto:true})).canvas)}
+    r=unisci(cvs);
+    if(r&&r.esclusi.length)r=await unisciTesto(cvs,r.stato,{});
+    if(r&&srcs.length-r.esclusi.length>=2){
+      var tmo,late=new Promise(function(res){tmo=setTimeout(function(){res(null)},CFG.scan.orientMs||25000)});
+      var au=await Promise.race([versoLetto(r.canvas),late]);clearTimeout(tmo);
+      if(au){var r2=uniGira(r.stato,au.deg+au.skew);if(r2){r2.esclusi=r.esclusi;r.canvas.width=r.canvas.height=0;r=r2}}
+    }
+  }catch(e){r=null}
+  cvs.forEach(function(c){c.width=c.height=0});
+  if(!r||srcs.length-r.esclusi.length<2)return null;
+  return {canvas:r.canvas,esclusi:r.esclusi,giunte:r.giunte||[]};
+}
+/* R-SCN-46: display retroilluminato (contatori, bilance, strumenti): trova il riquadro luminoso e colorato più grande, lo
+   allarga dove la luce cala verso i bordi, lo ritaglia ingrandito e lo rende in bianco e nero con una soglia locale,
+   ingrossando il nero perché le cifre a segmenti diventino tratti continui. null se nella foto non c'è un display. */
+function display(src){
+  var D=CFG.scan.display,W=src.width,H=src.height,k=Math.min(1,D.side/Math.max(W,H)),w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k));
+  var sm=document.createElement("canvas");sm.width=w;sm.height=h;var g=sm.getContext("2d",{willReadFrequently:true});g.drawImage(src,0,0,w,h);
+  var px=g.getImageData(0,0,w,h).data,lcd=new Uint8Array(w*h),i;sm.width=sm.height=0;
+  for(i=0;i<w*h;i++){var r=px[i*4],gg=px[i*4+1],b=px[i*4+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);lcd[i]=mx>D.luce&&mx-mn>D.sat&&gg>=b+D.verde&&gg>100?1:0}
+  var lab=new Int32Array(w*h).fill(-1),st=[],best=null;
+  for(var s0=0;s0<w*h;s0++){
+    if(!lcd[s0]||lab[s0]>=0)continue;
+    var n=0,a0=w,b0=h,a1=0,b1=0;st.push(s0);lab[s0]=s0;
+    while(st.length){var q=st.pop(),x=q%w,y=(q/w)|0;n++;if(x<a0)a0=x;if(x>a1)a1=x;if(y<b0)b0=y;if(y>b1)b1=y;
+      var nb=[q-1,q+1,q-w,q+w];for(var t=0;t<4;t++){var u=nb[t];if(u>=0&&u<w*h&&Math.abs((u%w)-x)<=1&&lcd[u]&&lab[u]<0){lab[u]=s0;st.push(u)}}}
+    if(!best||n>best.n)best={n:n,x0:a0,y0:b0,x1:a1,y1:b1};
+  }
+  if(!best)return null;
+  var x0=best.x0,y0=best.y0,x1=best.x1,y1=best.y1,bw0=x1-x0+1,bh0=y1-y0+1;
+  if(best.n<D.minPx||bw0<bh0*D.largo||best.n<bw0*bh0*D.pieno)return null;
+  function soft(j){var r=px[j*4],gg=px[j*4+1],b=px[j*4+2];return gg>55&&gg>=b+12&&gg>=r-25}
+  function colOk(x){var c=0;for(var y=y0;y<=y1;y++)c+=soft(y*w+x);return c>(y1-y0+1)*.45}
+  function rowOk(y){var c=0;for(var x=x0;x<=x1;x++)c+=soft(y*w+x);return c>(x1-x0+1)*.45}
+  while(x0>0&&colOk(x0-1))x0--;while(x1<w-1&&colOk(x1+1))x1++;while(y0>0&&rowOk(y0-1))y0--;while(y1<h-1&&rowOk(y1+1))y1++;
+  var sx=x0/k,sy=y0/k,sw=(x1-x0+1)/k,sh=(y1-y0+1)/k,sc=Math.min(4,D.outW/sw);
+  var out=document.createElement("canvas");out.width=Math.round(sw*sc);out.height=Math.round(sh*sc);
+  var o=out.getContext("2d",{willReadFrequently:true});o.imageSmoothingQuality="high";o.drawImage(src,sx,sy,sw,sh,0,0,out.width,out.height);
+  var OW=out.width,OH=out.height,im=o.getImageData(0,0,OW,OH),d=im.data,gv=new Float64Array(OW*OH),I=new Float64Array((OW+1)*(OH+1)),x,y;
+  for(i=0;i<OW*OH;i++)gv[i]=d[i*4]*.6+d[i*4+1]*.4;
+  for(y=0;y<OH;y++){var rs=0;for(x=0;x<OW;x++){rs+=gv[y*OW+x];I[(y+1)*(OW+1)+x+1]=I[y*(OW+1)+x+1]+rs}}
+  var R=Math.max(8,Math.round(OH/3)),dark=new Uint8Array(OW*OH);
+  for(y=0;y<OH;y++)for(x=0;x<OW;x++){var xa=Math.max(0,x-R),xb=Math.min(OW,x+R),ya=Math.max(0,y-R),yb=Math.min(OH,y+R);
+    var m=(I[yb*(OW+1)+xb]-I[ya*(OW+1)+xb]-I[yb*(OW+1)+xa]+I[ya*(OW+1)+xa])/((xb-xa)*(yb-ya));dark[y*OW+x]=gv[y*OW+x]<m*D.soglia?1:0}
+  var rr=Math.max(1,Math.round(OH/D.segmenti));
+  for(y=0;y<OH;y++)for(x=0;x<OW;x++){var v=0;for(var dy=-rr;dy<=rr&&!v;dy++)for(var dx=-rr;dx<=rr&&!v;dx++){var xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<OW&&yy<OH&&dark[yy*OW+xx])v=1}
+    var j=(y*OW+x)*4;d[j]=d[j+1]=d[j+2]=v?0:255;d[j+3]=255}
+  o.putImageData(im,0,0);
+  return out;
 }
 /* riconoscimento del testo con lo stesso motore (dati delle lingue in vendor/tesseract/lang) */
 /* il motore è condiviso: senza parametri si torna alla lettura a blocchi (6, il predefinito di Tesseract.js), così una lettura
@@ -2005,7 +2064,9 @@ var S={
   edgeClean:edgeClean,
   workFrom:workFrom,
   flatScan:flatScan,
-  insetQuad:insetQuad
+  insetQuad:insetQuad,
+  unisciFoto:unisciFoto,
+  display:display
 };
 G.Scansione=S;
 })(typeof window!=="undefined"?window:self);
