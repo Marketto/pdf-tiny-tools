@@ -3,11 +3,15 @@
    loop (tono a 17 kHz, −50 dB: non si sente; niente basse frequenze, che alcuni telefoni trasformano in vibrazione)
    che porta anche il riquadro del lettore con l'avanzamento e i pulsanti per fermare. Su iPhone non basta.
    Usato da Schiaccia PDF (index.html) e da altre app sullo stesso dominio (per esempio Kapibo).
-   window.Sfondo: version, ios, inizia({titolo, app, icone, ferma}), aggiorna(titolo, subito), finisci(), attivo(). */
+   window.Sfondo: version, ios, inizia({titolo, app, icone, ferma, soloNascosta}), aggiorna(titolo, subito), finisci(), attivo(). */
 (function () {
   "use strict";
   var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var el = null, n = 0, last = 0, opt = {};
+  var el = null, n = 0, last = 0, opt = {}, vis = false;
+  function suona() { try { var pr = el && el.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) { /* niente */ } }
+  function zitto() { try { if (el) el.pause(); } catch (e) { /* niente */ } }
+  /* soloNascosta: il tono parte solo con l'app nascosta o lo schermo spento (con l'app aperta non serve e si sente nel lettore) */
+  function onVis() { if (!n || !opt.soloNascosta) return; if (document.hidden) suona(); else zitto(); }
   function humWav() {
     /* 12 s (720 periodi esatti): Chrome per Android mostra il riquadro del lettore solo per audio di almeno 5 s */
     var sr = 44100, k = sr * 12, b = new ArrayBuffer(44 + k * 2), v = new DataView(b);
@@ -28,7 +32,8 @@
       opt = o || {};
       try {
         if (!el) { el = new Audio(URL.createObjectURL(humWav())); el.loop = true; el.setAttribute("playsinline", ""); }
-        var pr = el.play(); if (pr && pr.catch) pr.catch(function () {});
+        if (opt.soloNascosta) { if (!vis) { document.addEventListener("visibilitychange", onVis); vis = true; } if (document.hidden) suona(); }
+        else suona();
         if (navigator.mediaSession) {
           var stop = function () { if (opt.ferma) opt.ferma(); };
           navigator.mediaSession.setActionHandler("pause", stop);

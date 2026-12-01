@@ -979,14 +979,15 @@ async function versoLeggibile(cv,a,b,prima){
 /* R-SCN-44: verso e inclinazione di un foglio unito (pezzi di scontrino: l'OSD da solo sbaglia spesso il verso). Su un
    ritaglio quadrato centrale l'OSD propone l'asse; una lettura vera nei due versi di quell'asse (o nei quattro, se l'OSD non
    risponde) decide. Restituisce {deg, skew, script} come autoOrient */
-async function versoLetto(cv){
+async function versoLetto(cv,soli){
   var s=Math.min(cv.width,cv.height),k=Math.min(1,CFG.scan.sideReadW/s),c=document.createElement("canvas");
   c.width=Math.max(1,Math.round(s*k));c.height=c.width;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);
   g.drawImage(cv,(cv.width-s)/2,(cv.height-s)/2,s,s,0,0,c.width,c.height);
-  var cand=[0,180,90,270],script=null,deg=0;
+  /* soli: versi possibili già noti a chi chiama (R-SCN-48: scontrino unito, più alto che largo) → metà delle prove */
+  var cand=soli&&soli.length?soli.slice():[0,180,90,270],script=null,deg=cand[0];
   if(!ocrBad){
     try{var w=await ocrWorker();ocrTouch();var r=(await w.detect(c)).data;
-      if(r&&r.orientation_degrees!=null&&r.orientation_confidence>=.5){var od=r.orientation_degrees;cand=[od,(od+180)%360]}
+      if(r&&r.orientation_degrees!=null&&r.orientation_confidence>=.5){var od=r.orientation_degrees;if(!soli||soli.indexOf(od)>=0)cand=[od,(od+180)%360].filter(function(x){return !soli||soli.indexOf(x)>=0})}
       if(r&&r.script_confidence>=1)script=r.script}catch(e){}
     try{
       var wr=await ocrRecWorker(recLang||"eng"),bc=-1;
@@ -1641,7 +1642,8 @@ function uniComponi(cvs,st){
     var wmax=Math.max.apply(null,wid);
     for(k2=0;k2<P;k2++){if(wid[k2]<.02){row.push(INF);continue}
       var lo=ax?B[k2][1]:B[k2][0],hi=ax?B[k2][3]:B[k2][2],d=Math.min(t-lo,hi-t)/(hi-lo);
-      row.push(4*(wmax-wid[k2])+(d<.12?(.12-d)/.12*1.5:0))}
+      /* R-SCN-50: un pezzo che non copre tutto il traverso (foglio uscito dalla foto) perde testo: pesa più della vicinanza ai capi */
+      row.push((U.copre||4)*(wmax-wid[k2])+(d<.12?(.12-d)/.12*1.5:0))}
     C.push(row);
   }
   function seam(k,j,t){var cost=0,m=0;for(var q=p0;q<p1;q+=3){var xy=XY(t,q),g1=at(src[k],xy[0],xy[1]),g2=at(src[j],xy[0],xy[1]);if(g1<0||g2<0)continue;cost+=Math.abs(g1-g2)+.6*(510-g1-g2);m++}return m?1+4*cost/m/255:INF}
@@ -1931,18 +1933,56 @@ function pezzoDritto(cv){var sk=-findSkew(cv);if(Math.abs(sk)>=.3&&Math.abs(sk)<
 async function unisciFoto(srcs,opts){
   opts=opts||{};var cvs=[],r=null;
   try{
-    for(var i=0;i<srcs.length;i++){if(opts.onStep)opts.onStep(i+1,srcs.length);cvs.push(pezzoDritto((await pagina(srcs[i],{stile:opts.stile||"photo",max:opts.max,dritto:true})).canvas))}
+    for(var i=0;i<srcs.length;i++){if(opts.onStep)opts.onStep(i+1,srcs.length);cvs.push(pezzoDritto((await pagina(srcs[i],{stile:opts.stile||"photo",max:opts.max||CFG.scan.uniMax,dritto:true})).canvas))}
     r=unisci(cvs);
     if(r&&r.esclusi.length)r=await unisciTesto(cvs,r.stato,{});
     if(r&&srcs.length-r.esclusi.length>=2){
-      var tmo,late=new Promise(function(res){tmo=setTimeout(function(){res(null)},CFG.scan.orientMs||25000)});
-      var au=await Promise.race([versoLetto(r.canvas),late]);clearTimeout(tmo);
+      /* opts.alto: il foglio unito è più alto che largo (scontrini): se è coricato restano solo 90 e 270, se no 0 e 180 */
+      var soli=opts.alto?(r.canvas.width>r.canvas.height?[90,270]:[0,180]):null;
+      var tmo,late=new Promise(function(res){tmo=setTimeout(function(){res(null)},opts.orientMs||CFG.scan.orientMs||25000)});
+      var au=await Promise.race([versoLetto(r.canvas,soli),late]);clearTimeout(tmo);
+      /* tempo scaduto ma il foglio è di certo coricato: almeno un quarto di giro */
+      if(!au&&soli&&soli[0]===90)au={deg:90,skew:0};
       if(au){var r2=uniGira(r.stato,au.deg+au.skew);if(r2){r2.esclusi=r.esclusi;r.canvas.width=r.canvas.height=0;r=r2}}
     }
   }catch(e){r=null}
   cvs.forEach(function(c){c.width=c.height=0});
   if(!r||srcs.length-r.esclusi.length<2)return null;
   return {canvas:r.canvas,esclusi:r.esclusi,giunte:r.giunte||[]};
+}
+/* R-SCN-49: zero barrato (Ø, stampanti degli scontrini come Lidl) letto come 8, 9 o 6. Si guarda la forma di ogni carattere
+   letto: un 8 ha la «vita» (a metà altezza i bordi rientrano), un 9 sotto a sinistra è vuoto, un 6 sopra a destra è vuoto;
+   lo zero barrato è un ovale pieno. Corregge al posto symbol.text e word.text nei blocchi di Tesseract (blocks: true) e
+   ritorna quante cifre ha cambiato. Gli 8, 9 e 6 veri di un carattere normale restano come sono. */
+function zeriBarrati(cv,blocks){
+  if(!cv||!blocks)return 0;
+  var g=cv.getContext("2d",{willReadFrequently:true}),n=0,Z=CFG.scan.zeri;
+  function forma(bb){
+    var x0=Math.max(0,bb.x0|0),y0=Math.max(0,bb.y0|0),w=Math.min(cv.width,bb.x1|0)-x0,h=Math.min(cv.height,bb.y1|0)-y0;
+    if(w<4||h<8||w>h*1.2)return null;
+    var d=g.getImageData(x0,y0,w,h).data,v=new Float32Array(w*h),mn=255,mx=0,i;
+    for(i=0;i<w*h;i++){v[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;if(v[i]<mn)mn=v[i];if(v[i]>mx)mx=v[i]}
+    if(mx-mn<40)return null;
+    var th=(mn+mx)/2,ink=function(x,y){return v[y*w+x]<th};
+    function lr(y){var a=-1,b=-1;for(var x=0;x<w;x++)if(ink(x,y)){if(a<0)a=x;b=x}return a<0?null:[a/w,b/w]}
+    function band(f0,f1){var L=1,R=0,k=0;for(var y=Math.round(h*f0);y<Math.round(h*f1);y++){var e=lr(y);if(e){L=Math.min(L,e[0]);R=Math.max(R,e[1]);k++}}return k?[L,R]:null}
+    function fill(fx0,fx1,fy0,fy1){var k=0,t=0;for(var y=Math.round(h*fy0);y<Math.round(h*fy1);y++)for(var x=Math.round(w*fx0);x<Math.round(w*fx1);x++){t++;if(ink(x,y))k++}return t?k/t:0}
+    /* a metà: la riga più stretta (la «vita» di un 8 è sottile, i fianchi degli anelli no) */
+    function stretta(f0,f1){var best=null;for(var y=Math.round(h*f0);y<Math.round(h*f1);y++){var e=lr(y);if(e&&(!best||e[1]-e[0]<best[1]-best[0]))best=e}return best}
+    var up=band(.18,.35),mid=stretta(.38,.62),dn=band(.65,.82);if(!up||!mid||!dn)return null;
+    return {vita:Math.max(mid[0]-Math.min(up[0],dn[0]),Math.max(up[1],dn[1])-mid[1]),bassoSx:fill(0,.3,.55,.85),altoDx:fill(.7,1,.15,.45)};
+  }
+  for(var b of blocks)for(var p of b.paragraphs||[])for(var l of p.lines||[])for(var wd of l.words||[]){
+    var ch=false,txt="";
+    for(var sy of wd.symbols||[]){
+      var t=sy.text;
+      if(t==="8"||t==="9"||t==="6"){var f=forma(sy.bbox);
+        if(f&&((t==="8"&&f.vita<Z.vita)||(t==="9"&&f.bassoSx>Z.lato)||(t==="6"&&f.altoDx>Z.lato))){sy.text="0";ch=true;n++}}
+      txt+=sy.text;
+    }
+    if(ch)wd.text=txt;
+  }
+  return n;
 }
 /* R-SCN-47: display retroilluminato (contatori, bilance, strumenti): trova il riquadro luminoso e verde o giallo-verde (non i
    colori caldi di muri e legno) più grande, lo
@@ -2071,6 +2111,7 @@ var S={
   insetQuad:insetQuad,
   unisciFoto:unisciFoto,
   pezzoDritto:pezzoDritto,
+  zeriBarrati:zeriBarrati,
   display:display
 };
 G.Scansione=S;

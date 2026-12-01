@@ -46,6 +46,8 @@ window.CONFIG = {
   scan: {
     ocrIdleMs: 60000,      // R-APP-17: dopo quanto tempo senza usarli si spengono i motori di Tesseract
     display: { side: 400, luce: 110, sat: 45, verde: 25, rosso: 10, minPx: 150, largo: 1.6, pieno: .3, outW: 1400, soglia: .8, segmenti: 70 }, // R-SCN-47: display retroilluminato
+    zeri: { vita: .11, lato: .4 }, // R-SCN-49: zero barrato letto 8 (senza «vita»), 9 o 6 (lato pieno)
+    uniMax: 2400,        // R-SCN-48: lato massimo di ogni foto preparata in unisciFoto (basta per il testo, molto più veloce)
     sideSureConf: 4,     // R-SCN-41: sotto questa fiducia dell'OSD il verso di una pagina coricata lo decide una lettura vera
     sideReadW: 1000,     // R-SCN-41: larghezza della fascia letta per la prova del verso
     orientMs: 25000,       // R-SCN-39: attesa massima della domanda sull orientamento, poi la pagina va avanti dritta
@@ -79,7 +81,7 @@ window.CONFIG = {
     fit: { on: true, size: 1000, n: 28, band: 0.035, sat: 1.2, paper: 160, inner: 0.7, step: 30, min: 0.6, inset: 2 },
     /* unisci (R-SCN-43): lato dei pezzi per i punti caratteristici, quanti punti, corrispondenze minime per un lato e per una
        giunta «sicura», passo delle fasce, misure massime del foglio unito, quanto sposta una freccia (frazione del pezzo) */
-    unisci: { side: 1200, punti: 2000, minIn: 12, sicura: 40, passo: 6, maxSide: 16000, maxArea: 16000000, riga: 0.018, hintMax: 8 },
+    unisci: { side: 1200, punti: 2000, copre: 20, minIn: 12, sicura: 40, passo: 6, maxSide: 16000, maxArea: 16000000, riga: 0.018, hintMax: 8 },
     edges: { size: 480, minGrad: 3, lines: 28, outside: 0.15, minArea: 0.08,
       miss: 1, unseen: 0.3, cont: 2, contReach: 0.1, contPaper: 60, contInk: 50, growSat: 60,
       keep: 5, sideRange: 0.3, sideTilt: 12, paperSat: 35, cutInk: 0.4,

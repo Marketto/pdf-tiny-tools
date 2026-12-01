@@ -728,6 +728,17 @@ for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"
   });
   check(disp.ok && disp.w > disp.h * 2 && disp.none, `Scansione riusabile (R-SCN-47): display trovato e ritagliato (${disp.w}×${disp.h}), nessun display in un foglio grigio`);
   check(disp.uni, "Scansione riusabile (R-SCN-48): Scansione.unisciFoto disponibile per le altre app");
+  const zz = await page.evaluate(() => {
+    // otto vero (due anelli con la vita) e zero barrato (ovale con la barra), entrambi «letti» come 8
+    const c = document.createElement("canvas"); c.width = 200; c.height = 100; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 200, 100); g.strokeStyle = "#000"; g.lineWidth = 7;
+    g.beginPath(); g.ellipse(50, 30, 16, 18, 0, 0, 7); g.stroke(); g.beginPath(); g.ellipse(50, 70, 20, 20, 0, 0, 7); g.stroke();
+    g.beginPath(); g.ellipse(150, 50, 22, 40, 0, 0, 7); g.stroke(); g.beginPath(); g.moveTo(135, 82); g.lineTo(165, 18); g.stroke();
+    const sym = (x0, x1) => ({ text: "8", bbox: { x0, y0: 8, x1, y1: 92 } });
+    const w1 = { text: "8", symbols: [sym(26, 74)] }, w2 = { text: "8", symbols: [sym(124, 176)] };
+    const n = Scansione.zeriBarrati(c, [{ paragraphs: [{ lines: [{ words: [w1, w2] }] }] }]);
+    return { n, a: w1.text, b: w2.text };
+  });
+  check(zz.a === "8" && zz.b === "0" && zz.n === 1, `Scansione riusabile (R-SCN-49): zero barrato letto 8 diventa 0, l'8 vero resta (${zz.a} ${zz.b})`);
   check(!errors.length, "Scansione riusabile: nessun errore JavaScript" + (errors.length ? " → " + errors.join("; ") : ""));
   await ctx.close();
 }
