@@ -1916,19 +1916,22 @@ async function pagina(file,opts){
      degli angoli a mano, che taglierebbe il testo vicino ai bordi */
   var full=!f;if(full)f=insetQuad(work,0);
   var p={work:work,q:f.q,mids:f.mids,rot:0,style:null,refined:!!f.edge||full,flat:!!f.flat,max:opts.max};
-  /* pezzo da unire (R-SCN-47): niente verso suo, lo decide il foglio intero */
+  /* pezzo da unire (R-SCN-48): niente verso suo, lo decide il foglio intero */
   if(opts.dritto)p.auto={deg:0,skew:0,script:null};
   var cv=await costruisci(p,opts.stile||"doc",opts.hooks);
   work.width=work.height=0;
   return {canvas:cv,deg:p.auto?p.auto.deg:0,script:p.auto?p.auto.script:null,trovato:!!(f.edge||f.flat||f.q)};
 }
-/* R-SCN-47: Unisci da altre app (Kapibo, scontrini lunghi in più foto): foto → pezzi distesi e dritti come in «Pezzi da
+/* R-SCN-46: un pezzo da unire, senza verso deciso, raddrizzato sulle sue righe (se no ogni pezzo resta storto a modo
+   suo). Lo stesso passaggio di uniCanvas nella pagina: tenerli uguali (o far usare questa anche alla pagina) */
+function pezzoDritto(cv){var sk=-findSkew(cv);if(Math.abs(sk)>=.3&&Math.abs(sk)<=15){var t2=turnCanvas(cv,0,sk);cv.width=cv.height=0;return t2}return cv}
+/* R-SCN-48: Unisci da altre app (Kapibo, scontrini lunghi in più foto): foto → pezzi distesi e dritti come in «Pezzi da
    unire», unisci, se servono le parole (R-SCN-45), verso e inclinazione del foglio intero (R-SCN-44). Lo stesso giro di
    uniOpen nella pagina, senza la schermata. Ritorna {canvas, esclusi, giunte} o null (meno di due pezzi uniti). */
 async function unisciFoto(srcs,opts){
   opts=opts||{};var cvs=[],r=null;
   try{
-    for(var i=0;i<srcs.length;i++){if(opts.onStep)opts.onStep(i+1,srcs.length);cvs.push((await pagina(srcs[i],{stile:opts.stile||"photo",max:opts.max,dritto:true})).canvas)}
+    for(var i=0;i<srcs.length;i++){if(opts.onStep)opts.onStep(i+1,srcs.length);cvs.push(pezzoDritto((await pagina(srcs[i],{stile:opts.stile||"photo",max:opts.max,dritto:true})).canvas))}
     r=unisci(cvs);
     if(r&&r.esclusi.length)r=await unisciTesto(cvs,r.stato,{});
     if(r&&srcs.length-r.esclusi.length>=2){
@@ -1941,7 +1944,7 @@ async function unisciFoto(srcs,opts){
   if(!r||srcs.length-r.esclusi.length<2)return null;
   return {canvas:r.canvas,esclusi:r.esclusi,giunte:r.giunte||[]};
 }
-/* R-SCN-46: display retroilluminato (contatori, bilance, strumenti): trova il riquadro luminoso e colorato più grande, lo
+/* R-SCN-47: display retroilluminato (contatori, bilance, strumenti): trova il riquadro luminoso e colorato più grande, lo
    allarga dove la luce cala verso i bordi, lo ritaglia ingrandito e lo rende in bianco e nero con una soglia locale,
    ingrossando il nero perché le cifre a segmenti diventino tratti continui. null se nella foto non c'è un display. */
 function display(src){
@@ -2066,6 +2069,7 @@ var S={
   flatScan:flatScan,
   insetQuad:insetQuad,
   unisciFoto:unisciFoto,
+  pezzoDritto:pezzoDritto,
   display:display
 };
 G.Scansione=S;

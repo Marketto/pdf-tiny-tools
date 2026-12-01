@@ -726,8 +726,8 @@ for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"
     const d = Scansione.display(c), none = Scansione.display((() => { const e = document.createElement("canvas"); e.width = 400; e.height = 300; const h = e.getContext("2d"); h.fillStyle = "#eee"; h.fillRect(0, 0, 400, 300); return e; })());
     return { ok: !!d, w: d && d.width, h: d && d.height, none: none === null, uni: typeof Scansione.unisciFoto === "function" };
   });
-  check(disp.ok && disp.w > disp.h * 2 && disp.none, `Scansione riusabile (R-SCN-46): display trovato e ritagliato (${disp.w}×${disp.h}), nessun display in un foglio grigio`);
-  check(disp.uni, "Scansione riusabile (R-SCN-47): Scansione.unisciFoto disponibile per le altre app");
+  check(disp.ok && disp.w > disp.h * 2 && disp.none, `Scansione riusabile (R-SCN-47): display trovato e ritagliato (${disp.w}×${disp.h}), nessun display in un foglio grigio`);
+  check(disp.uni, "Scansione riusabile (R-SCN-48): Scansione.unisciFoto disponibile per le altre app");
   check(!errors.length, "Scansione riusabile: nessun errore JavaScript" + (errors.length ? " → " + errors.join("; ") : ""));
   await ctx.close();
 }
