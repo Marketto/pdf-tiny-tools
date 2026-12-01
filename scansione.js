@@ -1944,14 +1944,15 @@ async function unisciFoto(srcs,opts){
   if(!r||srcs.length-r.esclusi.length<2)return null;
   return {canvas:r.canvas,esclusi:r.esclusi,giunte:r.giunte||[]};
 }
-/* R-SCN-47: display retroilluminato (contatori, bilance, strumenti): trova il riquadro luminoso e colorato più grande, lo
+/* R-SCN-47: display retroilluminato (contatori, bilance, strumenti): trova il riquadro luminoso e verde o giallo-verde (non i
+   colori caldi di muri e legno) più grande, lo
    allarga dove la luce cala verso i bordi, lo ritaglia ingrandito e lo rende in bianco e nero con una soglia locale,
    ingrossando il nero perché le cifre a segmenti diventino tratti continui. null se nella foto non c'è un display. */
 function display(src){
   var D=CFG.scan.display,W=src.width,H=src.height,k=Math.min(1,D.side/Math.max(W,H)),w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k));
   var sm=document.createElement("canvas");sm.width=w;sm.height=h;var g=sm.getContext("2d",{willReadFrequently:true});g.drawImage(src,0,0,w,h);
   var px=g.getImageData(0,0,w,h).data,lcd=new Uint8Array(w*h),i;sm.width=sm.height=0;
-  for(i=0;i<w*h;i++){var r=px[i*4],gg=px[i*4+1],b=px[i*4+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);lcd[i]=mx>D.luce&&mx-mn>D.sat&&gg>=b+D.verde&&gg>100?1:0}
+  for(i=0;i<w*h;i++){var r=px[i*4],gg=px[i*4+1],b=px[i*4+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);lcd[i]=mx>D.luce&&mx-mn>D.sat&&gg>=b+D.verde&&gg>=r-D.rosso&&gg>100?1:0}
   var lab=new Int32Array(w*h).fill(-1),st=[],best=null;
   for(var s0=0;s0<w*h;s0++){
     if(!lcd[s0]||lab[s0]>=0)continue;
