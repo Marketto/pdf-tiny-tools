@@ -1592,7 +1592,25 @@ function uniRansac(M){
   }
   if(bestIn.length<8)return null;
   var T2=uniFit(bestIn);bestIn=uniInl(T2,M);if(bestIn.length<8)return null;
-  return {T:uniFit(bestIn),n:bestIn.length};
+  return uniDritta({T:uniFit(bestIn),n:bestIn.length},M,uniInl);
+}
+/* R-SCN-52: i pezzi sono già raddrizzati uno per uno, quindi tra loro c'è solo spostamento e scala. Con un tratto in comune
+   stretto la rotazione si stima male (qualche grado) e il pezzo esce storto: si rifà il conto senza rotazione e lo si tiene
+   se mette d'accordo quasi tanti punti quanti quello libero (se no il pezzo era davvero girato) */
+function uniFitDritto(M){
+  var n=M.length,ax=0,ay=0,bx=0,by=0,i;for(i=0;i<n;i++){ax+=M[i][0].x;ay+=M[i][0].y;bx+=M[i][1].x;by+=M[i][1].y}ax/=n;ay/=n;bx/=n;by/=n;
+  var num=0,den=0;for(i=0;i<n;i++){var dbx=M[i][1].x-bx,dby=M[i][1].y-by;num+=(M[i][0].x-ax)*dbx+(M[i][0].y-ay)*dby;den+=dbx*dbx+dby*dby}
+  var k=den>0?num/den:1;return {c:k,s:0,tx:ax-k*bx,ty:ay-k*by};
+}
+function uniDritta(r,M,inl,min){
+  var U=CFG.scan.unisci;if(!r||U.dritto===false)return r;
+  var I=inl(r.T,M);if(I.length<4)return r;
+  var D=uniFitDritto(I),ID=inl(D,M);if(ID.length>=4){D=uniFitDritto(ID);ID=inl(D,M)}
+  var k=Math.hypot(D.c,D.s);if(k<.6||k>1.6)return r;
+  /* sul tratto in comune le righe dei due pezzi possono pendere un poco l'una sull'altra (carta stropicciata, distensione):
+     meglio un foglio dritto con la giunta da controllare che un pezzo storto. Il numero resta quello del confronto libero:
+     dice quanto è sicuro che i due pezzi si tocchino lì */
+  return ID.length>=Math.max(min||6,r.n*(U.drittoQuota||.3))?{T:D,n:r.n,dritto:true}:r;
 }
 function uniComp(A,B){return {c:A.c*B.c-A.s*B.s,s:A.s*B.c+A.c*B.s,tx:A.c*B.tx-A.s*B.ty+A.tx,ty:A.s*B.tx+A.c*B.ty+A.ty}}
 function uniInv(T){var d=T.c*T.c+T.s*T.s,c=T.c/d,s=-T.s/d;return {c:c,s:s,tx:-(c*T.tx-s*T.ty),ty:-(s*T.tx+c*T.ty)}}
@@ -1722,7 +1740,8 @@ function uniRansacTol(M,tol,min){
   function inl(T){return M.filter(function(m){var x=T.c*m[1].x-T.s*m[1].y+T.tx,y=T.s*m[1].x+T.c*m[1].y+T.ty;return Math.hypot(x-m[0].x,y-m[0].y)<tol})}
   for(var it=0;it<400;it++){var i=Math.floor(rnd()*M.length),j=Math.floor(rnd()*M.length);if(i===j)continue;var T=uniSim2(M[i],M[j]);if(!T)continue;
     var sc=Math.hypot(T.c,T.s),ang=Math.atan2(T.s,T.c)*180/Math.PI;if(sc<.6||sc>1.6||Math.abs(ang)>12)continue;var I=inl(T);if(I.length>best.length)best=I}
-  if(best.length<min)return null;var T2=uniFit(best);best=inl(T2);if(best.length<min)return null;return {T:uniFit(best),n:best.length};
+  if(best.length<min)return null;var T2=uniFit(best);best=inl(T2);if(best.length<min)return null;
+  var r=uniDritta({T:uniFit(best),n:best.length},M,function(T){return inl(T)},min);return r.n>=min?r:null;
 }
 /* lato tra due pezzi dalle parole: coppie di parole uguali (o quasi, lette male) e poco ripetute, poi la similitudine che ne
    mette d'accordo di più. Il testo resiste dove i punti no: carta stropicciata, luce diversa, scale diverse */
@@ -2068,7 +2087,7 @@ var S={
   version:"dev",
   setPerf:function(on){PERF=!!on},
   ocrState:function(){return {started:!!ocrP,bad:ocrBad}},
-  unisci:unisci,unisciTesto:unisciTesto,uniSposta:uniSposta,unisciProva:unisciProva,uniGira:uniGira,versoLetto:versoLetto,_uni:{giroT:uniGiroT,parole:uniParole,testoLato:uniTestoLato,simile:uniSimile,norm:uniNorm,feats:uniFeats,match:uniMatch,giro:uniGiro,sim2:uniSim2,fit:uniFit,ransac:uniRansac,comp:uniComp,inv:uniInv,ham:uniHam},
+  unisci:unisci,unisciTesto:unisciTesto,uniSposta:uniSposta,unisciProva:unisciProva,uniGira:uniGira,versoLetto:versoLetto,_uni:{giroT:uniGiroT,fitDritto:uniFitDritto,parole:uniParole,testoLato:uniTestoLato,simile:uniSimile,norm:uniNorm,feats:uniFeats,match:uniMatch,giro:uniGiro,sim2:uniSim2,fit:uniFit,ransac:uniRansac,comp:uniComp,inv:uniInv,ham:uniHam},
   pagina:pagina,testo:testo,costruisci:costruisci,quadSane:quadSane,parole:parole,perOcr:perOcr,luceUniforme:luceUniforme,luceIrregolare:luceIrregolare,fasceInclinate:fasceInclinate,tsvParole:tsvParole,
   dist:dist,
   homography:homography,
