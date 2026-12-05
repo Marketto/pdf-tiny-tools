@@ -94,6 +94,7 @@ window.CONFIG = {
        raggio coarse (frazioni della pagina); bordo netto = pendenza della luce oltre sharp per pixel; la luce fine parte dal foglio pulito
        (luce ≥ seed di quella del foglio) e si allarga solo cambiando di meno di step per pixel; schiarimento al massimo maxGain;
        attorno ai tratti la luce si prende dal foglio raggiunto entro fill px (niente aloni) */
+    ombre: { soglia: 1.4, lato: 1000, raggio: 0.02, bianco: 245, maxGain: 3 }, // R-SCN-51: ombre nette (il telefono sul foglio): luce irregolare oltre soglia (sfondo chiaro/scuro), sfondo per chiusura (massimo poi minimo) su una copia con il lato corto di «lato» px e raggio «raggio» del lato corto; guadagno fino a maxGain per portarlo a «bianco»
     shade: { on: true, size: 1000, fine: 0.006, coarse: 0.04, sharp: 0.015, step: 0.005, seed: 0.97, maxGain: 1.5, fill: 6 },
     /* distensione delle pieghe (R-SCN-27): analisi su una copia con il lato lungo di size px; una linea conta se lunga almeno minLen della pagina
        e piatta (larga almeno 4 volte l'altezza, alta al massimo maxH); la mappa si calcola su una griglia grid×grid con pesi gaussiani

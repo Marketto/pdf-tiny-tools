@@ -911,7 +911,10 @@ function turnCanvas(src,quarter,skew){
 }
 /* inclinazione delle righe: l'angolo che rende più nitido il profilo orizzontale dei pixel scuri */
 function findSkew(cv){
-  var c=scaledGray(cv,1000),w=c.width,h=c.height,d=c.getContext("2d").getImageData(0,0,w,h).data,xs=[],ys=[],sum=0,i;
+  var c=scaledGray(cv,1000);
+  /* ombra netta (R-SCN-51): senza luce uniforme l'ombra intera conta come inchiostro e il suo bordo decide l'inclinazione */
+  try{if(luceIrregolare(c)>CFG.scan.ombre.soglia){var c2=luceUniforme(c);c.width=c.height=0;c=c2}}catch(e){}
+  var w=c.width,h=c.height,d=c.getContext("2d").getImageData(0,0,w,h).data,xs=[],ys=[],sum=0,i;
   for(i=0;i<w*h;i++)sum+=d[i*4];
   var lim=Math.min(150,sum/(w*h)-45);
   for(var y=0;y<h;y+=1)for(var x=0;x<w;x+=2)if(d[(y*w+x)*4]<lim){xs.push(x-w/2);ys.push(y-h/2)}
@@ -1337,6 +1340,23 @@ function shadeMap(cv){
   for(i=0;i<n;i++){var v=Math.min(C.maxGain,Math.max(1,B[i]/Math.max(L[i],1)));G[i]=v;if(v>1.02)any=true}
   return any?{w:W,h:H,g:G}:null;
 }
+/* R-SCN-51: ombre nette (il telefono che fa ombra sul foglio). La mappa delle pieghe le lascia (i bordi netti la fermano) e
+   lascia un alone; qui lo sfondo si stima per chiusura (massimo e poi minimo sulla stessa finestra: le scritte spariscono, il
+   bordo dell'ombra resta dov'è), su una copia con il lato corto fisso (un foglio lungo non perde risoluzione di traverso).
+   Solo se la luce è davvero irregolare: le zone stampate grandi (caselle grigie) altrimenti si sbiancherebbero. {w,h,g} o null */
+function ombreMap(cv){
+  var C=CFG.scan.ombre;if(!C||luceIrregolare(cv)<=C.soglia)return null;
+  var k=Math.min(1,C.lato/Math.min(cv.width,cv.height)),W=Math.max(8,Math.round(cv.width*k)),H=Math.max(8,Math.round(cv.height*k)),n=W*H,i;
+  var c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d",{willReadFrequently:true});g.drawImage(cv,0,0,W,H);
+  var d=g.getImageData(0,0,W,H).data;c.width=c.height=0;
+  var L=new Float32Array(n);for(i=0;i<n;i++)L[i]=Math.max(d[i*4],d[i*4+1],d[i*4+2]);
+  var r=Math.max(2,Math.round(Math.min(W,H)*C.raggio)),M=shMax(L,W,H,r);
+  for(i=0;i<n;i++)M[i]=255-M[i];M=shMax(M,W,H,r);for(i=0;i<n;i++)M[i]=255-M[i];
+  M=shBlur(M,W,H,1.5);
+  var G=new Float32Array(n),any=false;
+  for(i=0;i<n;i++){var v=Math.min(C.maxGain,Math.max(1,C.bianco/Math.max(M[i],20)));G[i]=v;if(v>1.05)any=true}
+  return any?{w:W,h:H,g:G}:null;
+}
 /* applica il guadagno alla pagina intera (interpolato), a blocchi di righe */
 async function shadeApply(cv,M){
   var W=cv.width,H=cv.height,ctx=cv.getContext("2d",{willReadFrequently:true}),img=ctx.getImageData(0,0,W,H),o=img.data,sx=(M.w-1)/Math.max(1,W-1),sy=(M.h-1)/Math.max(1,H-1);
@@ -1466,7 +1486,19 @@ async function costruisci(p,style,hooks){
   /* angoli a mano (R-SCN-32): solo la prospettiva degli angoli scelti */
   if(p.manual)p.refined=true;
   if(!p.refined){var rf=null;try{rf=refineQuad(p.work,p.q,p.mids);if(rf&&quadScore(p.work,rf.q)<quadScore(p.work,p.q))rf=null}catch(e){rf=null}if(rf){p.q=rf.q;p.mids=rf.mids}p.refined=true}
-  var cv=await pageCanvas({work:p.work,q:p.q,mids:p.mids,style:style,max:p.max});
+  /* ombre nette (R-SCN-51), come quella del telefono: la pulizia della luce di Documento e B/N le scurisce ai bordi (alone).
+     Prova su una copia piccola; se la luce è davvero irregolare la pagina si fa naturale, si toglie l'ombra e poi si pulisce */
+  var cv=null;
+  if(style!=="photo"&&!p.manual&&CFG.scan.ombre){
+    try{var pr=await pageCanvas({work:p.work,q:p.q,mids:p.mids,style:"photo",max:800}),irr=luceIrregolare(pr);pr.width=pr.height=0;
+      if(irr>CFG.scan.ombre.soglia){var to=performance.now();
+        cv=await pageCanvas({work:p.work,q:p.q,mids:p.mids,style:"photo",max:p.max});
+        var om=ombreMap(cv);if(om)await shadeApply(cv,om);
+        var cx=cv.getContext("2d",{willReadFrequently:true}),im=cx.getImageData(0,0,cv.width,cv.height);
+        im=await enhance(im,style);cx.putImageData(im,0,0);perf("ombre",to)}
+    }catch(e){cv=null}
+  }
+  if(!cv)cv=await pageCanvas({work:p.work,q:p.q,mids:p.mids,style:style,max:p.max});
   /* orientamento sulla pagina com'è uscita dai bordi (la distensione non lo cambia e il riconoscimento ci si trova meglio) */
   if(!p.auto){
     if(!ocrP&&!ocrBad&&hooks.ocrLoad)hooks.ocrLoad();
@@ -1717,7 +1749,7 @@ function uniScorri(cvs,sopra,pezzo,x0,w,cima,hB,below){
     var d=g.getImageData(0,0,Wz,Hb).data,a=new Float32Array(Wz*Hb);for(var i=0;i<a.length;i++)a[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;c.width=c.height=0;return a}
   /* A: la striscia che sta dalla parte della giunta negli altri pezzi; B: quella del pezzo nuovo */
   /* anche un poco girato (fondo di un pezzo che si curva): rotazione attorno al centro della giunta */
-  var A=strip(sopra,below?cima-Hb/Z:cima),cx=x0+w/2,BB=[],angs=U.scorriGradi||[0,-1.5,1.5,-3,3];
+  var A=strip(sopra,below?cima-Hb/Z:cima),cx=x0+w/2,BB=[],angs=U.scorriGradi||[0];
   angs.forEach(function(gd){var a=gd*Math.PI/180,R={c:Math.cos(a),s:Math.sin(a),tx:0,ty:0};R.tx=cx-(R.c*cx-R.s*cima);R.ty=cima-(R.s*cx+R.c*cima);
     BB.push(strip([{cv:pezzo.cv,T:uniComp(R,pezzo.T)}],below?cima:cima-Hb/Z))});
   var m0=Math.round(Wz*.06),best=-2,bo=0,bx=0,ba=0,omin=Math.max(6,Math.round(Hb*(U.scorriMin||.05)));
@@ -2100,6 +2132,7 @@ var S={
   shMax:shMax,
   shBlur:shBlur,
   shadeMap:shadeMap,
+  ombreMap:ombreMap,
   shadeApply:shadeApply,
   ufAt:ufAt,
   unfoldMap:unfoldMap,
