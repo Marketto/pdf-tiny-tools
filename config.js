@@ -81,7 +81,7 @@ window.CONFIG = {
     fit: { on: true, size: 1000, n: 28, band: 0.035, sat: 1.2, paper: 160, inner: 0.7, step: 30, min: 0.6, inset: 2 },
     /* unisci (R-SCN-43): lato dei pezzi per i punti caratteristici, quanti punti, corrispondenze minime per un lato e per una
        giunta «sicura», passo delle fasce, misure massime del foglio unito, quanto sposta una freccia (frazione del pezzo) */
-    unisci: { side: 1200, punti: 2000, copre: 20, minIn: 12, sicura: 40, passo: 6, maxSide: 16000, maxArea: 16000000, riga: 0.018, hintMax: 8, dritto: true, drittoQuota: 0.3 }, // R-SCN-52: lato senza rotazione se mette d'accordo almeno drittoQuota dei punti
+    unisci: { side: 1200, punti: 2000, copre: 20, minIn: 12, sicura: 40, passo: 6, maxSide: 16000, maxArea: 16000000, riga: 0.018, hintMax: 8, dritto: true, drittoQuota: 0.3, rifila: 0.97 }, // R-SCN-52: lato senza rotazione se mette d'accordo almeno drittoQuota dei punti
     edges: { size: 480, minGrad: 3, lines: 28, outside: 0.15, minArea: 0.08,
       miss: 1, unseen: 0.3, cont: 2, contReach: 0.1, contPaper: 60, contInk: 50, growSat: 60,
       keep: 5, sideRange: 0.3, sideTilt: 12, paperSat: 35, cutInk: 0.4,

@@ -2342,7 +2342,8 @@ if(PERF)window.__uni=uni;
 async function uniCanvas(p){var q={work:p.work,q:p.q,mids:p.mids,rot:p.rot,manual:p.manual,flat:p.flat,refined:true,auto:p.auto,unf:p.unf,max:p.max};
   var cv=await SC.costruisci(q,"photo");
   /* pezzi (R-SCN-46): senza verso deciso, ma ognuno raddrizzato sulle sue righe, se no ogni pezzo resta storto a modo suo */
-  if(p.pezzo)cv=SC.pezzoDritto(cv);
+  /* R-SCN-53: con i bordi della carta trovati il pezzo è già dritto; le righe decidono solo dove mancano */
+  if(p.pezzo&&!(p.flat||(p.prop&&p.prop.edge)))cv=SC.pezzoDritto(cv);
   return cv}
 async function uniOpen(sel){
   var list=Array.isArray(sel)?sel.slice():cap.pages.slice();if(list.length<2)return;
@@ -2362,7 +2363,7 @@ async function uniOpen(sel){
     if(r&&list.length-r.esclusi.length>=2){
       var tmo,late=new Promise(function(res){tmo=setTimeout(function(){res(null)},CFG.scan.orientMs||25000)});
       var au=await Promise.race([SC.versoLetto(r.canvas),late]);clearTimeout(tmo);
-      if(au){uni.script=au.script;var r2=SC.uniGira(r.stato,au.deg+au.skew);if(r2){r2.esclusi=r.esclusi;r2.girati=r.girati;r2.fila=r.fila;r.canvas.width=r.canvas.height=0;r=r2}}
+      if(au){uni.script=au.script;var bordi=list.every(function(p){return p.flat||(p.prop&&p.prop.edge)}),r2=SC.uniGira(r.stato,au.deg+(bordi?0:au.skew));if(r2){r2.esclusi=r.esclusi;r2.girati=r.girati;r2.fila=r.fila;r.canvas.width=r.canvas.height=0;r=r2}}
     }
   }catch(e){r=null}
   await loaderOff();
@@ -2411,7 +2412,8 @@ window.addEventListener("popstate",function(){uniShut()});
 /* «Fatto»: i pezzi diventano una pagina normale (foglio unito come «foto» già dritta), stile e rotazione come le altre */
 async function uniDone(){
   var r=uni.r,list=uni.list;if(!r)return;
-  var used=list.filter(function(p,i){return r.esclusi.indexOf(i)<0}),cv=r.canvas,W=cv.width,H=cv.height,q=[[0,0],[W,0],[W,H],[0,H]];
+  var used=list.filter(function(p,i){return r.esclusi.indexOf(i)<0}),cv=SC.uniRifila(r.canvas),W=cv.width,H=cv.height,q=[[0,0],[W,0],[W,H],[0,H]];
+  if(cv!==r.canvas)r.canvas.width=r.canvas.height=0;
   /* verso e inclinazione sono già quelli del foglio unito (R-SCN-44, uniOpen) */
   var first=used[0],np={work:cv,q:q,mids:SC.projMids(q),rot:0,style:null,flat:true,refined:true,manual:false,merged:true,
     auto:{deg:0,skew:0,script:uni.script||null},max:Math.max(W,H),parts:used};

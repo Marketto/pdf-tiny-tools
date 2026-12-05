@@ -1845,6 +1845,19 @@ function unisciProva(cvs){
   B.forEach(function(b){u=[Math.min(u[0],b[0]),Math.min(u[1],b[1]),Math.max(u[2],b[2]),Math.max(u[3],b[3])];mw=Math.max(mw,b[2]-b[0]);mh=Math.max(mh,b[3]-b[1])});
   return Math.max((u[2]-u[0])/mw,(u[3]-u[1])/mh)>1.15;
 }
+/* R-SCN-53: il foglio unito senza i margini bianchi di riempimento (righe e colonne di bordo quasi tutte bianco puro, dove nessun
+   pezzo arriva). Restituisce lo stesso canvas se non c'è niente da togliere */
+function uniRifila(cv){
+  var W=cv.width,H=cv.height;if(W<4||H<4)return cv;
+  var d=cv.getContext("2d",{willReadFrequently:true}).getImageData(0,0,W,H).data,lim=CFG.scan.unisci.rifila||.97;
+  function bianco(i){return d[i]>=254&&d[i+1]>=254&&d[i+2]>=254}
+  function col(x){var n=0;for(var y=0;y<H;y+=2)if(bianco((y*W+x)*4))n++;return n/Math.ceil(H/2)>=lim}
+  function row(y){var n=0;for(var x=0;x<W;x+=2)if(bianco((y*W+x)*4))n++;return n/Math.ceil(W/2)>=lim}
+  var x0=0,x1=W-1,y0=0,y1=H-1;
+  while(x0<x1&&col(x0))x0++;while(x1>x0&&col(x1))x1--;while(y0<y1&&row(y0))y0++;while(y1>y0&&row(y1))y1--;
+  if(x0===0&&y0===0&&x1===W-1&&y1===H-1)return cv;
+  var c=document.createElement("canvas");c.width=x1-x0+1;c.height=y1-y0+1;c.getContext("2d").drawImage(cv,-x0,-y0);return c;
+}
 /* gira tutto il foglio unito di g gradi in senso orario (verso e inclinazione trovati con versoLetto, R-SCN-44) e ricompone */
 function uniGira(st,g){
   if(!g)return null;var a=g*Math.PI/180,R={c:Math.cos(a),s:Math.sin(a),tx:0,ty:0};
@@ -1973,7 +1986,7 @@ async function pagina(file,opts){
   if(opts.dritto)p.auto={deg:0,skew:0,script:null};
   var cv=await costruisci(p,opts.stile||"doc",opts.hooks);
   work.width=work.height=0;
-  return {canvas:cv,deg:p.auto?p.auto.deg:0,script:p.auto?p.auto.script:null,trovato:!!(f.edge||f.flat||f.q)};
+  return {canvas:cv,deg:p.auto?p.auto.deg:0,script:p.auto?p.auto.script:null,trovato:!!(f.edge||f.flat||f.q),bordi:!full&&!!(f.edge||f.flat)};
 }
 /* R-SCN-46: un pezzo da unire, senza verso deciso, raddrizzato sulle sue righe (se no ogni pezzo resta storto a modo
    suo). Lo stesso passaggio di uniCanvas nella pagina: tenerli uguali (o far usare questa anche alla pagina) */
@@ -1984,7 +1997,9 @@ function pezzoDritto(cv){var sk=-findSkew(cv);if(Math.abs(sk)>=.3&&Math.abs(sk)<
 async function unisciFoto(srcs,opts){
   opts=opts||{};var cvs=[],r=null;
   try{
-    for(var i=0;i<srcs.length;i++){if(opts.onStep)opts.onStep(i+1,srcs.length);cvs.push(pezzoDritto((await pagina(srcs[i],{stile:opts.stile||"photo",max:opts.max||CFG.scan.uniMax,dritto:true})).canvas))}
+    /* R-SCN-53: un pezzo con i bordi della carta trovati è già dritto; le righe decidono solo dove i bordi mancano */
+    var tutti=true;
+    for(var i=0;i<srcs.length;i++){if(opts.onStep)opts.onStep(i+1,srcs.length);var pg=await pagina(srcs[i],{stile:opts.stile||"photo",max:opts.max||CFG.scan.uniMax,dritto:true});if(!pg.bordi)tutti=false;cvs.push(pg.bordi?pg.canvas:pezzoDritto(pg.canvas))}
     r=unisci(cvs);
     if(r&&r.esclusi.length)r=await unisciTesto(cvs,r.stato,{});
     if(r&&srcs.length-r.esclusi.length>=2){
@@ -1994,12 +2009,13 @@ async function unisciFoto(srcs,opts){
       var au=await Promise.race([versoLetto(r.canvas,soli),late]);clearTimeout(tmo);
       /* tempo scaduto ma il foglio è di certo coricato: almeno un quarto di giro */
       if(!au&&soli&&soli[0]===90)au={deg:90,skew:0};
-      if(au){var r2=uniGira(r.stato,au.deg+au.skew);if(r2){r2.esclusi=r.esclusi;r.canvas.width=r.canvas.height=0;r=r2}}
+      if(au){var r2=uniGira(r.stato,au.deg+(tutti?0:au.skew));if(r2){r2.esclusi=r.esclusi;r.canvas.width=r.canvas.height=0;r=r2}}
     }
   }catch(e){r=null}
   cvs.forEach(function(c){c.width=c.height=0});
   if(!r||srcs.length-r.esclusi.length<2)return null;
-  return {canvas:r.canvas,esclusi:r.esclusi,giunte:r.giunte||[]};
+  var rc=uniRifila(r.canvas);if(rc!==r.canvas)r.canvas.width=r.canvas.height=0;
+  return {canvas:rc,esclusi:r.esclusi,giunte:r.giunte||[]};
 }
 /* R-SCN-49: zero barrato (Ø, stampanti degli scontrini come Lidl) letto come 8, 9 o 6. Si guarda la forma di ogni carattere
    letto: un 8 ha la «vita» (a metà altezza i bordi rientrano), un 9 sotto a sinistra è vuoto, un 6 sopra a destra è vuoto;
@@ -2087,7 +2103,7 @@ var S={
   version:"dev",
   setPerf:function(on){PERF=!!on},
   ocrState:function(){return {started:!!ocrP,bad:ocrBad}},
-  unisci:unisci,unisciTesto:unisciTesto,uniSposta:uniSposta,unisciProva:unisciProva,uniGira:uniGira,versoLetto:versoLetto,_uni:{giroT:uniGiroT,fitDritto:uniFitDritto,parole:uniParole,testoLato:uniTestoLato,simile:uniSimile,norm:uniNorm,feats:uniFeats,match:uniMatch,giro:uniGiro,sim2:uniSim2,fit:uniFit,ransac:uniRansac,comp:uniComp,inv:uniInv,ham:uniHam},
+  unisci:unisci,unisciTesto:unisciTesto,uniSposta:uniSposta,unisciProva:unisciProva,uniGira:uniGira,uniRifila:uniRifila,versoLetto:versoLetto,_uni:{giroT:uniGiroT,fitDritto:uniFitDritto,parole:uniParole,testoLato:uniTestoLato,simile:uniSimile,norm:uniNorm,feats:uniFeats,match:uniMatch,giro:uniGiro,sim2:uniSim2,fit:uniFit,ransac:uniRansac,comp:uniComp,inv:uniInv,ham:uniHam},
   pagina:pagina,testo:testo,costruisci:costruisci,quadSane:quadSane,parole:parole,perOcr:perOcr,luceUniforme:luceUniforme,luceIrregolare:luceIrregolare,fasceInclinate:fasceInclinate,tsvParole:tsvParole,
   dist:dist,
   homography:homography,
