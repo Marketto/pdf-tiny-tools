@@ -2344,6 +2344,8 @@ async function uniCanvas(p){var q={work:p.work,q:p.q,mids:p.mids,rot:p.rot,manua
   /* pezzi (R-SCN-46): senza verso deciso, ma ognuno raddrizzato sulle sue righe, se no ogni pezzo resta storto a modo suo */
   /* R-SCN-53: con i bordi della carta trovati il pezzo è già dritto; le righe decidono solo dove mancano */
   if(p.pezzo&&!(p.flat||(p.prop&&p.prop.edge)))cv=SC.pezzoDritto(cv);
+  /* R-SCN-54: senza le fasce bianche del riempimento fuori dalla carta */
+  if(p.pezzo&&SC.pezzoRifilato)cv=SC.pezzoRifilato(cv);
   return cv}
 async function uniOpen(sel){
   var list=Array.isArray(sel)?sel.slice():cap.pages.slice();if(list.length<2)return;

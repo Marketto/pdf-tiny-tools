@@ -739,6 +739,13 @@ for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"
     return { n, a: w1.text, b: w2.text };
   });
   check(zz.a === "8" && zz.b === "0" && zz.n === 1, `Scansione riusabile (R-SCN-49): zero barrato letto 8 diventa 0, l'8 vero resta (${zz.a} ${zz.b})`);
+  // R-SCN-54: pezzo con una fascia di bianco puro in cima (riempimento fuori dalla carta): si rifila prima di unirlo
+  const rif = await page.evaluate(() => {
+    const c = document.createElement("canvas"); c.width = 300; c.height = 600; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 300, 600);
+    g.fillStyle = "#e8eef0"; g.fillRect(0, 40, 300, 560); g.fillStyle = "#222"; g.font = "20px monospace"; g.fillText("RIGA DI PROVA 5,95", 20, 120);
+    const r = Scansione.pezzoRifilato(c); return { w: r.width, h: r.height };
+  });
+  check(rif.w === 300 && rif.h === 560, `Scansione riusabile (R-SCN-54): pezzo senza la fascia bianca in cima (${rif.w}×${rif.h})`);
   check(!errors.length, "Scansione riusabile: nessun errore JavaScript" + (errors.length ? " → " + errors.join("; ") : ""));
   await ctx.close();
 }

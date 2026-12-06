@@ -1858,6 +1858,9 @@ function uniRifila(cv){
   if(x0===0&&y0===0&&x1===W-1&&y1===H-1)return cv;
   var c=document.createElement("canvas");c.width=x1-x0+1;c.height=y1-y0+1;c.getContext("2d").drawImage(cv,-x0,-y0);return c;
 }
+/* R-SCN-54: pezzo senza le fasce bianche piene ai lati (il riempimento fuori dalla carta, quando il foglio esce dalla foto):
+   unite, diventavano una fascia vuota in mezzo al foglio unito e la lettura degli scontrini si fermava lì */
+function pezzoRifilato(cv){var c=uniRifila(cv);if(c!==cv)cv.width=cv.height=0;return c}
 /* gira tutto il foglio unito di g gradi in senso orario (verso e inclinazione trovati con versoLetto, R-SCN-44) e ricompone */
 function uniGira(st,g){
   if(!g)return null;var a=g*Math.PI/180,R={c:Math.cos(a),s:Math.sin(a),tx:0,ty:0};
@@ -1999,7 +2002,7 @@ async function unisciFoto(srcs,opts){
   try{
     /* R-SCN-53: un pezzo con i bordi della carta trovati è già dritto; le righe decidono solo dove i bordi mancano */
     var tutti=true;
-    for(var i=0;i<srcs.length;i++){if(opts.onStep)opts.onStep(i+1,srcs.length);var pg=await pagina(srcs[i],{stile:opts.stile||"photo",max:opts.max||CFG.scan.uniMax,dritto:true});if(!pg.bordi)tutti=false;cvs.push(pg.bordi?pg.canvas:pezzoDritto(pg.canvas))}
+    for(var i=0;i<srcs.length;i++){if(opts.onStep)opts.onStep(i+1,srcs.length);var pg=await pagina(srcs[i],{stile:opts.stile||"photo",max:opts.max||CFG.scan.uniMax,dritto:true});if(!pg.bordi)tutti=false;cvs.push(pezzoRifilato(pg.bordi?pg.canvas:pezzoDritto(pg.canvas)))}
     r=unisci(cvs);
     if(r&&r.esclusi.length)r=await unisciTesto(cvs,r.stato,{});
     if(r&&srcs.length-r.esclusi.length>=2){
@@ -2103,7 +2106,7 @@ var S={
   version:"dev",
   setPerf:function(on){PERF=!!on},
   ocrState:function(){return {started:!!ocrP,bad:ocrBad}},
-  unisci:unisci,unisciTesto:unisciTesto,uniSposta:uniSposta,unisciProva:unisciProva,uniGira:uniGira,uniRifila:uniRifila,versoLetto:versoLetto,_uni:{giroT:uniGiroT,fitDritto:uniFitDritto,parole:uniParole,testoLato:uniTestoLato,simile:uniSimile,norm:uniNorm,feats:uniFeats,match:uniMatch,giro:uniGiro,sim2:uniSim2,fit:uniFit,ransac:uniRansac,comp:uniComp,inv:uniInv,ham:uniHam},
+  unisci:unisci,unisciTesto:unisciTesto,uniSposta:uniSposta,unisciProva:unisciProva,uniGira:uniGira,uniRifila:uniRifila,pezzoRifilato:pezzoRifilato,versoLetto:versoLetto,_uni:{giroT:uniGiroT,fitDritto:uniFitDritto,parole:uniParole,testoLato:uniTestoLato,simile:uniSimile,norm:uniNorm,feats:uniFeats,match:uniMatch,giro:uniGiro,sim2:uniSim2,fit:uniFit,ransac:uniRansac,comp:uniComp,inv:uniInv,ham:uniHam},
   pagina:pagina,testo:testo,costruisci:costruisci,quadSane:quadSane,parole:parole,perOcr:perOcr,luceUniforme:luceUniforme,luceIrregolare:luceIrregolare,fasceInclinate:fasceInclinate,tsvParole:tsvParole,
   dist:dist,
   homography:homography,
