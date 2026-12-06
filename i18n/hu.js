@@ -288,6 +288,7 @@
   legalP3: "Névtelen statisztika. Ha be van kapcsolva, az alkalmazás a GoatCounter segítségével névtelenül, sütik és azonosítók nélkül számol olyan dolgokat, mint az indítások, a használt mód és a nyelv; soha nem a fájlok nevét, tartalmát vagy pontos méretét. Az országot a GoatCounter a hálózati címből állapítja meg, amelyet nem tárol. Az oldal alján kapcsolható ki, és ki van kapcsolva, ha a böngésző „Do Not Track” vagy „Global Privacy Control” kérést küld.",
   legalP4: "Külső szolgáltatások. Az oldalt a GitHub Pages tárolja, a betűtípusok a Google Fonts szolgáltatásból érkeznek: mint minden weboldalnál, ezek a szolgáltatások az oldalak betöltésekor megkapják a hálózati címedet és a böngésző technikai adatait, saját adatvédelmi tájékoztatójuk szerint. A könyvtárak ugyanarról az oldalról töltődnek le, mint az alkalmazás.",
   legalP5: "Kapcsolat. Az alkalmazás kódja nyilvános a GitHubon: kérdésekkel vagy kérésekkel fordulj a projekt hibajegyeihez (Issues).",
+  legalP6: "Hirdetések. A közzétett oldalon az alkalmazás munka közben és a mentési panelen Google AdSense-hirdetéseket mutat. A Google és partnerei megkapják a hálózati címet és a böngésző műszaki adatait, és a Google üzenetében adott hozzájárulásodtól függően sütiket és azonosítókat használhatnak személyre szabott hirdetésekhez; hozzájárulás nélkül a hirdetések nem személyre szabottak. A hirdetések soha nem látják a fájljaidat. A hozzájárulást a Google által az oldalon mutatott adatvédelmi gombbal módosíthatod. Hogyan használja a Google az adatokat: policies.google.com/technologies/partner-sites",
   legalL1: "Az alkalmazás ezeket a könyvtárakat és betűtípusokat használja, mindegyiket a saját licence alapján. Szerzőiknek semmilyen kapcsolatuk nincs az alkalmazással, és nem felelnek érte; a licencek a projekt kódjában, a vendor mappában találhatók.",
   legalFonts: "Betűtípusok",
   legalCode: "Az alkalmazás kódja",
@@ -341,5 +342,6 @@
   pzEnd: "Kész, összeillesztés",
   pzWait: "Összeillesztésre váró darabok: {n}",
   uniRead: "Olvasom a darabok szövegét…",
-  uniFila: "Nem találtam meg magamtól minden illesztési pontot, ezért egymás alá tettem a darabokat. A sárga illesztéseket igazítsd a nyilakkal."
+  uniFila: "Nem találtam meg magamtól minden illesztési pontot, ezért egymás alá tettem a darabokat. A sárga illesztéseket igazítsd a nyilakkal.",
+  adLabel: "Hirdetés"
 };

@@ -288,6 +288,7 @@
   legalP3: "Statistik anonim. Jika aktif, aplikasi menghitung secara anonim dengan GoatCounter, tanpa cookie dan tanpa pengenal, hal-hal seperti jumlah pembukaan, mode yang digunakan, dan bahasa; tidak pernah nama, isi, atau ukuran pasti file. GoatCounter menentukan negara dari alamat jaringan, yang tidak disimpannya. Statistik dapat dimatikan di bagian bawah halaman, dan mati jika browser Anda meminta “Do Not Track” atau “Global Privacy Control”.",
   legalP4: "Layanan eksternal. Situs ini di-hosting oleh GitHub Pages dan font berasal dari Google Fonts: seperti situs mana pun, layanan ini menerima alamat jaringan Anda dan data teknis browser saat Anda memuat halaman, sesuai kebijakan masing-masing. Pustaka diunduh dari situs aplikasi itu sendiri.",
   legalP5: "Kontak. Kode aplikasi ini publik di GitHub: untuk pertanyaan atau permintaan, gunakan Issues proyek.",
+  legalP6: "Iklan. Di situs yang dipublikasikan, aplikasi menampilkan iklan Google AdSense saat bekerja dan di panel penyimpanan. Google dan mitranya menerima alamat jaringan dan data teknis browser dan, sesuai persetujuan yang kamu berikan di pesan Google, dapat memakai cookie dan pengenal untuk iklan yang dipersonalisasi; tanpa persetujuan iklan tidak dipersonalisasi. Iklan tidak pernah melihat filemu. Persetujuan diubah dari tombol privasi yang ditampilkan Google di halaman. Cara Google memakai data: policies.google.com/technologies/partner-sites",
   legalL1: "Aplikasi ini menggunakan pustaka dan font berikut, masing-masing dengan lisensinya sendiri. Para pembuatnya tidak memiliki hubungan apa pun dengan aplikasi ini dan tidak bertanggung jawab atasnya; lisensinya ada di kode proyek, di folder vendor.",
   legalFonts: "Font",
   legalCode: "Kode aplikasi",
@@ -341,5 +342,6 @@
   pzEnd: "Selesai, gabungkan",
   pzWait: "Bagian yang menunggu digabung: {n}",
   uniRead: "Membaca teks potongan…",
-  uniFila: "Aku tidak menemukan semua titik sambungan sendiri, jadi potongannya kujajarkan. Rapikan sambungan kuning dengan panah."
+  uniFila: "Aku tidak menemukan semua titik sambungan sendiri, jadi potongannya kujajarkan. Rapikan sambungan kuning dengan panah.",
+  adLabel: "Iklan"
 };

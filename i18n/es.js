@@ -288,6 +288,7 @@
   legalP3: "Estadísticas anónimas. Si están activadas, la app cuenta de forma anónima con GoatCounter, sin cookies y sin identificadores, cosas como las aperturas, el modo usado y el idioma; nunca nombres, contenidos ni tamaños exactos de los archivos. GoatCounter deduce el país a partir de la dirección de red, que no conserva. Se desactivan al final de la página y están desactivadas si el navegador solicita «Do Not Track» o «Global Privacy Control».",
   legalP4: "Servicios externos. El sitio está alojado en GitHub Pages y las tipografías proceden de Google Fonts: como con cualquier sitio web, estos servicios reciben tu dirección de red y los datos técnicos del navegador cuando cargas las páginas, según sus propias políticas. Las bibliotecas se descargan del mismo sitio de la app.",
   legalP5: "Contacto. El código de la app es público en GitHub: para preguntas o solicitudes usa las incidencias (Issues) del proyecto.",
+  legalP6: "Publicidad. En el sitio publicado la app muestra anuncios de Google AdSense mientras trabaja y en el panel de guardado. Google y sus socios reciben la dirección de red y los datos técnicos del navegador y, según el consentimiento que des en el mensaje de Google, pueden usar cookies e identificadores para anuncios personalizados; sin consentimiento los anuncios no son personalizados. Los anuncios nunca ven tus archivos. El consentimiento se cambia desde el botón de privacidad que Google muestra en la página. Cómo usa Google los datos: policies.google.com/technologies/partner-sites",
   legalL1: "La app usa estas bibliotecas y tipografías, cada una con su propia licencia. Sus autores no tienen ningún vínculo con la app ni responden de ella; las licencias están en el código del proyecto, en la carpeta vendor.",
   legalFonts: "Tipografías",
   legalCode: "Código de la app",
@@ -341,5 +342,6 @@
   pzEnd: "Listo, unir",
   pzWait: "Trozos por unir: {n}",
   uniRead: "Leyendo el texto de los trozos…",
-  uniFila: "No he encontrado solo todos los puntos de unión: he puesto los trozos en fila. Ajusta las uniones amarillas con las flechas."
+  uniFila: "No he encontrado solo todos los puntos de unión: he puesto los trozos en fila. Ajusta las uniones amarillas con las flechas.",
+  adLabel: "Publicidad"
 };

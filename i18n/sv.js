@@ -288,6 +288,7 @@
   legalP3: "Anonym statistik. När den är påslagen räknar appen anonymt med GoatCounter, utan cookies och utan identifierare, sådant som öppningar, använt läge och språk; aldrig namn, innehåll eller exakta storlekar på filer. GoatCounter härleder landet från nätverksadressen, som den inte sparar. Du kan stänga av den längst ner på sidan, och den är avstängd om din webbläsare begär ”Do Not Track” eller ”Global Privacy Control”.",
   legalP4: "Externa tjänster. Webbplatsen ligger på GitHub Pages och typsnitten kommer från Google Fonts: som för alla webbplatser tar dessa tjänster emot din nätverksadress och tekniska data om webbläsaren när du laddar sidorna, enligt sina egna policyer. Biblioteken laddas ner från appens egen webbplats.",
   legalP5: "Kontakt. Appens kod är offentlig på GitHub: använd projektets Issues för frågor eller förfrågningar.",
+  legalP6: "Reklam. På den publicerade webbplatsen visar appen Google AdSense-annonser medan den arbetar och i sparpanelen. Google och dess partner får nätverksadressen och tekniska webbläsaruppgifter och kan, beroende på ditt samtycke i Googles meddelande, använda cookies och id:n för anpassade annonser; utan samtycke är annonserna inte anpassade. Annonserna ser aldrig dina filer. Samtycket ändras med integritetsknappen som Google visar på sidan. Så använder Google uppgifter: policies.google.com/technologies/partner-sites",
   legalL1: "Appen använder dessa bibliotek och typsnitt, vart och ett med sin egen licens. Deras upphovspersoner har ingen koppling till appen och ansvarar inte för den; licenserna finns i projektets kod, i mappen vendor.",
   legalFonts: "Typsnitt",
   legalCode: "Appens källkod",
@@ -341,5 +342,6 @@
   pzEnd: "Klar, sätt ihop",
   pzWait: "Bitar att sätta ihop: {n}",
   uniRead: "Jag läser texten på bitarna…",
-  uniFila: "Jag hittade inte alla skarvar själv, så jag lade bitarna i rad. Justera de gula skarvarna med pilarna."
+  uniFila: "Jag hittade inte alla skarvar själv, så jag lade bitarna i rad. Justera de gula skarvarna med pilarna.",
+  adLabel: "Annons"
 };

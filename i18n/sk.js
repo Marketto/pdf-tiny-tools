@@ -288,6 +288,7 @@
   legalP3: "Anonymné štatistiky. Keď sú zapnuté, aplikácia anonymne počíta pomocou GoatCounter, bez cookies a bez identifikátorov, veci ako spustenia, použitý režim a jazyk; nikdy názvy, obsah ani presné veľkosti súborov. Krajinu zisťuje GoatCounter zo sieťovej adresy, ktorú neuchováva. Vypínajú sa dole na stránke a sú vypnuté, ak prehliadač žiada „Do Not Track“ alebo „Global Privacy Control“.",
   legalP4: "Externé služby. Web hostuje GitHub Pages a písma pochádzajú z Google Fonts: ako pri každom webe tieto služby pri načítaní stránok dostávajú tvoju sieťovú adresu a technické údaje prehliadača, podľa svojich vlastných zásad. Knižnice sa sťahujú z toho istého webu ako aplikácia.",
   legalP5: "Kontakt. Kód aplikácie je verejný na GitHub: s otázkami alebo požiadavkami použi hlásenia (Issues) projektu.",
+  legalP6: "Reklama. Na zverejnenom webe aplikácia zobrazuje reklamy Google AdSense počas práce a v paneli ukladania. Google a jeho partneri dostávajú sieťovú adresu a technické údaje prehliadača a podľa súhlasu, ktorý dáš v správe Googlu, môžu používať cookies a identifikátory na personalizované reklamy; bez súhlasu reklamy personalizované nie sú. Reklamy nikdy nevidia tvoje súbory. Súhlas zmeníš tlačidlom súkromia, ktoré Google zobrazuje na stránke. Ako Google používa údaje: policies.google.com/technologies/partner-sites",
   legalL1: "Aplikácia používa tieto knižnice a písma, každé pod vlastnou licenciou. Ich autori nemajú s aplikáciou žiadne spojenie a nezodpovedajú za ňu; licencie sú v kóde projektu, v priečinku vendor.",
   legalFonts: "Písma",
   legalCode: "Kód aplikácie",
@@ -341,5 +342,6 @@
   pzEnd: "Hotovo, spojiť",
   pzWait: "Kusy na spojenie: {n}",
   uniRead: "Čítam text kúskov…",
-  uniFila: "Sám som nenašiel všetky miesta spojenia, tak som kúsky zoradil za sebou. Uprav žlté spoje šípkami."
+  uniFila: "Sám som nenašiel všetky miesta spojenia, tak som kúsky zoradil za sebou. Uprav žlté spoje šípkami.",
+  adLabel: "Reklama"
 };

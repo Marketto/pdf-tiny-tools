@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google-adsense-account" content="ca-pub-1784664232445762">
 <title>Schiaccia PDF</title>
 <meta name="description" content="Comprimi i PDF pieni di immagini direttamente nel browser: i file non lasciano il tuo dispositivo.">
 <meta name="theme-color" content="#6fd0f2" media="(prefers-color-scheme: light)">
@@ -595,6 +596,10 @@ details p{margin:8px 0 0;max-width:65ch}
 /* pulsante dei suoni nelle schermate a tutto schermo (R-APP-14) */
 .scrSnd{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:12px;z-index:1}
 .loader.work .acts{position:static;width:100%;max-width:520px}
+/* pubblicità (R-PRI-08): riquadro nella pagina, staccato dai pulsanti, con l'etichetta sopra */
+.adBox{width:100%;max-width:336px;margin:22px auto 0;flex:none}.adBox .adLbl{display:block;font-size:.75rem;letter-spacing:.04em;opacity:.75;margin:0 0 4px 2px;text-align:left}
+.adBox ins{display:block;min-height:100px}.adBox .adTest{height:250px;border:2px dashed currentColor;border-radius:10px;opacity:.5}
+.loader.work .adBox{margin-top:8px}
 .ind .sv{margin-inline-start:auto;flex:none;font:400 18px/1 var(--display);background:var(--acc);color:var(--on-acc);border:3px solid var(--ink);border-radius:999px;padding:6px 10px;transform:rotate(3deg);box-shadow:2px 2px 0 var(--shade)}
 .mode-all .ind .sv{background:var(--holo-marea);background-size:400% 400%;animation:holoA 8s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.drum,.m-skin,.press .m-glasses,.press .m-camera,.press .m-flash,.press .m-fglasses,.press .m-pen,.press .m-stamp,.press .m-check{transition:none}.act-cap.snap .press .m-flash{animation:none}.roll.wiggle .wob,.roll.nudge .wob{animation:none}.loader .pg,.loader .beam,.loader .beamLine,.loader .tw,.press.busy .p-head,.press.busy .p-sheets,.press .p-spark,.loader .p-head,.loader .p-hand,.loader .drawer,.loader .p-spark{animation:none}.loader .fly{animation-duration:3s}.btn,.tray{transition:none}.mode-all .tag,.mode-all .btn,.mode-all .lvl span,.mode-all .tag::before,.mode-all .btn::before,.mode-all .lvl span::before,.mode-all h1 .f-all{animation:none!important}.ind,.ind.float,.ind .ring,.ind .ring::after{animation:none}}
@@ -927,6 +932,41 @@ var STATS=(function(){
   };
 })();
 function stat(path){STATS.hit(path,true)}
+/* ---------- pubblicità ---------- */
+/* R-PRI-08: annunci Google AdSense, solo sul sito pubblicato, con la rete e dopo le condizioni d'uso. Riquadri nella pagina
+   (mai sopra lo schermo, senza timer): A nella schermata di lavoro, B in fondo a «3 · Salva»; l'ancoraggio (D) e il consenso
+   arrivano da Google con lo script. ?ads=test mostra i riquadri con un segnaposto, senza rete (prove) */
+var ADS=(function(){
+  var C=CFG.ads||{},test=/[?&]ads=test/.test(location.search),lib=null,fatti={};
+  function on(){return test||(!!C.client&&location.hostname===C.host&&navigator.onLine!==false)}
+  function load(){
+    if(test)return Promise.resolve();
+    if(!on()||!termsOk())return Promise.reject(new Error("ads"));
+    return lib||(lib=new Promise(function(res,rej){
+      var sc=document.createElement("script");sc.async=true;sc.crossOrigin="anonymous";
+      sc.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+encodeURIComponent(C.client);
+      sc.onload=res;sc.onerror=function(){lib=null;rej(new Error("ads"))};document.head.appendChild(sc);
+    }));
+  }
+  /* un riquadro per posto e per sessione: niente ricarica degli annunci */
+  function box(dove,host,after,slot){
+    if(fatti[dove]||!host||!on()||!termsOk()||(!slot&&!test))return;
+    fatti[dove]=1;
+    var w=el("div","adBox");w.hidden=true;w.appendChild(el("span","adLbl",t("adLabel")));
+    if(after&&after.parentNode===host)after.after(w);else host.appendChild(w);
+    if(test){var ph=el("div","adTest");w.appendChild(ph);w.hidden=false;return}
+    var ins=document.createElement("ins");ins.className="adsbygoogle";
+    ins.setAttribute("data-ad-client",C.client);ins.setAttribute("data-ad-slot",slot);ins.setAttribute("data-ad-format","auto");ins.setAttribute("data-full-width-responsive","true");
+    w.appendChild(ins);
+    load().then(function(){
+      w.hidden=false;
+      new MutationObserver(function(){if(ins.getAttribute("data-ad-status")==="unfilled")w.hidden=true}).observe(ins,{attributes:true,attributeFilter:["data-ad-status"]});
+      try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){w.remove()}
+    }).catch(function(){w.remove()});
+  }
+  return {on:on,load:load,box:box,lavoro:function(){box("lavoro",$("work"),$("workActs"),C.slotLavoro)},
+    risultati:function(){var tot=$("total");if(tot&&!tot.hidden)box("risultati",tot.closest(".panel"),null,C.slotRisultati)}};
+})();
 function bucket(n){return n<=1?"1":n<=5?"2-5":n<=20?"6-20":"20+"}
 /* caricamento pigro (R-APP-04): uno script si aggiunge alla pagina solo la prima volta che serve */
 var scriptP={};
@@ -1369,6 +1409,7 @@ function render(){
   goBtn.disabled=busy||!items.some(function(x){return !x.scan})||mode==="video"&&vidOk===false;
   goBtn.textContent=busy?t("going"):t("go");
   $("total").hidden=!(done||kept)||busy;
+  if(!$("total").hidden)ADS.risultati();
   if(kept)$("saved").textContent=inB>outB?t("total",{size:fmt(inB-outB),pct:nf(Math.round((1-outB/inB)*100))}):"";
   document.querySelector("#total .saveBtns").hidden=!done;
   if(done){
@@ -2815,6 +2856,8 @@ if("launchQueue" in window)try{window.launchQueue.setConsumer(async function(p){
 setTimeout(async function(){
   /* condizioni d'uso, una volta (R-PRI-06): prima del lavoro da riprendere, del giro e delle novità */
   await termsGate();
+  /* annunci (R-PRI-08): lo script dopo le condizioni, così consenso e ancoraggio arrivano da Google */
+  ADS.load().catch(function(){});
   callOk();callHello();
   var q=callFromUrl()||await callShared();
   if(q){callRun(q);return}
@@ -3359,7 +3402,7 @@ function fillPill(el,kind){
 function progShow(){
   if(!workEl)return;
   var on=busy;
-  if(on!==workWas){workWas=on;workEl.hidden=!on;$("app").inert=appBusyScreen()||!$("modal").hidden}
+  if(on!==workWas){workWas=on;workEl.hidden=!on;$("app").inert=appBusyScreen()||!$("modal").hidden;if(on)ADS.lavoro()}
   if(!on)return;
   $("workSqT").textContent=t("going");
   fillPill($("pillSq"),"work");
@@ -3822,7 +3865,7 @@ function legalShow(tab){
     var b=el("button",null,t(x[1]));b.type="button";b.setAttribute("aria-pressed",String(x[0]===tab));b.addEventListener("click",function(){legalShow(x[0])});tabs.appendChild(b);
   });
   if(tab==="terms")["legalT1","legalT2","legalT3","legalT4","legalT5","legalT6","legalT7"].forEach(function(k){box.appendChild(legalPara(t(k)))});
-  else if(tab==="privacy"){["legalP1","legalP2","legalP3","legalP4","legalP5"].forEach(function(k){box.appendChild(legalPara(t(k)))});
+  else if(tab==="privacy"){["legalP1","legalP2","legalP3","legalP4","legalP6","legalP5"].forEach(function(k){box.appendChild(legalPara(t(k)))});
     var a=el("a",null,CFG.legal.repo.replace(/^https:\/\//,""));a.href=CFG.legal.repo+"/issues";a.target="_blank";a.rel="noopener";var p=el("p");p.appendChild(a);box.appendChild(p)}
   else{
     box.appendChild(el("p",null,t("legalL1")));

@@ -288,6 +288,7 @@
   legalP3: "Statistika anonime. Kur janë aktive, aplikacioni numëron në mënyrë anonime me GoatCounter, pa cookie dhe pa identifikues, gjëra si hapjet, mënyra e përdorur dhe gjuha; kurrë emrat, përmbajtjen ose madhësitë e sakta të skedarëve. Vendin GoatCounter e nxjerr nga adresa e rrjetit, të cilën nuk e ruan. Mund t'i fikësh në fund të faqes, dhe janë të fikura nëse shfletuesi yt kërkon «Do Not Track» ose «Global Privacy Control».",
   legalP4: "Shërbimet e jashtme. Faqja strehohet nga GitHub Pages dhe shkronjat vijnë nga Google Fonts: si për çdo faqe interneti, këto shërbime marrin adresën tënde të rrjetit dhe të dhënat teknike të shfletuesit kur ngarkon faqet, sipas politikave të tyre. Bibliotekat shkarkohen nga vetë faqja e aplikacionit.",
   legalP5: "Kontakti. Kodi i aplikacionit është publik në GitHub: për pyetje ose kërkesa përdor sinjalizimet (Issues) e projektit.",
+  legalP6: "Reklama. Në faqen e publikuar aplikacioni shfaq reklama Google AdSense ndërsa punon dhe në panelin e ruajtjes. Google dhe partnerët e tij marrin adresën e rrjetit dhe të dhënat teknike të shfletuesit dhe, sipas pëlqimit që jep në mesazhin e Google, mund të përdorin cookies dhe identifikues për reklama të personalizuara; pa pëlqim reklamat nuk personalizohen. Reklamat nuk i shohin kurrë skedarët e tu. Pëlqimi ndryshohet nga butoni i privatësisë që Google shfaq në faqe. Si i përdor Google të dhënat: policies.google.com/technologies/partner-sites",
   legalL1: "Aplikacioni përdor këto biblioteka dhe shkronja, secila me licencën e vet. Autorët e tyre nuk kanë asnjë lidhje me aplikacionin dhe nuk mbajnë përgjegjësi për të; licencat ndodhen në kodin e projektit, në dosjen vendor.",
   legalFonts: "Shkronjat",
   legalCode: "Kodi i aplikacionit",
@@ -341,5 +342,6 @@
   pzEnd: "Mbarova, bashko",
   pzWait: "Pjesë për t'u bashkuar: {n}",
   uniRead: "Po lexoj tekstin e pjesëve…",
-  uniFila: "Nuk i gjeta vetë të gjitha pikat e bashkimit, ndaj i vura pjesët në radhë. Rregulloji bashkimet e verdha me shigjetat."
+  uniFila: "Nuk i gjeta vetë të gjitha pikat e bashkimit, ndaj i vura pjesët në radhë. Rregulloji bashkimet e verdha me shigjetat.",
+  adLabel: "Reklamë"
 };

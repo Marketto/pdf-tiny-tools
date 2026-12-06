@@ -288,6 +288,7 @@
   legalP3: "Anonyymit tilastot. Kun tilastot ovat päällä, sovellus laskee anonyymisti GoatCounterilla, ilman evästeitä ja ilman tunnisteita, esimerkiksi avauskerrat, käytetyn tilan ja kielen; ei koskaan tiedostojen nimiä, sisältöä tai tarkkoja kokoja. GoatCounter päättelee maan verkko-osoitteesta, jota se ei säilytä. Voit kytkeä tilastot pois sivun alareunasta, ja ne ovat pois päältä, jos selaimesi pyytää ”Do Not Track” tai ”Global Privacy Control”.",
   legalP4: "Ulkoiset palvelut. Sivustoa ylläpitää GitHub Pages ja fontit tulevat Google Fontsista: kuten minkä tahansa sivuston kohdalla, nämä palvelut saavat verkko-osoitteesi ja selaimen tekniset tiedot, kun lataat sivut, omien tietosuojakäytäntöjensä mukaisesti. Kirjastot ladataan sovelluksen omalta sivustolta.",
   legalP5: "Yhteystiedot. Sovelluksen koodi on julkinen GitHubissa: käytä kysymyksiin tai pyyntöihin projektin Issues-osiota.",
+  legalP6: "Mainonta. Julkaistulla sivustolla sovellus näyttää Google AdSense -mainoksia työn aikana ja tallennuspaneelissa. Google ja sen kumppanit saavat verkko-osoitteen ja selaimen tekniset tiedot ja voivat Googlen viestissä antamasi suostumuksen mukaan käyttää evästeitä ja tunnisteita kohdennettuihin mainoksiin; ilman suostumusta mainokset eivät ole kohdennettuja. Mainokset eivät koskaan näe tiedostojasi. Suostumusta voi muuttaa Googlen sivulla näyttämästä tietosuojapainikkeesta. Miten Google käyttää tietoja: policies.google.com/technologies/partner-sites",
   legalL1: "Sovellus käyttää näitä kirjastoja ja fontteja, joista jokaisella on oma lisenssinsä. Niiden tekijöillä ei ole mitään yhteyttä sovellukseen eivätkä he vastaa siitä; lisenssit ovat projektin koodissa, kansiossa vendor.",
   legalFonts: "Fontit",
   legalCode: "Sovelluksen lähdekoodi",
@@ -341,5 +342,6 @@
   pzEnd: "Valmis, yhdistä",
   pzWait: "Yhdistettäviä paloja: {n}",
   uniRead: "Luen palojen tekstiä…",
-  uniFila: "En löytänyt kaikkia liitoskohtia itse, joten laitoin palat jonoon. Korjaa keltaiset saumat nuolilla."
+  uniFila: "En löytänyt kaikkia liitoskohtia itse, joten laitoin palat jonoon. Korjaa keltaiset saumat nuolilla.",
+  adLabel: "Mainos"
 };

@@ -288,6 +288,7 @@
   legalP3: "Statistici anonime. Când sunt active, aplicația numără anonim cu GoatCounter, fără cookie-uri și fără identificatori, lucruri precum deschiderile, modul folosit și limba; niciodată nume, conținut sau dimensiuni exacte ale fișierelor. Țara o deduce GoatCounter din adresa de rețea, pe care nu o păstrează. Se dezactivează din partea de jos a paginii și sunt dezactivate dacă browserul cere „Do Not Track” sau „Global Privacy Control”.",
   legalP4: "Servicii externe. Site-ul este găzduit de GitHub Pages, iar fonturile vin de la Google Fonts: ca pentru orice site, aceste servicii primesc adresa ta de rețea și datele tehnice ale browserului când încarci paginile, conform propriilor politici. Bibliotecile se descarcă de pe același site ca aplicația.",
   legalP5: "Contact. Codul aplicației este public pe GitHub: pentru întrebări sau solicitări folosește raportările (Issues) proiectului.",
+  legalP6: "Publicitate. Pe site-ul publicat, aplicația afișează reclame Google AdSense în timp ce lucrează și în panoul de salvare. Google și partenerii săi primesc adresa de rețea și datele tehnice ale browserului și, în funcție de consimțământul dat în mesajul Google, pot folosi cookie-uri și identificatori pentru reclame personalizate; fără consimțământ reclamele nu sunt personalizate. Reclamele nu văd niciodată fișierele tale. Consimțământul se schimbă din butonul de confidențialitate afișat de Google pe pagină. Cum folosește Google datele: policies.google.com/technologies/partner-sites",
   legalL1: "Aplicația folosește aceste biblioteci și fonturi, fiecare cu licența sa. Autorii lor nu au nicio legătură cu aplicația și nu răspund pentru ea; licențele se află în codul proiectului, în folderul vendor.",
   legalFonts: "Fonturi",
   legalCode: "Codul aplicației",
@@ -341,5 +342,6 @@
   pzEnd: "Gata, unește",
   pzWait: "Bucăți de unit: {n}",
   uniRead: "Citesc textul bucăților…",
-  uniFila: "Nu am găsit singur toate punctele de îmbinare, așa că am pus bucățile la rând. Potrivește îmbinările galbene cu săgețile."
+  uniFila: "Nu am găsit singur toate punctele de îmbinare, așa că am pus bucățile la rând. Potrivește îmbinările galbene cu săgețile.",
+  adLabel: "Publicitate"
 };

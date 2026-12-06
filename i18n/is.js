@@ -288,6 +288,7 @@
   legalP3: "Nafnlaus tölfræði. Þegar hún er virk telur appið nafnlaust með GoatCounter, án vafrakaka og án auðkenna, hluti eins og opnanir, haminn sem er notaður og tungumálið; aldrei heiti, innihald eða nákvæmar stærðir skráa. GoatCounter ræður landið af IP-tölunni, sem það geymir ekki. Hægt er að slökkva á henni neðst á síðunni, og slökkt er á henni ef vafrinn biður um „Do Not Track“ eða „Global Privacy Control“.",
   legalP4: "Ytri þjónustur. Vefurinn er hýstur hjá GitHub Pages og leturgerðirnar koma frá Google Fonts: eins og með allar vefsíður fá þessar þjónustur IP-tölu þína og tæknilegar upplýsingar um vafrann þegar þú hleður síðunum, samkvæmt eigin stefnum. Söfnin eru sótt af vef appsins sjálfs.",
   legalP5: "Samband. Kóði appsins er opinn á GitHub: fyrir spurningar eða beiðnir skaltu nota ábendingar (Issues) verkefnisins.",
+  legalP6: "Auglýsingar. Á birta vefnum sýnir appið Google AdSense-auglýsingar meðan það vinnur og á vistunarspjaldinu. Google og samstarfsaðilar þess fá netfangið og tæknigögn vafrans og geta, eftir samþykki þínu í skilaboðum Google, notað vafrakökur og auðkenni fyrir sérsniðnar auglýsingar; án samþykkis eru auglýsingarnar ekki sérsniðnar. Auglýsingarnar sjá aldrei skrárnar þínar. Samþykkinu er breytt með persónuverndarhnappnum sem Google sýnir á síðunni. Hvernig Google notar gögn: policies.google.com/technologies/partner-sites",
   legalL1: "Appið notar þessi söfn og leturgerðir, hvert með sitt eigið leyfi. Höfundar þeirra tengjast appinu ekki á neinn hátt og bera ekki ábyrgð á því; leyfin eru í kóða verkefnisins, í möppunni vendor.",
   legalFonts: "Leturgerðir",
   legalCode: "Kóði appsins",
@@ -341,5 +342,6 @@
   pzEnd: "Búið, sameina",
   pzWait: "Hlutar sem bíða sameiningar: {n}",
   uniRead: "Ég les textann á hlutunum…",
-  uniFila: "Ég fann ekki alla samskeytin sjálf(ur), svo ég raðaði hlutunum í röð. Lagaðu gulu samskeytin með örvunum."
+  uniFila: "Ég fann ekki alla samskeytin sjálf(ur), svo ég raðaði hlutunum í röð. Lagaðu gulu samskeytin með örvunum.",
+  adLabel: "Auglýsing"
 };

@@ -4,6 +4,7 @@
 // Richiede Playwright (npm install in tools/). Uso: node tools/smoke-test.mjs
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, extname, normalize } from "node:path";
 
@@ -17,6 +18,7 @@ const server = createServer(async (req, res) => {
   } catch { res.writeHead(404).end(); }
 }).listen(0);
 const url = `http://localhost:${server.address().port}/`;
+const LEGALV = String((fs.readFileSync(new URL("../config.js", import.meta.url), "utf8").match(/legal: \{ version: (\d+)/) || [0, "1"])[1]);
 
 let chromium;
 try { ({ chromium } = await import("playwright")); } catch { ({ chromium } = await import("playwright-core")); }
@@ -27,11 +29,12 @@ browser.newContext = async (o = {}) => { const c = await newContext(o); if (!o.a
   // il giro di benvenuto (R-BEN-01) è già visto in tutte le prove, tranne quella che lo prova
   if (!o.tour) await c.addInitScript(() => { try { if (localStorage.getItem("tour") === null) localStorage.setItem("tour", "1"); } catch {} });
   // le condizioni d'uso (R-PRI-06) sono già accettate in tutte le prove, tranne quella che le prova
-  if (!o.terms) await c.addInitScript(() => { try { if (localStorage.getItem("terms") === null) localStorage.setItem("terms", "1"); } catch {} });
+  if (!o.terms) await c.addInitScript((v) => { try { if (localStorage.getItem("terms") === null) localStorage.setItem("terms", v); } catch {} }, LEGALV);
   // pdf-lib non si carica più all'avvio (R-APP-04): le prove che costruiscono PDF lo chiedono così
   await c.addInitScript(() => { window.__pdflib = () => window.PDFLib ? Promise.resolve(window.PDFLib) : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "vendor/pdf-lib.min.js"; s.onload = () => res(window.PDFLib); s.onerror = rej; document.head.appendChild(s); }); });
   return c; };
 let failed = 0;
+// versione delle condizioni d'uso (R-PRI-06): quella di config.js, così le prove restano valide quando cambia
 const check = (ok, what) => { console.log((ok ? "✓ " : "✗ ") + what); if (!ok) failed++; };
 
 for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"], ["ar-EG", "ar", "rtl"], ["zh-CN", "zh", "ltr"], ["sw-KE", "en", "ltr"], ["ja-JP", "ja", "ltr"], ["nb-NO", "no", "ltr"], ["el-GR", "el", "ltr"], ["uk-UA", "uk", "ltr"]]) {
@@ -937,7 +940,7 @@ for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"
   check(/sollevare/.test(await page.locator("#legalText").textContent()), "Note legali: le condizioni intere con l'esclusione di responsabilità");
   await page.click("#legalClose");
   await page.click(".terms .check .bx");await page.click("#modalBtns .btn.ok");await page.waitForTimeout(600);
-  check(await page.locator("#modal").isHidden() && await page.evaluate(() => localStorage.getItem("terms")) === "1" && await page.locator("#tour").isVisible(), "Condizioni: accettate, si chiudono e parte il giro di benvenuto");
+  check(await page.locator("#modal").isHidden() && await page.evaluate(() => localStorage.getItem("terms")) === LEGALV && await page.locator("#tour").isVisible(), "Condizioni: accettate, si chiudono e parte il giro di benvenuto");
   await page.click("#tourSkip").catch(() => {});
   await page.reload();await page.waitForTimeout(1200);
   check(!(await page.locator("#modal .terms").count()) || await page.locator("#modal").isHidden(), "Condizioni: alla seconda apertura non tornano");
@@ -1017,6 +1020,32 @@ for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"
   for (let i = 0; i < 120 && (await page.evaluate(() => document.getElementById("unione").hidden)); i++) await page.waitForTimeout(500);
   check(await page.evaluate(() => !document.getElementById("unione").hidden), "Unisci: con i pezzi, «Salva» apre prima «Unisci»");
   check(errors.length === 0, `Unisci: nessun errore${errors.length ? " → " + errors.join("; ") : ""}`);
+  await ctx.close();
+}
+// --- Pubblicità (R-PRI-08): con ?ads=test i riquadri compaiono nella schermata di lavoro e in «3 · Salva»; in locale nessuna richiesta a Google
+{
+  const ctx = await browser.newContext({ locale: "it-IT", viewport: { width: 400, height: 900 } });
+  const page = await ctx.newPage(); const errors = [], google = [];
+  page.on("pageerror", (e) => errors.push(e.message)); page.on("request", (r) => { if (/googlesyndication|doubleclick|adservice/.test(r.url())) google.push(r.url()); });
+  await page.goto(url + "?ads=test#jpg"); await page.waitForTimeout(800);
+  await page.evaluate(async () => {
+    const dt = new DataTransfer();
+    for (let k = 0; k < 3; k++) { const c = document.createElement("canvas"); c.width = 2400; c.height = 1600; const g = c.getContext("2d"), d = g.createImageData(2400, 1600);
+      for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = v; d.data[i + 1] = 255 - v; d.data[i + 2] = v / 2; d.data[i + 3] = 255; }
+      g.putImageData(d, 0, 0); dt.items.add(new File([await new Promise((r) => c.toBlob(r, "image/jpeg", .95))], `a${k}.jpg`, { type: "image/jpeg" })); }
+    const input = document.getElementById("pickFiles"); input.files = dt.files; input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.click("#go");
+  const lav = await page.waitForFunction(() => { const w = document.getElementById("work"), b = w && w.querySelector(".adBox"); return !w.hidden && b && !b.hidden ? { lbl: b.querySelector(".adLbl").textContent, dopo: b.previousElementSibling && b.previousElementSibling.id } : null; }, null, { timeout: 60000 }).then((h) => h.jsonValue()).catch(() => null);
+  check(lav && lav.lbl === "Pubblicità" && lav.dopo === "workActs", `Pubblicità: riquadro A sotto i pulsanti della schermata di lavoro (${JSON.stringify(lav)})`);
+  await page.waitForFunction(() => document.getElementById("work").hidden, null, { timeout: 120000 });
+  const ris = await page.evaluate(() => { const p = document.getElementById("total").closest(".panel"), b = p.querySelector(".adBox"); return b && !b.hidden && p.lastElementChild === b && document.querySelectorAll(".adBox").length; });
+  check(ris === 2, `Pubblicità: riquadro B in fondo a «3 · Salva», uno per posto (${ris})`);
+  check(google.length === 0, `Pubblicità: in prova nessuna richiesta a Google (${google.length})`);
+  check(errors.length === 0, `Pubblicità: nessun errore${errors.length ? " → " + errors.join("; ") : ""}`);
+  const p2 = await ctx.newPage(); const g2 = []; p2.on("request", (r) => { if (/googlesyndication/.test(r.url())) g2.push(r.url()); });
+  await p2.goto(url + "#pdf"); await p2.waitForTimeout(1200);
+  check(g2.length === 0 && await p2.evaluate(() => !document.querySelector(".adBox") && !!document.querySelector('meta[name="google-adsense-account"]')), "Pubblicità: fuori dal sito pubblicato niente script né riquadri; meta di verifica presente");
   await ctx.close();
 }
 // --- Pezzi da unire (R-SCN-44): gli scatti si mettono da parte («Ancora» / «Fine, unisci»), un pezzo è di lato, uno capovolto

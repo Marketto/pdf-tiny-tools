@@ -288,6 +288,7 @@
   legalP3: "Anonyme Statistik. Wenn sie eingeschaltet ist, zählt die App anonym mit GoatCounter, ohne Cookies und ohne Kennungen, Dinge wie das Öffnen der App, den verwendeten Modus und die Sprache; niemals Namen, Inhalte oder genaue Größen von Dateien. Das Land ermittelt GoatCounter aus der Netzwerkadresse, die es nicht speichert. Du kannst sie unten auf der Seite ausschalten, und sie ist aus, wenn dein Browser „Do Not Track“ oder „Global Privacy Control“ anfordert.",
   legalP4: "Externe Dienste. Die Website wird von GitHub Pages gehostet, und die Schriften kommen von Google Fonts: Wie bei jeder Website erhalten diese Dienste beim Laden der Seiten deine Netzwerkadresse und technische Daten deines Browsers, gemäß ihren eigenen Datenschutzerklärungen. Die Bibliotheken werden von der Website der App selbst heruntergeladen.",
   legalP5: "Kontakt. Der Code der App ist öffentlich auf GitHub: Für Fragen oder Anliegen nutze die Issues des Projekts.",
+  legalP6: "Werbung. Auf der veröffentlichten Seite zeigt die App Google-AdSense-Anzeigen während der Arbeit und im Speicherbereich. Google und seine Partner erhalten die Netzwerkadresse und technische Daten des Browsers und dürfen je nach deiner Einwilligung in der Google-Meldung Cookies und Kennungen für personalisierte Anzeigen nutzen; ohne Einwilligung sind die Anzeigen nicht personalisiert. Die Anzeigen sehen deine Dateien nie. Die Einwilligung änderst du über die Datenschutz-Schaltfläche, die Google auf der Seite zeigt. Wie Google Daten nutzt: policies.google.com/technologies/partner-sites",
   legalL1: "Die App verwendet diese Bibliotheken und Schriften, jeweils unter ihrer eigenen Lizenz. Ihre Autoren stehen in keiner Verbindung zur App und sind nicht für sie verantwortlich; die Lizenzen befinden sich im Code des Projekts, im Ordner vendor.",
   legalFonts: "Schriften",
   legalCode: "Quellcode der App",
@@ -341,5 +342,6 @@
   pzEnd: "Fertig, zusammensetzen",
   pzWait: "Teile zum Zusammensetzen: {n}",
   uniRead: "Ich lese den Text der Teile…",
-  uniFila: "Ich habe nicht alle Verbindungsstellen allein gefunden und die Teile untereinander gelegt. Richte die gelben Übergänge mit den Pfeilen aus."
+  uniFila: "Ich habe nicht alle Verbindungsstellen allein gefunden und die Teile untereinander gelegt. Richte die gelben Übergänge mit den Pfeilen aus.",
+  adLabel: "Anzeige"
 };

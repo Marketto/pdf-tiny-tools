@@ -288,6 +288,7 @@
   legalP3: "Anonym statistikk. Når den er slått på, teller appen anonymt med GoatCounter, uten informasjonskapsler og uten identifikatorer, ting som åpninger, modusen som brukes og språket; aldri navn, innhold eller nøyaktige størrelser på filer. GoatCounter utleder landet fra nettverksadressen, som den ikke lagrer. Du kan slå den av nederst på siden, og den er av hvis nettleseren din ber om «Do Not Track» eller «Global Privacy Control».",
   legalP4: "Eksterne tjenester. Nettstedet ligger på GitHub Pages, og skrifttypene kommer fra Google Fonts: som for ethvert nettsted mottar disse tjenestene nettverksadressen din og tekniske data om nettleseren når du laster inn sidene, i henhold til sine egne retningslinjer. Bibliotekene lastes ned fra appens eget nettsted.",
   legalP5: "Kontakt. Appens kode er offentlig på GitHub: bruk prosjektets Issues for spørsmål eller forespørsler.",
+  legalP6: "Reklame. På det publiserte nettstedet viser appen Google AdSense-annonser mens den jobber og i lagringspanelet. Google og partnerne mottar nettverksadressen og tekniske nettleserdata og kan, avhengig av samtykket ditt i Googles melding, bruke informasjonskapsler og ID-er til tilpassede annonser; uten samtykke er annonsene ikke tilpasset. Annonsene ser aldri filene dine. Samtykket endres med personvernknappen Google viser på siden. Slik bruker Google data: policies.google.com/technologies/partner-sites",
   legalL1: "Appen bruker disse bibliotekene og skrifttypene, hver med sin egen lisens. Forfatterne deres har ingen tilknytning til appen og er ikke ansvarlige for den; lisensene ligger i prosjektets kode, i mappen vendor.",
   legalFonts: "Skrifttyper",
   legalCode: "Appens kildekode",
@@ -341,5 +342,6 @@
   pzEnd: "Ferdig, sett sammen",
   pzWait: "Biter som skal settes sammen: {n}",
   uniRead: "Jeg leser teksten på bitene…",
-  uniFila: "Jeg fant ikke alle skjøtene selv, så jeg la bitene etter hverandre. Juster de gule skjøtene med pilene."
+  uniFila: "Jeg fant ikke alle skjøtene selv, så jeg la bitene etter hverandre. Juster de gule skjøtene med pilene.",
+  adLabel: "Annonse"
 };

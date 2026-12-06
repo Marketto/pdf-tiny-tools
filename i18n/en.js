@@ -288,6 +288,7 @@
   legalP3: "Anonymous statistics. When on, the app counts anonymously with GoatCounter, with no cookies and no identifiers, things like openings, the mode used and the language; never names, content or exact sizes of files. GoatCounter works out the country from the network address, which it does not keep. You can switch them off at the bottom of the page, and they are off if your browser asks for \"Do Not Track\" or \"Global Privacy Control\".",
   legalP4: "External services. The site is hosted by GitHub Pages and the fonts come from Google Fonts: as with any website, these services receive your network address and technical browser data when you load the pages, under their own policies. The libraries are downloaded from the app's own site.",
   legalP5: "Contact. The app's code is public on GitHub: for questions or requests use the project's Issues.",
+  legalP6: "Advertising. On the published site the app shows Google AdSense ads while it works and in the save panel. Google and its partners receive your network address and technical browser data and, depending on the consent you give in Google's message, may use cookies and identifiers for personalised ads; without consent the ads are not personalised. Ads never see your files. You can change your consent from the privacy button Google shows on the page. How Google uses data: policies.google.com/technologies/partner-sites",
   legalL1: "The app uses these libraries and fonts, each under its own licence. Their authors have no connection with the app and are not responsible for it; the licences are in the project's code, in the vendor folder.",
   legalFonts: "Fonts",
   legalCode: "App source code",
@@ -341,5 +342,6 @@
   pzEnd: "Done, join",
   pzWait: "Pieces waiting to be joined: {n}",
   uniRead: "Reading the text of the pieces…",
-  uniFila: "I couldn't find every joining point on my own, so I lined the pieces up. Fix the yellow joins with the arrows."
+  uniFila: "I couldn't find every joining point on my own, so I lined the pieces up. Fix the yellow joins with the arrows.",
+  adLabel: "Advertisement"
 };

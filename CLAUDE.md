@@ -53,9 +53,9 @@ Se una richiesta tocca più righe, fai una cosa alla volta e chiudi sempre con `
 
 ## Regole che valgono sempre
 
-- **Niente build e niente dipendenze nel sito.** Non introdurre npm, bundler o CDN nell'app: le librerie stanno in `vendor/`. Le uniche dipendenze ammesse sono quelle di sviluppo in `tools/`.
+- **Niente build e niente dipendenze nel sito.** Non introdurre npm, bundler o CDN nell'app: le librerie stanno in `vendor/`. Le uniche dipendenze ammesse sono quelle di sviluppo in `tools/`. Unica eccezione: lo script degli annunci di Google AdSense (R-PRI-08), che per regola di Google non si può copiare.
 - **Ogni testo visibile passa da `i18n/`**, in tutte le 42 lingue, con gli stessi segnaposto `{…}`. Mai stringhe scritte direttamente in `index.html` (fanno eccezione i testi italiani di riserva già presenti nel markup).
-- **I file dell'utente non lasciano il dispositivo.** Nessuna chiamata di rete con contenuti o nomi dei file. L'unica telemetria ammessa sono le statistiche anonime di R-PRI-05 (GoatCounter, senza cookie, disattivabili): non aggiungerne altre senza una voce nei requisiti.
+- **I file dell'utente non lasciano il dispositivo.** Nessuna chiamata di rete con contenuti o nomi dei file. L'unica telemetria ammessa sono le statistiche anonime di R-PRI-05 (GoatCounter, senza cookie, disattivabili); gli unici script di terzi sono gli annunci AdSense di R-PRI-08, nelle posizioni lì descritte e dentro le regole di Google (niente riquadri sopra lo schermo, niente timer, niente inviti a cliccare). Non aggiungerne altri senza una voce nei requisiti.
 - **I file d'esempio del proprietario non si committano mai.** Foto, PDF e documenti che il proprietario manda per una prova restano fuori dal repository (nella cartella temporanea della sessione), anche quando servono per una prova automatica: le prove creano i loro file finti al volo. `.gitignore` blocca immagini, PDF, video e documenti (tranne le icone in `icons/`); non aggiungerli mai con `git add -f`.
 - **Gli originali non si toccano** se non dopo la conferma esplicita già prevista (pulsante «Sovrascrivi gli originali»).
 - **La mascotte ha una sola fonte**, `tools/mascot.mjs`. Non ritoccare a mano gli SVG dentro `index.html` o in `icons/`: si rigenerano.

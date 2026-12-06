@@ -288,6 +288,7 @@
   legalP3: "Anonimna statistika. Kad je uključena, aplikacija anonimno broji s pomoću GoatCounter, bez kolačića i bez identifikatora, stvari poput pokretanja, korištenog načina i jezika; nikad nazive, sadržaj ili točne veličine datoteka. Državu GoatCounter određuje iz mrežne adrese, koju ne čuva. Isključuje se na dnu stranice i isključena je ako preglednik traži „Do Not Track” ili „Global Privacy Control”.",
   legalP4: "Vanjske usluge. Web-mjesto hostira GitHub Pages, a fontovi dolaze s Google Fonts: kao i kod svakog web-mjesta, te usluge pri učitavanju stranica primaju tvoju mrežnu adresu i tehničke podatke preglednika, u skladu sa svojim pravilima. Biblioteke se preuzimaju s istog web-mjesta kao i aplikacija.",
   legalP5: "Kontakt. Kôd aplikacije javan je na GitHub: za pitanja ili zahtjeve koristi prijave (Issues) projekta.",
+  legalP6: "Oglašavanje. Na objavljenoj stranici aplikacija tijekom rada i na ploči za spremanje prikazuje oglase Google AdSense. Google i njegovi partneri primaju mrežnu adresu i tehničke podatke preglednika te, ovisno o privoli koju daš u Googleovoj poruci, mogu koristiti kolačiće i identifikatore za personalizirane oglase; bez privole oglasi nisu personalizirani. Oglasi nikad ne vide tvoje datoteke. Privolu mijenjaš gumbom za privatnost koji Google prikazuje na stranici. Kako Google koristi podatke: policies.google.com/technologies/partner-sites",
   legalL1: "Aplikacija koristi ove biblioteke i fontove, svaki pod vlastitom licencom. Njihovi autori nemaju nikakve veze s aplikacijom i ne odgovaraju za nju; licence se nalaze u kodu projekta, u mapi vendor.",
   legalFonts: "Fontovi",
   legalCode: "Kôd aplikacije",
@@ -341,5 +342,6 @@
   pzEnd: "Gotovo, spoji",
   pzWait: "Komadi za spajanje: {n}",
   uniRead: "Čitam tekst komada…",
-  uniFila: "Nisam sam pronašao sva mjesta spajanja pa sam komade složio u red. Namjesti žute spojeve strelicama."
+  uniFila: "Nisam sam pronašao sva mjesta spajanja pa sam komade složio u red. Namjesti žute spojeve strelicama.",
+  adLabel: "Oglas"
 };

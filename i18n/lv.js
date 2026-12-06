@@ -288,6 +288,7 @@
   legalP3: "Anonīma statistika. Ja tā ir ieslēgta, lietotne ar GoatCounter anonīmi, bez sīkdatnēm un bez identifikatoriem skaita tādas lietas kā atvēršanas reizes, izmantoto režīmu un valodu; nekad failu nosaukumus, saturu vai precīzus izmērus. Valsti GoatCounter nosaka pēc tīkla adreses, ko tas neglabā. To var izslēgt lapas apakšā, un tā ir izslēgta, ja tavs pārlūks pieprasa “Do Not Track” vai “Global Privacy Control”.",
   legalP4: "Ārējie pakalpojumi. Vietni mitina GitHub Pages, un fonti tiek ielādēti no Google Fonts: kā jebkurai vietnei, šie pakalpojumi, kad tu ielādē lapas, saņem tavu tīkla adresi un pārlūka tehniskos datus saskaņā ar savām privātuma politikām. Bibliotēkas tiek lejupielādētas no pašas lietotnes vietnes.",
   legalP5: "Saziņa. Lietotnes kods ir publisks vietnē GitHub: jautājumiem vai pieprasījumiem izmanto projekta Issues sadaļu.",
+  legalP6: "Reklāma. Publicētajā vietnē lietotne darba laikā un saglabāšanas panelī rāda Google AdSense reklāmas. Google un tā partneri saņem tīkla adresi un pārlūka tehniskos datus un atkarībā no tavas piekrišanas Google ziņojumā var izmantot sīkfailus un identifikatorus personalizētām reklāmām; bez piekrišanas reklāmas nav personalizētas. Reklāmas nekad neredz tavus failus. Piekrišanu var mainīt ar privātuma pogu, ko Google rāda lapā. Kā Google izmanto datus: policies.google.com/technologies/partner-sites",
   legalL1: "Lietotne izmanto šīs bibliotēkas un fontus, katru ar savu licenci. To autoriem nav nekādas saistības ar lietotni, un viņi par to neatbild; licences ir atrodamas projekta kodā, mapē vendor.",
   legalFonts: "Fonti",
   legalCode: "Lietotnes pirmkods",
@@ -341,5 +342,6 @@
   pzEnd: "Gatavs, savienot",
   pzWait: "Gabali savienošanai: {n}",
   uniRead: "Lasu gabalu tekstu…",
-  uniFila: "Es pats neatradu visas savienojuma vietas, tāpēc saliku gabalus rindā. Pielāgo dzeltenās šuves ar bultiņām."
+  uniFila: "Es pats neatradu visas savienojuma vietas, tāpēc saliku gabalus rindā. Pielāgo dzeltenās šuves ar bultiņām.",
+  adLabel: "Reklāma"
 };

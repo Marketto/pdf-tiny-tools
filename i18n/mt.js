@@ -288,6 +288,7 @@
   legalP3: "Statistika anonima. Meta tkun mixgħula, l-app tgħodd b'mod anonimu b'GoatCounter, mingħajr cookies u mingħajr identifikaturi, affarijiet bħall-ftuħ, il-modalità użata u l-lingwa; qatt ismijiet, kontenut jew daqsijiet eżatti tal-fajls. GoatCounter jikseb il-pajjiż mill-indirizz tan-network, li ma jżommx. Tista' titfiha fil-qiegħ tal-paġna, u tkun mitfija jekk il-browser tiegħek jitlob “Do Not Track” jew “Global Privacy Control”.",
   legalP4: "Servizzi esterni. Is-sit huwa ospitat minn GitHub Pages u l-fonts jiġu minn Google Fonts: bħal kull sit, dawn is-servizzi jirċievu l-indirizz tan-network tiegħek u d-data teknika tal-browser meta tniżżel il-paġni, skont il-politiki tagħhom. Il-libreriji jitniżżlu mill-istess sit tal-app.",
   legalP5: "Kuntatt. Il-kodiċi tal-app huwa pubbliku fuq GitHub: għal mistoqsijiet jew talbiet uża l-Issues tal-proġett.",
+  legalP6: "Reklami. Fis-sit ippubblikat l-app turi reklami ta' Google AdSense waqt li taħdem u fil-pannell tas-salvataġġ. Google u l-imsieħba tiegħu jirċievu l-indirizz tan-netwerk u d-dejta teknika tal-browser u, skont il-kunsens li tagħti fil-messaġġ ta' Google, jistgħu jużaw cookies u identifikaturi għal reklami personalizzati; mingħajr kunsens ir-reklami mhumiex personalizzati. Ir-reklami qatt ma jaraw il-fajls tiegħek. Il-kunsens jinbidel mill-buttuna tal-privatezza li Google juri fil-paġna. Kif Google juża d-dejta: policies.google.com/technologies/partner-sites",
   legalL1: "L-app tuża dawn il-libreriji u dawn il-fonts, kull wieħed bil-liċenzja tiegħu. L-awturi tagħhom m'għandhom ebda rabta mal-app u mhumiex responsabbli għaliha; il-liċenzji jinsabu fil-kodiċi tal-proġett, fil-folder vendor.",
   legalFonts: "Fonts",
   legalCode: "Kodiċi tal-app",
@@ -341,5 +342,6 @@
   pzEnd: "Lest, għaqqad",
   pzWait: "Biċċiet li jridu jingħaqdu: {n}",
   uniRead: "Qed naqra t-test tal-biċċiet…",
-  uniFila: "Ma sibtx waħdi l-punti kollha fejn jingħaqdu, għalhekk poġġejt il-biċċiet wara xulxin. Irranġa l-għaqdiet sofor bil-vleġeġ."
+  uniFila: "Ma sibtx waħdi l-punti kollha fejn jingħaqdu, għalhekk poġġejt il-biċċiet wara xulxin. Irranġa l-għaqdiet sofor bil-vleġeġ.",
+  adLabel: "Reklam"
 };

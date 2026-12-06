@@ -288,6 +288,7 @@
   legalP3: "Statistiques anonymes. Lorsqu'elles sont activées, l'application compte de façon anonyme avec GoatCounter, sans cookies ni identifiants, des éléments comme les ouvertures, le mode utilisé et la langue ; jamais les noms, le contenu ni la taille exacte des fichiers. GoatCounter déduit le pays de l'adresse réseau, qu'il ne conserve pas. Vous pouvez les désactiver en bas de la page, et elles sont désactivées si votre navigateur demande « Do Not Track » ou « Global Privacy Control ».",
   legalP4: "Services externes. Le site est hébergé par GitHub Pages et les polices proviennent de Google Fonts : comme pour tout site web, ces services reçoivent votre adresse réseau et des données techniques de votre navigateur lorsque vous chargez les pages, selon leurs propres politiques. Les bibliothèques sont téléchargées depuis le site même de l'application.",
   legalP5: "Contact. Le code de l'application est public sur GitHub : pour toute question ou demande, utilisez les signalements (Issues) du projet.",
+  legalP6: "Publicité. Sur le site publié, l'app affiche des annonces Google AdSense pendant le travail et dans le panneau d'enregistrement. Google et ses partenaires reçoivent l'adresse réseau et les données techniques du navigateur et, selon le consentement que tu donnes dans le message de Google, peuvent utiliser des cookies et des identifiants pour des annonces personnalisées ; sans consentement, les annonces ne sont pas personnalisées. Les annonces ne voient jamais tes fichiers. Le consentement se modifie depuis le bouton de confidentialité que Google affiche sur la page. Comment Google utilise les données : policies.google.com/technologies/partner-sites",
   legalL1: "L'application utilise ces bibliothèques et ces polices, chacune sous sa propre licence. Leurs auteurs n'ont aucun lien avec l'application et n'en sont pas responsables ; les licences se trouvent dans le code du projet, dans le dossier vendor.",
   legalFonts: "Polices",
   legalCode: "Code de l'application",
@@ -341,5 +342,6 @@
   pzEnd: "Fini, assembler",
   pzWait: "Morceaux à assembler : {n}",
   uniRead: "Je lis le texte des morceaux…",
-  uniFila: "Je n'ai pas trouvé seul tous les points de raccord : j'ai mis les morceaux à la suite. Ajuste les raccords jaunes avec les flèches."
+  uniFila: "Je n'ai pas trouvé seul tous les points de raccord : j'ai mis les morceaux à la suite. Ajuste les raccords jaunes avec les flèches.",
+  adLabel: "Publicité"
 };

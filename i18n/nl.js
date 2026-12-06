@@ -288,6 +288,7 @@
   legalP3: "Anonieme statistieken. Als ze aanstaan, telt de app anoniem met GoatCounter, zonder cookies en zonder identificatoren, zaken als het aantal keren openen, de gebruikte modus en de taal; nooit namen, inhoud of exacte groottes van bestanden. Het land leidt GoatCounter af uit het netwerkadres, dat het niet bewaart. Je kunt ze onderaan de pagina uitzetten, en ze staan uit als je browser om “Do Not Track” of “Global Privacy Control” vraagt.",
   legalP4: "Externe diensten. De site wordt gehost door GitHub Pages en de lettertypen komen van Google Fonts: zoals bij elke website ontvangen deze diensten je netwerkadres en technische gegevens van je browser wanneer je de pagina's laadt, volgens hun eigen privacybeleid. De bibliotheken worden gedownload van de site van de app zelf.",
   legalP5: "Contact. De code van de app is openbaar op GitHub: gebruik voor vragen of verzoeken de meldingen (Issues) van het project.",
+  legalP6: "Advertenties. Op de gepubliceerde site toont de app Google AdSense-advertenties tijdens het werk en in het opslagpaneel. Google en zijn partners ontvangen het netwerkadres en technische gegevens van de browser en kunnen, afhankelijk van je toestemming in het bericht van Google, cookies en ID's gebruiken voor gepersonaliseerde advertenties; zonder toestemming zijn de advertenties niet gepersonaliseerd. Advertenties zien je bestanden nooit. Je toestemming wijzig je met de privacyknop die Google op de pagina toont. Hoe Google gegevens gebruikt: policies.google.com/technologies/partner-sites",
   legalL1: "De app gebruikt deze bibliotheken en lettertypen, elk onder een eigen licentie. Hun makers hebben geen enkele band met de app en zijn er niet verantwoordelijk voor; de licenties staan in de code van het project, in de map vendor.",
   legalFonts: "Lettertypen",
   legalCode: "Broncode van de app",
@@ -341,5 +342,6 @@
   pzEnd: "Klaar, samenvoegen",
   pzWait: "Stukken om samen te voegen: {n}",
   uniRead: "Ik lees de tekst van de stukken…",
-  uniFila: "Ik heb niet alle aansluitpunten zelf gevonden, dus ik heb de stukken onder elkaar gezet. Zet de gele naden goed met de pijlen."
+  uniFila: "Ik heb niet alle aansluitpunten zelf gevonden, dus ik heb de stukken onder elkaar gezet. Zet de gele naden goed met de pijlen.",
+  adLabel: "Advertentie"
 };

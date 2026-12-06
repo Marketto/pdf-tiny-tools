@@ -288,6 +288,7 @@
   legalP3: "Anonym statistik. Når den er slået til, tæller appen anonymt med GoatCounter, uden cookies og uden identifikatorer, ting som åbninger, den brugte tilstand og sproget; aldrig navne, indhold eller nøjagtige størrelser på filer. GoatCounter udleder landet af netværksadressen, som den ikke gemmer. Du kan slå den fra nederst på siden, og den er slået fra, hvis din browser beder om »Do Not Track« eller »Global Privacy Control«.",
   legalP4: "Eksterne tjenester. Webstedet hostes af GitHub Pages, og skrifttyperne kommer fra Google Fonts: som ved ethvert websted modtager disse tjenester din netværksadresse og tekniske data om browseren, når du henter siderne, i henhold til deres egne politikker. Bibliotekerne hentes fra appens eget websted.",
   legalP5: "Kontakt. Appens kode er offentlig på GitHub: brug projektets Issues til spørgsmål eller anmodninger.",
+  legalP6: "Reklamer. På det offentliggjorte websted viser appen Google AdSense-annoncer, mens den arbejder, og i gem-panelet. Google og dets partnere modtager netværksadressen og tekniske browserdata og kan, afhængigt af dit samtykke i Googles besked, bruge cookies og id'er til personlige annoncer; uden samtykke er annoncerne ikke personlige. Annoncerne ser aldrig dine filer. Samtykket ændres med privatlivsknappen, som Google viser på siden. Sådan bruger Google data: policies.google.com/technologies/partner-sites",
   legalL1: "Appen bruger disse biblioteker og skrifttyper, hver med sin egen licens. Deres forfattere har ingen forbindelse med appen og er ikke ansvarlige for den; licenserne findes i projektets kode, i mappen vendor.",
   legalFonts: "Skrifttyper",
   legalCode: "Appens kildekode",
@@ -341,5 +342,6 @@
   pzEnd: "Færdig, sæt sammen",
   pzWait: "Stykker der venter på at blive sat sammen: {n}",
   uniRead: "Jeg læser teksten på stykkerne…",
-  uniFila: "Jeg fandt ikke alle samlingspunkter selv, så jeg har sat stykkerne i række. Ret de gule samlinger med pilene."
+  uniFila: "Jeg fandt ikke alle samlingspunkter selv, så jeg har sat stykkerne i række. Ret de gule samlinger med pilene.",
+  adLabel: "Annonce"
 };

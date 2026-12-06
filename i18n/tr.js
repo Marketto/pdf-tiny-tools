@@ -288,6 +288,7 @@
   legalP3: "Anonim istatistikler. Açık olduklarında uygulama, GoatCounter ile çerez ve tanımlayıcı kullanmadan, açılış sayısı, kullanılan mod ve dil gibi şeyleri anonim olarak sayar; dosyaların adlarını, içeriklerini ya da tam boyutlarını asla saymaz. GoatCounter ülkeyi ağ adresinden çıkarır ve bu adresi saklamaz. İstatistikleri sayfanın en altından kapatabilirsin; tarayıcın “Do Not Track” ya da “Global Privacy Control” isterse kapalıdırlar.",
   legalP4: "Dış hizmetler. Site GitHub Pages üzerinde barındırılır ve yazı tipleri Google Fonts’tan gelir: her web sitesinde olduğu gibi bu hizmetler, sayfaları yüklediğinde kendi politikaları çerçevesinde ağ adresini ve tarayıcına ait teknik verileri alır. Kütüphaneler uygulamanın kendi sitesinden indirilir.",
   legalP5: "İletişim. Uygulamanın kodu GitHub’da herkese açıktır: sorular ya da talepler için projenin Issues bölümünü kullan.",
+  legalP6: "Reklam. Yayımlanan sitede uygulama, çalışırken ve kaydetme panelinde Google AdSense reklamları gösterir. Google ve iş ortakları ağ adresini ve tarayıcının teknik verilerini alır ve Google'ın mesajında verdiğin izne göre kişiselleştirilmiş reklamlar için çerezler ve tanımlayıcılar kullanabilir; izin olmadan reklamlar kişiselleştirilmez. Reklamlar dosyalarını asla görmez. İzni, Google'ın sayfada gösterdiği gizlilik düğmesinden değiştirebilirsin. Google verileri nasıl kullanır: policies.google.com/technologies/partner-sites",
   legalL1: "Uygulama aşağıdaki kütüphaneleri ve yazı tiplerini, her biri kendi lisansıyla kullanır. Bunların yazarlarının uygulamayla hiçbir bağlantısı yoktur ve uygulamadan sorumlu değildir; lisanslar projenin kodunda, vendor klasöründedir.",
   legalFonts: "Yazı tipleri",
   legalCode: "Uygulamanın kaynak kodu",
@@ -341,5 +342,6 @@
   pzEnd: "Bitti, birleştir",
   pzWait: "Birleştirilecek parçalar: {n}",
   uniRead: "Parçaların yazısını okuyorum…",
-  uniFila: "Tüm birleşme noktalarını kendim bulamadım, parçaları alt alta dizdim. Sarı birleşimleri oklarla düzelt."
+  uniFila: "Tüm birleşme noktalarını kendim bulamadım, parçaları alt alta dizdim. Sarı birleşimleri oklarla düzelt.",
+  adLabel: "Reklam"
 };

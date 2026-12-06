@@ -288,6 +288,7 @@
   legalP3: "Statistiche anonime. Se attive, l'app conta in modo anonimo con GoatCounter, senza cookie e senza identificativi, cose come le aperture, la modalità usata e la lingua; mai nomi, contenuti o dimensioni esatte dei file. Il paese lo ricava GoatCounter dall'indirizzo di rete, che non conserva. Si spengono in fondo alla pagina e sono spente se il browser chiede «Do Not Track» o «Global Privacy Control».",
   legalP4: "Servizi esterni. Il sito è ospitato da GitHub Pages e i caratteri arrivano da Google Fonts: come per ogni sito, questi servizi ricevono l'indirizzo di rete e i dati tecnici del browser quando scarichi le pagine, secondo le loro informative. Le librerie si scaricano dallo stesso sito dell'app.",
   legalP5: "Contatti. Il codice dell'app è pubblico su GitHub: per domande o richieste usa le segnalazioni (Issues) del progetto.",
+  legalP6: "Pubblicità. Sul sito pubblicato l'app mostra annunci di Google AdSense mentre lavora e nel pannello del salvataggio. Google e i suoi partner ricevono l'indirizzo di rete e i dati tecnici del browser e, secondo il consenso che dai nel messaggio di Google, possono usare cookie e identificativi per annunci personalizzati; senza consenso gli annunci non sono personalizzati. Gli annunci non vedono mai i tuoi file. Il consenso si cambia dal pulsante della privacy che Google mostra nella pagina. Come Google usa i dati: policies.google.com/technologies/partner-sites",
   legalL1: "L'app usa queste librerie e questi caratteri, ognuno con la sua licenza. I loro autori non hanno alcun legame con l'app e non ne rispondono; le licenze sono nel codice del progetto, nella cartella vendor.",
   legalFonts: "Caratteri",
   legalCode: "Codice dell'app",
@@ -341,5 +342,6 @@
   pzEnd: "Fine, unisci",
   pzWait: "Pezzi scattati da unire: {n}",
   uniRead: "Leggo il testo dei pezzi…",
-  uniFila: "Non ho trovato da solo tutti i punti d'unione: ho messo i pezzi in fila. Sistema le giunte gialle con le frecce."
+  uniFila: "Non ho trovato da solo tutti i punti d'unione: ho messo i pezzi in fila. Sistema le giunte gialle con le frecce.",
+  adLabel: "Pubblicità"
 };

@@ -288,6 +288,7 @@
   legalP3: "Estatísticas anônimas. Quando ativadas, o app conta de forma anônima com o GoatCounter, sem cookies e sem identificadores, coisas como as aberturas, o modo usado e o idioma; nunca nomes, conteúdos ou tamanhos exatos dos arquivos. O GoatCounter deduz o país a partir do endereço de rede, que não guarda. Elas podem ser desativadas no fim da página e ficam desativadas se o navegador pedir “Do Not Track” ou “Global Privacy Control”.",
   legalP4: "Serviços externos. O site é hospedado pelo GitHub Pages e as fontes vêm do Google Fonts: como em qualquer site, esses serviços recebem o seu endereço de rede e os dados técnicos do navegador quando você carrega as páginas, conforme as suas próprias políticas. As bibliotecas são baixadas do próprio site do app.",
   legalP5: "Contato. O código do app é público no GitHub: para dúvidas ou solicitações, use as Issues do projeto.",
+  legalP6: "Publicidade. No site publicado, a app mostra anúncios do Google AdSense enquanto trabalha e no painel de gravação. A Google e os seus parceiros recebem o endereço de rede e os dados técnicos do navegador e, conforme o consentimento que dás na mensagem da Google, podem usar cookies e identificadores para anúncios personalizados; sem consentimento, os anúncios não são personalizados. Os anúncios nunca veem os teus ficheiros. O consentimento muda-se no botão de privacidade que a Google mostra na página. Como a Google usa os dados: policies.google.com/technologies/partner-sites",
   legalL1: "O app usa estas bibliotecas e fontes, cada uma com a sua própria licença. Os seus autores não têm qualquer vínculo com o app e não respondem por ele; as licenças estão no código do projeto, na pasta vendor.",
   legalFonts: "Fontes",
   legalCode: "Código do app",
@@ -341,5 +342,6 @@
   pzEnd: "Pronto, juntar",
   pzWait: "Pedaços por juntar: {n}",
   uniRead: "A ler o texto dos pedaços…",
-  uniFila: "Não encontrei sozinho todos os pontos de união: pus os pedaços em fila. Acerta as junções amarelas com as setas."
+  uniFila: "Não encontrei sozinho todos os pontos de união: pus os pedaços em fila. Acerta as junções amarelas com as setas.",
+  adLabel: "Publicidade"
 };

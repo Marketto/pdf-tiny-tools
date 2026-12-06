@@ -130,10 +130,13 @@ window.CONFIG = {
   mascot: { bubbleMs: 2500, waitMs: 8000 },
   /* condizioni d'uso e note legali (R-PRI-06/07): version = versione delle condizioni accettate (cambiandola, la finestra torna una
      volta); repo = dove sta il codice dell'app (contatti, Issues) */
-  legal: { version: 1, repo: "https://github.com/Marketto/pdf-tiny-tools" },
+  legal: { version: 2, // 2: privacy con gli annunci (R-PRI-08), si riaccetta
+    repo: "https://github.com/Marketto/pdf-tiny-tools" },
   /* statistiche d'uso anonime (R-PRI-05): codice del sito GoatCounter, scritto qui dal flusso di pubblicazione
      dalla variabile GC_CODE del repository; vuoto = nessun conteggio. host = solo su questo sito, mai in locale */
   stats: { code: "", host: "marketto.github.io" },
+  /* R-PRI-08: annunci Google AdSense, solo sul sito pubblicato; gli slot sono quelli delle due unità «display» create in AdSense (vuoti = riquadro assente) */
+  ads: { client: "ca-pub-1784664232445762", host: "marketto.github.io", slotLavoro: "", slotRisultati: "" },
   ui: {
     /* il riquadro del lettore si aggiorna al massimo ogni tanti millisecondi (R-APP-07) */
     mediaEvery: 20000,

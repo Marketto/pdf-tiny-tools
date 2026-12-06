@@ -288,6 +288,7 @@
   legalP3: "Anonimowe statystyki. Gdy są włączone, aplikacja anonimowo zlicza za pomocą GoatCounter, bez plików cookie i bez identyfikatorów, takie rzeczy jak uruchomienia, używany tryb i język; nigdy nazw, treści ani dokładnych rozmiarów plików. Kraj GoatCounter ustala na podstawie adresu sieciowego, którego nie przechowuje. Można je wyłączyć na dole strony i są wyłączone, jeśli przeglądarka wysyła „Do Not Track” lub „Global Privacy Control”.",
   legalP4: "Usługi zewnętrzne. Strona jest hostowana przez GitHub Pages, a czcionki pochodzą z Google Fonts: jak w przypadku każdej strony, usługi te otrzymują twój adres sieciowy i dane techniczne przeglądarki podczas wczytywania stron, zgodnie z własnymi politykami prywatności. Biblioteki są pobierane z tej samej strony co aplikacja.",
   legalP5: "Kontakt. Kod aplikacji jest publiczny na GitHub: w razie pytań lub próśb skorzystaj ze zgłoszeń (Issues) projektu.",
+  legalP6: "Reklamy. Na opublikowanej stronie aplikacja pokazuje reklamy Google AdSense podczas pracy i w panelu zapisu. Google i jego partnerzy otrzymują adres sieciowy i dane techniczne przeglądarki i, zależnie od zgody udzielonej w komunikacie Google, mogą używać plików cookie i identyfikatorów do reklam spersonalizowanych; bez zgody reklamy nie są spersonalizowane. Reklamy nigdy nie widzą twoich plików. Zgodę zmienisz przyciskiem prywatności, który Google pokazuje na stronie. Jak Google używa danych: policies.google.com/technologies/partner-sites",
   legalL1: "Aplikacja korzysta z tych bibliotek i czcionek, każdej na jej własnej licencji. Ich autorzy nie mają żadnego związku z aplikacją i nie odpowiadają za nią; licencje znajdują się w kodzie projektu, w folderze vendor.",
   legalFonts: "Czcionki",
   legalCode: "Kod aplikacji",
@@ -341,5 +342,6 @@
   pzEnd: "Gotowe, połącz",
   pzWait: "Kawałki do połączenia: {n}",
   uniRead: "Czytam tekst kawałków…",
-  uniFila: "Nie znalazłem sam wszystkich miejsc połączenia, więc ułożyłem kawałki jeden pod drugim. Popraw żółte łączenia strzałkami."
+  uniFila: "Nie znalazłem sam wszystkich miejsc połączenia, więc ułożyłem kawałki jeden pod drugim. Popraw żółte łączenia strzałkami.",
+  adLabel: "Reklama"
 };

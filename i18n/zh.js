@@ -288,6 +288,7 @@
   legalP3: "匿名统计。开启时，应用通过 GoatCounter 匿名统计打开次数、所用模式和语言等信息，不使用 Cookie，也不使用任何标识符；绝不统计文件名、内容或确切大小。GoatCounter 根据网络地址推断国家，但不会保存该地址。可以在页面底部关闭统计；如果浏览器发出「Do Not Track」或「Global Privacy Control」请求，统计会保持关闭。",
   legalP4: "外部服务。本网站托管于 GitHub Pages，字体来自 Google Fonts：与任何网站一样，你加载页面时，这些服务会按照各自的政策接收你的网络地址和浏览器技术数据。库文件从应用自身的网站下载。",
   legalP5: "联系方式。应用的代码在 GitHub 上公开：如有问题或请求，请使用项目的 Issues。",
+  legalP6: "广告。在已发布的网站上，应用会在处理时和保存面板中显示 Google AdSense 广告。Google 及其合作伙伴会收到网络地址和浏览器的技术数据，并可根据你在 Google 消息中给出的同意，使用 Cookie 和标识符投放个性化广告；未经同意，广告不会个性化。广告永远看不到你的文件。可通过 Google 在页面上显示的隐私按钮更改同意。Google 如何使用数据：policies.google.com/technologies/partner-sites",
   legalL1: "本应用使用以下库和字体，各自遵循其许可证。它们的作者与本应用没有任何关联，也不对本应用负责；许可证位于项目代码中的 vendor 文件夹内。",
   legalFonts: "字体",
   legalCode: "应用代码",
@@ -341,5 +342,6 @@
   pzEnd: "完成，拼接",
   pzWait: "待拼接的段数：{n}",
   uniRead: "正在读取各段的文字…",
-  uniFila: "我没能自己找到所有拼接点，所以先把各段按顺序排好了。请用箭头调整黄色的接缝。"
+  uniFila: "我没能自己找到所有拼接点，所以先把各段按顺序排好了。请用箭头调整黄色的接缝。",
+  adLabel: "广告"
 };

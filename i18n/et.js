@@ -288,6 +288,7 @@
   legalP3: "Anonüümne statistika. Kui see on sisse lülitatud, loendab rakendus anonüümselt GoatCounteriga, ilma küpsiste ja identifikaatoriteta, näiteks avamisi, kasutatud režiimi ja keelt; mitte kunagi failide nimesid, sisu ega täpseid suurusi. Riigi tuletab GoatCounter võrguaadressist, mida ta ei säilita. Saad selle lehe allservas välja lülitada ning see on välja lülitatud, kui sinu brauser küsib „Do Not Track” või „Global Privacy Control”.",
   legalP4: "Välised teenused. Saiti majutab GitHub Pages ja fondid tulevad Google Fontsist: nagu iga veebisaidi puhul, saavad need teenused lehtede laadimisel sinu võrguaadressi ja brauseri tehnilised andmed vastavalt oma privaatsuspoliitikale. Teegid laaditakse alla rakenduse enda saidilt.",
   legalP5: "Kontakt. Rakenduse kood on GitHubis avalik: küsimuste või soovide korral kasuta projekti Issues-jaotist.",
+  legalP6: "Reklaam. Avaldatud saidil näitab rakendus töö ajal ja salvestuspaneelis Google AdSense'i reklaame. Google ja tema partnerid saavad võrguaadressi ja brauseri tehnilised andmed ning võivad Google'i teates antud nõusoleku järgi kasutada isikupärastatud reklaamideks küpsiseid ja tunnuseid; ilma nõusolekuta reklaamid isikupärastatud ei ole. Reklaamid ei näe kunagi sinu faile. Nõusolekut saab muuta privaatsusnupust, mida Google lehel näitab. Kuidas Google andmeid kasutab: policies.google.com/technologies/partner-sites",
   legalL1: "Rakendus kasutab neid teeke ja fonte, igaüht oma litsentsiga. Nende autoritel pole rakendusega mingit seost ega vastuta nad selle eest; litsentsid on projekti koodis, kaustas vendor.",
   legalFonts: "Fondid",
   legalCode: "Rakenduse lähtekood",
@@ -341,5 +342,6 @@
   pzEnd: "Valmis, ühenda",
   pzWait: "Ühendamist ootavaid tükke: {n}",
   uniRead: "Loen tükkide teksti…",
-  uniFila: "Ma ei leidnud kõiki liitekohti ise, seega panin tükid ritta. Paranda kollased liitekohad nooltega."
+  uniFila: "Ma ei leidnud kõiki liitekohti ise, seega panin tükid ritta. Paranda kollased liitekohad nooltega.",
+  adLabel: "Reklaam"
 };

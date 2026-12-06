@@ -288,6 +288,7 @@
   legalP3: "Anonimna statistika. Ko je vklopljena, aplikacija z GoatCounter anonimno, brez piškotkov in brez identifikatorjev, šteje stvari, kot so zagoni, uporabljeni način in jezik; nikoli imen, vsebine ali natančnih velikosti datotek. Državo GoatCounter ugotovi iz omrežnega naslova, ki ga ne hrani. Izklopiš jo na dnu strani in je izklopljena, če brskalnik zahteva »Do Not Track« ali »Global Privacy Control«.",
   legalP4: "Zunanje storitve. Spletno mesto gostuje GitHub Pages, pisave pa prihajajo iz Google Fonts: kot pri vsakem spletnem mestu te storitve ob nalaganju strani prejmejo tvoj omrežni naslov in tehnične podatke brskalnika, v skladu s svojimi pravilniki. Knjižnice se prenesejo z istega spletnega mesta kot aplikacija.",
   legalP5: "Stik. Koda aplikacije je javna na GitHub: za vprašanja ali prošnje uporabi prijave (Issues) projekta.",
+  legalP6: "Oglaševanje. Na objavljeni strani aplikacija med delom in na plošči za shranjevanje prikazuje oglase Google AdSense. Google in njegovi partnerji prejmejo omrežni naslov in tehnične podatke brskalnika ter lahko glede na privolitev, ki jo daš v Googlovem sporočilu, uporabljajo piškotke in identifikatorje za prilagojene oglase; brez privolitve oglasi niso prilagojeni. Oglasi nikoli ne vidijo tvojih datotek. Privolitev spremeniš z gumbom za zasebnost, ki ga Google prikaže na strani. Kako Google uporablja podatke: policies.google.com/technologies/partner-sites",
   legalL1: "Aplikacija uporablja te knjižnice in pisave, vsako s svojo licenco. Njihovi avtorji z aplikacijo niso nikakor povezani in zanjo ne odgovarjajo; licence so v kodi projekta, v mapi vendor.",
   legalFonts: "Pisave",
   legalCode: "Koda aplikacije",
@@ -341,5 +342,6 @@
   pzEnd: "Končano, združi",
   pzWait: "Kosi za združitev: {n}",
   uniRead: "Berem besedilo kosov…",
-  uniFila: "Nisem sam našel vseh stičišč, zato sem kose postavil v vrsto. Popravi rumene stike s puščicami."
+  uniFila: "Nisem sam našel vseh stičišč, zato sem kose postavil v vrsto. Popravi rumene stike s puščicami.",
+  adLabel: "Oglas"
 };

@@ -288,6 +288,7 @@
   legalP3: "Anoniminė statistika. Kai ji įjungta, programėlė su GoatCounter anonimiškai, be slapukų ir be identifikatorių, skaičiuoja tokius dalykus kaip atidarymai, naudotas režimas ir kalba; niekada failų pavadinimų, turinio ar tikslių dydžių. Šalį GoatCounter nustato pagal tinklo adresą, kurio nesaugo. Ją gali išjungti puslapio apačioje, ir ji išjungta, jei tavo naršyklė prašo „Do Not Track“ arba „Global Privacy Control“.",
   legalP4: "Išorinės paslaugos. Svetainę talpina GitHub Pages, o šriftai įkeliami iš Google Fonts: kaip ir bet kurios svetainės atveju, šios paslaugos, kai įkeli puslapius, gauna tavo tinklo adresą ir techninius naršyklės duomenis pagal savo privatumo politiką. Bibliotekos atsisiunčiamos iš pačios programėlės svetainės.",
   legalP5: "Kontaktai. Programėlės kodas yra viešas GitHub: klausimams ar prašymams naudok projekto Issues skiltį.",
+  legalP6: "Reklama. Paskelbtoje svetainėje programa darbo metu ir išsaugojimo skydelyje rodo „Google AdSense“ reklamas. „Google“ ir jos partneriai gauna tinklo adresą ir techninius naršyklės duomenis ir, priklausomai nuo tavo sutikimo „Google“ pranešime, gali naudoti slapukus ir identifikatorius suasmenintoms reklamoms; be sutikimo reklamos nesuasmeninamos. Reklamos niekada nemato tavo failų. Sutikimą gali pakeisti privatumo mygtuku, kurį „Google“ rodo puslapyje. Kaip „Google“ naudoja duomenis: policies.google.com/technologies/partner-sites",
   legalL1: "Programėlė naudoja šias bibliotekas ir šriftus, kurių kiekvienas turi savo licenciją. Jų autoriai su programėle niekaip nesusiję ir už ją neatsako; licencijos yra projekto kode, aplanke vendor.",
   legalFonts: "Šriftai",
   legalCode: "Programėlės kodas",
@@ -341,5 +342,6 @@
   pzEnd: "Baigta, sujungti",
   pzWait: "Dalys, laukiančios sujungimo: {n}",
   uniRead: "Skaitau dalių tekstą…",
-  uniFila: "Pats neradau visų sujungimo vietų, todėl sudėjau dalis eile. Sutvarkyk geltonas siūles rodyklėmis."
+  uniFila: "Pats neradau visų sujungimo vietų, todėl sudėjau dalis eile. Sutvarkyk geltonas siūles rodyklėmis.",
+  adLabel: "Reklama"
 };

@@ -288,6 +288,7 @@
   legalP3: "Staitisticí gan ainm. Nuair atá siad ar siúl, comhaireann an aip go hanaithnid le GoatCounter, gan fianáin agus gan aitheantóirí, rudaí cosúil le hoscailtí, an mód a úsáideadh agus an teanga; ní bhailítear ainmneacha, ábhar ná méideanna beachta comhad riamh. Faigheann GoatCounter amach an tír ón seoladh líonra, nach gcoinníonn sé. Is féidir leat iad a mhúchadh ag bun an leathanaigh, agus bíonn siad múchta má iarrann do bhrabhsálaí “Do Not Track” nó “Global Privacy Control”.",
   legalP4: "Seirbhísí seachtracha. Is é GitHub Pages a óstálann an suíomh agus tagann na clónna ó Google Fonts: mar a tharlaíonn le gach suíomh gréasáin, faigheann na seirbhísí seo do sheoladh líonra agus sonraí teicniúla do bhrabhsálaí nuair a lódálann tú na leathanaigh, de réir a bpolasaithe féin. Íoslódáiltear na leabharlanna ó shuíomh na haipe féin.",
   legalP5: "Teagmháil. Tá cód na haipe poiblí ar GitHub: le haghaidh ceisteanna nó iarratas, úsáid tuairiscí (Issues) an tionscadail.",
+  legalP6: "Fógraíocht. Ar an suíomh foilsithe taispeánann an aip fógraí Google AdSense agus í ag obair agus sa phainéal sábhála. Faigheann Google agus a chomhpháirtithe an seoladh líonra agus sonraí teicniúla an bhrabhsálaí agus, de réir an toilithe a thugann tú i dteachtaireacht Google, féadfaidh siad fianáin agus aitheantóirí a úsáid le haghaidh fógraí pearsantaithe; gan toiliú ní bhíonn na fógraí pearsantaithe. Ní fheiceann na fógraí do chomhaid riamh. Athraítear an toiliú leis an gcnaipe príobháideachta a thaispeánann Google ar an leathanach. Conas a úsáideann Google sonraí: policies.google.com/technologies/partner-sites",
   legalL1: "Úsáideann an aip na leabharlanna agus na clónna seo, gach ceann faoina cheadúnas féin. Níl aon bhaint ag a n-údair leis an aip agus níl siad freagrach aisti; tá na ceadúnais i gcód an tionscadail, san fhillteán vendor.",
   legalFonts: "Clónna",
   legalCode: "Cód foinse na haipe",
@@ -341,5 +342,6 @@
   pzEnd: "Críochnaithe, ceangail",
   pzWait: "Píosaí le ceangal: {n}",
   uniRead: "Ag léamh théacs na bpíosaí…",
-  uniFila: "Níor aimsigh mé féin gach pointe ceangail, mar sin chuir mé na píosaí i ndiaidh a chéile. Ceartaigh na ceangail bhuí leis na saighde."
+  uniFila: "Níor aimsigh mé féin gach pointe ceangail, mar sin chuir mé na píosaí i ndiaidh a chéile. Ceartaigh na ceangail bhuí leis na saighde.",
+  adLabel: "Fógra"
 };
