@@ -194,7 +194,7 @@ Aree: [PRI](#pri-principi) · [MOD](#mod-modalità-pdf--jpg--video--tutto) · [C
 
 ## UI · Aspetto
 - R-UI-01 Mascotte: pressa kawaii con occhioni; ogni tanto strizza gli occhi a caso tra «> <» e sorriso ad arco.
-- R-UI-02 Icone dell'app a tutto campo su giallo unito, mascotte più grande possibile.
+- R-UI-02 Icone dell'app sul modello comune di Ottoteca (app-forge R04, scelta del proprietario tra le proposte del 2026-12-08): mascotte centrata sugli occhi e rifinita (contorno d'inchiostro, ombre, lucido), gradiente pastello, angoli arrotondati; a tutto campo, con la mascotte nella zona sicura, per le icone 192/512 (anche adattive) e per Apple. Fonte: `tools/icona-app/`.
 - R-UI-03 Testata: accanto al logo, in flex, lingua, installazione e le tre icone suoni, fotocamera, condivisione. Le tre icone stanno sempre su una sola riga, anche su telefoni stretti o con caratteri ingranditi.
 - R-UI-04 Numero di versione visibile accanto al titolo, sulla stessa riga del titolo e della parola della modalità, anche al telefono: se non ci sta, il titolo si rimpicciolisce.
 - R-UI-06 Il titolo ha la stessa grandezza in tutte le modalità: è dimensionato sulla parola più lunga del rullo, quindi cambiando modalità non cambia.

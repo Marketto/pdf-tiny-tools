@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Disegno della mascotte: unica fonte per pagina, loader e icone.
 // Dopo ogni modifica: `node tools/build-icons.mjs` rigenera tutto.
 export const INK = "#3b2a4a";
@@ -151,9 +152,12 @@ export function scanSvg() {
     `<g transform="translate(270 50) scale(.52)">${mascot({ hand: true })}</g></svg>`;
 }
 
-export const iconSvg = (scale, rounded = false) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="${rounded ? 104 : 0}" fill="#ffd23f"/>` +
-  `<g transform="translate(256 256) scale(${scale}) translate(-256 -277)">${mascot({ icon: true })}</g></svg>`;
+// Icona dell'app (R04): composta con app-forge sul modello di Ottoteca (proposte del 2026-12-08), dalla mascotte di
+// questo file con rifinitura, gradiente e proporzioni comuni. I tre SVG in tools/icona-app/ sono la sua fonte:
+// arrotondata (icona e favicon), piena con la mascotte nella zona sicura (icone 192/512, anche maskable), piena (Apple).
+// Per rifarla: pagina di proposte in app-forge (skill mascotte-e-icone). `scale` resta per compatibilità.
+const ICONA = name => readFileSync(new URL(`./icona-app/${name}.svg`, import.meta.url), "utf8");
+export const iconSvg = (scale, rounded = false) => ICONA(rounded ? "icon" : scale < 1.1 ? "maskable" : "apple");
 
 // Sagoma per la barra di stato di Android (badge delle notifiche, R-APP-07): bianca su trasparente; il filtro rende
 // trasparenti i tratti scuri (contorni, occhi, bocca), così si riconoscono testa, occhi e pressa.
