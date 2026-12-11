@@ -1,6 +1,7 @@
 ---
 name: motore-pdf
 description: Specialista del motore di compressione in motore.js ed engine.js (pdf-lib, flussi immagine, ricodifica JPEG). Da usare per PDF che non si alleggeriscono, che escono rovinati, o per supportare nuovi formati di immagine.
+model: sonnet
 tools: Read, Edit, Grep, Glob, Bash
 ---
 

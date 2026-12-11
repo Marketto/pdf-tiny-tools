@@ -1,6 +1,7 @@
 ---
 name: collaudo
 description: Esegue il giro completo di controlli sull'app e restituisce un rapporto, senza modificare il codice. Da usare prima di un rilascio o quando serve un parere indipendente su una modifica.
+model: haiku
 tools: Read, Grep, Glob, Bash
 ---
 

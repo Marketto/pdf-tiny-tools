@@ -1,6 +1,7 @@
 ---
 name: traduttore
 description: Rilegge o riscrive i testi di UNA lingua in i18n/ come farebbe un madrelingua. Da usare per rivedere una lingua esistente o prepararne una nuova; lanciarne uno per lingua, anche in parallelo.
+model: sonnet
 tools: Read, Edit, Grep, Bash
 ---
 

@@ -1,6 +1,6 @@
 # Schiaccia PDF (pdf-tiny-tools)
 
-Web app statica che alleggerisce nel browser i PDF (ricomprimendo le immagini che contengono), le foto JPG e i video (ricodifica in HEVC o H.264 con qualità misurata). Le modalità si scambiano dal rullo nel titolo; la quarta, TUTTO, prende insieme PDF, foto e video di una cartella. Il verbo del titolo è un secondo rullo, Schiaccia → Cattura → Compila → Modifica: in Cattura (o dal pulsante della fotocamera), solo per PDF e JPG, fa da scanner con una schermata propria: scatto, angoli e lati proposti, raddrizzamento e pulizia della luce, pagine da sistemare, salvataggio. In Compila trasforma un modulo stampato (PDF o foto, anche direttamente da Cattura) in un PDF compilabile: trova righe, caselle ed etichette, propone i tipi dei campi, si prova e si salva. In Modifica cambia un PDF già fatto: testi (anche delle scansioni, letti con Tesseract) e immagini (spostare, ruotare, raddrizzare, separare più foto dentro un'immagine). Al primo avvio un giro con la mascotte spiega l'app; dopo un aggiornamento con funzioni nuove, un fumetto le presenta. Nessun server, nessuna build, nessun framework: quello che c'è nel repository è quello che viene pubblicato su GitHub Pages.
+Web app statica che alleggerisce nel browser PDF, foto JPG e video; fa anche da scanner (Cattura), rende compilabili i moduli (Compila) e modifica PDF già fatti (Modifica). Nessun server, nessuna build, nessun framework: il repository è il sito pubblicato su GitHub Pages. Cosa fa nel dettaglio: `docs/REQUISITI.md`.
 
 ## Mappa
 
@@ -8,18 +8,18 @@ Web app statica che alleggerisce nel browser i PDF (ricomprimendo le immagini ch
 |---|---|
 | `index.html` | Tutta l'app: markup, CSS e JavaScript in un file solo |
 | `config.js` | Tutte le soglie e i parametri numerici (`window.CONFIG`), commentati con il requisito |
-| `i18n/` | Tutti i testi: un file per lingua (`i18n/it.js`…, 42 lingue, `window.I18N`) e l'elenco `i18n/index.js`; se ne carica solo quella in uso |
-| `motore.js` | Motore riusabile (R-APP-20): compressione di PDF, JPG e video, `window.Motore`; lo usa la pagina e lo usano altre app (SuriClean) |
-| `scansione.js` | Scansione riusabile (R-APP-21): tutto il calcolo di Cattura (bordi, prospettiva, pieghe, ombre, orientamento), lettura delle parole a fasce (R-SCN-37), luce uniforme per l'OCR (R-SCN-38), display retroilluminati (R-SCN-47), Unisci per altre app (`unisciFoto`, R-SCN-48), zero barrato (`zeriBarrati`, R-SCN-49) e i motori di Tesseract, `window.Scansione`; lo usa la pagina e lo usa Kapibo (stesso dominio): non cambiare l'API senza aggiornare anche Kapibo |
-| `sfondo.js` | Lavoro in secondo piano riusabile (R-APP-23): tono muto che tiene viva la pagina su Android e riquadro del lettore, `window.Sfondo`; lo usa la pagina e lo usa Kapibo |
+| `i18n/` | Testi: un file per lingua (42, `window.I18N`) e l'elenco `i18n/index.js` |
+| `motore.js` | Motore riusabile (R-APP-20) di compressione, `window.Motore`, usato anche da altre app |
+| `scansione.js` | Scansione riusabile (R-APP-21): calcolo di Cattura, lettura delle parole, motori di Tesseract, `window.Scansione`; usata anche da altre app sullo stesso dominio: non cambiare l'API senza aggiornarle |
+| `sfondo.js` | Lavoro in secondo piano riusabile (R-APP-23), `window.Sfondo`, usato anche da altre app |
 | `engine.js` | Motore delle immagini di PDF e JPG, eseguito nei worker in parallelo (o nella pagina) |
-| `compila.js` | Compila: ricerca dei campi, schermata e PDF compilabile; scaricato la prima volta che serve, parla con la pagina tramite `window.APP` |
-| `modifica.js` | Modifica: testi e immagini di un PDF già fatto (lettura del contenuto, schermata, PDF modificato); scaricato la prima volta che serve, parla con la pagina tramite `window.APP` |
+| `compila.js` | Compila (campi, schermata, PDF compilabile), scaricato quando serve, parla con la pagina tramite `window.APP` |
+| `modifica.js` | Modifica (testi e immagini di un PDF già fatto), scaricato quando serve, tramite `window.APP` |
 | `compila/` | Dati di Compila: parole chiave per lingua (`lingue/<sigla>.js`) ed elenchi per paese (`paesi/<sigla>.js`), scaricati solo quando servono |
 | `sw.js` | Cache offline (service worker) |
 | `manifest.webmanifest`, `icons/`, `favicon.ico` | Installazione come app |
-| `vendor/` | pdf-lib, JSZip, Mediabunny (video), Tesseract (orientamento e testo delle scansioni) e pdf.js (pagine dei PDF in Compila), copiati così come sono: non modificarli. Si scaricano solo quando servono e restano sul dispositivo tra una versione e l'altra (R-APP-16) |
-| `tools/` | Strumenti di sviluppo (controlli, prova nel browser, icone, `chiama.html` per provare le chiamate da altre app, R-APP-24) |
+| `vendor/` | Librerie copiate così come sono (pdf-lib, JSZip, Mediabunny, Tesseract, pdf.js): non leggerle né modificarle |
+| `tools/` | Strumenti di sviluppo (controlli, prova nel browser, icone, `chiama.html` per le chiamate da altre app) |
 | `tests/` | Prove della logica pura senza browser (`node --test`, R-APP-22) |
 | `.claude/` | Skill e agenti descritti sotto |
 | `docs/` | Requisiti, architettura e guida al lavoro con gli agenti |
