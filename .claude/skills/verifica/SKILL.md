@@ -44,3 +44,5 @@ Dillo esplicitamente nel resoconto, senza darlo per verificato:
 ## Come riferire
 
 Una riga per controllo: cosa hai eseguito, com'è andata. Se qualcosa fallisce riporta il messaggio così com'è. Non scrivere «tutto funziona» se hai eseguito solo il primo livello.
+
+**Pulizia**: a fine attività cancella file temporanei, schermate e report che hai creato e non servono più (restano solo gli archivi voluti).
