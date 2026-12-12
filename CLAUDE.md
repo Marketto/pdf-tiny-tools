@@ -66,7 +66,7 @@ Se una richiesta tocca più righe, fai una cosa alla volta e chiudi sempre con `
 - **I tag non si creano a mano**: basta cambiare `VERSION` (vedi skill `rilascio`).
 - I percorsi nel sito sono relativi (l'app vive sotto `/pdf-tiny-tools/`).
 - Commit e documentazione in italiano.
-- **Pulizia**: file temporanei, report, schermate e copie di prova li cancella a fine attività chi li ha creati (agente, skill, strumento, test), quando non servono più; restano solo gli archivi voluti (es. `docs/proposte/`).
+- **Pulizia**: file temporanei, report, schermate e copie di prova li cancella a fine attività chi li ha creati (agente, skill, strumento, test), quando non servono più; restano solo gli archivi voluti.
 
 ## Comandi
 
