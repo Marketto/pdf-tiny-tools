@@ -1480,6 +1480,22 @@ function flatScan(w){
 }
 function insetQuad(w,m){var W=w.width,H=w.height;m=m==null?.06:m;var q=[[W*m,H*m],[W*(1-m),H*m],[W*(1-m),H*(1-m)],[W*m,H*(1-m)]];return {q:q,mids:projMids(q)}}
 
+/* R-SCN-55: motore della nitidezza (nitido.js), scaricato la prima volta che serve dalla stessa cartella */
+var nitP=null;
+function nitidoLib(){if(G.Nitido)return Promise.resolve(G.Nitido);return nitP||(nitP=loadScript("nitido.js").then(function(){if(!G.Nitido)throw new Error("nitido");return G.Nitido},function(e){nitP=null;throw e}))}
+/* larghezza media della pagina sulla foto (lati in alto e in basso) */
+function quadLarghezza(q){return (Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1])+Math.hypot(q[2][0]-q[3][0],q[2][1]-q[3][1]))/2}
+/* sfocatura della foto in pixel della foto, misurata su un ritaglio al centro della pagina (0 = non si sa o nitida) */
+async function sfocaturaFoto(p){
+  var CN=CFG.nitido,q=p.q,xs=q.map(function(a){return a[0]}),ys=q.map(function(a){return a[1]});
+  var x0=Math.max(0,Math.min.apply(0,xs)),x1=Math.min(p.work.width,Math.max.apply(0,xs)),y0=Math.max(0,Math.min.apply(0,ys)),y1=Math.min(p.work.height,Math.max.apply(0,ys));
+  var L=CN.campione||1200,w=Math.min(L,Math.round((x1-x0)*.7)),h=Math.min(L,Math.round((y1-y0)*.7));
+  if(w<64||h<64)return 0;
+  var cx=Math.round((x0+x1-w)/2),cy=Math.round((y0+y1-h)/2),c=document.createElement("canvas");c.width=w;c.height=h;
+  var g=c.getContext("2d",{willReadFrequently:true});g.drawImage(p.work,cx,cy,w,h,0,0,w,h);
+  var d=g.getImageData(0,0,w,h).data;c.width=c.height=0;
+  var N=await nitidoLib();return N.stima(d,w,h,{campione:L});
+}
 async function costruisci(p,style,hooks){
   hooks=hooks||{};
   /* correzione automatica dei lati (R-SCN-24), tenuta solo se sotto i lati c'è almeno tanto contorno quanto prima (R-SCN-31) */
@@ -1487,15 +1503,27 @@ async function costruisci(p,style,hooks){
   if(p.manual)p.refined=true;
   if(!p.refined){var rf=null;try{rf=refineQuad(p.work,p.q,p.mids);if(rf&&quadScore(p.work,rf.q)<quadScore(p.work,p.q))rf=null}catch(e){rf=null}if(rf){p.q=rf.q;p.mids=rf.mids}p.refined=true}
   /* ombre nette (R-SCN-51), come quella del telefono: la pulizia della luce di Documento e B/N le scurisce ai bordi (alone).
-     Prova su una copia piccola; se la luce è davvero irregolare la pagina si fa naturale, si toglie l'ombra e poi si pulisce */
-  var cv=null;
+     Prova su una copia piccola; se la luce è davvero irregolare la pagina si fa naturale, si toglie l'ombra e poi si pulisce.
+     Nitidezza (R-SCN-55): la sfocatura si misura sulla foto; se c'è, la pagina naturale si rende nitida prima di pulirla */
+  var cv=null,irr=0,sgF=0,CN=CFG.nitido;
   if(style!=="photo"&&!p.manual&&CFG.scan.ombre){
-    try{var pr=await pageCanvas({work:p.work,q:p.q,mids:p.mids,style:"photo",max:800}),irr=luceIrregolare(pr);pr.width=pr.height=0;
-      if(irr>CFG.scan.ombre.soglia){var to=performance.now();
-        cv=await pageCanvas({work:p.work,q:p.q,mids:p.mids,style:"photo",max:p.max});
-        var om=ombreMap(cv);if(om)await shadeApply(cv,om);
-        var cx=cv.getContext("2d",{willReadFrequently:true}),im=cx.getImageData(0,0,cv.width,cv.height);
-        im=await enhance(im,style);cx.putImageData(im,0,0);perf("ombre",to)}
+    try{var pr=await pageCanvas({work:p.work,q:p.q,mids:p.mids,style:"photo",max:800});irr=luceIrregolare(pr);pr.width=pr.height=0}catch(e){irr=0}
+  }
+  if(CN&&CN.cattura!==false){try{sgF=await sfocaturaFoto(p)}catch(e){sgF=0}}
+  var ombra=style!=="photo"&&!p.manual&&CFG.scan.ombre&&irr>CFG.scan.ombre.soglia,sfoca=sgF>=(CN?CN.soglia:99);
+  if(ombra||sfoca){
+    try{var to=performance.now();
+      cv=await pageCanvas({work:p.work,q:p.q,mids:p.mids,style:"photo",max:p.max});
+      if(sfoca){
+        /* σ dalla foto alla scala della pagina (la pagina di solito è più piccola della foto) */
+        var sg=sgF*cv.width/Math.max(1,quadLarghezza(p.q));
+        if(sg>=CN.soglia){var N=await nitidoLib(),cn=cv.getContext("2d",{willReadFrequently:true}),dn=cn.getImageData(0,0,cv.width,cv.height);
+          p.nitido=N.migliora(dn.data,cv.width,cv.height,{sigma:sg,soglia:CN.soglia,iter:CN.iter,fattore:CN.doc.fattore,max:CN.max});cn.putImageData(dn,0,0)}
+      }
+      if(ombra){var om=ombreMap(cv);if(om)await shadeApply(cv,om)}
+      if(style!=="photo"){var cx=cv.getContext("2d",{willReadFrequently:true}),im=cx.getImageData(0,0,cv.width,cv.height);
+        im=await enhance(im,style);cx.putImageData(im,0,0)}
+      perf(ombra?"ombre":"nitido",to);
     }catch(e){cv=null}
   }
   if(!cv)cv=await pageCanvas({work:p.work,q:p.q,mids:p.mids,style:style,max:p.max});
@@ -2171,6 +2199,7 @@ var S={
   shBlur:shBlur,
   shadeMap:shadeMap,
   ombreMap:ombreMap,
+  sfocaturaFoto:sfocaturaFoto,nitidoLib:nitidoLib,
   shadeApply:shadeApply,
   ufAt:ufAt,
   unfoldMap:unfoldMap,

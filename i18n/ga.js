@@ -343,5 +343,10 @@
   pzWait: "Píosaí le ceangal: {n}",
   uniRead: "Ag léamh théacs na bpíosaí…",
   uniFila: "Níor aimsigh mé féin gach pointe ceangail, mar sin chuir mé na píosaí i ndiaidh a chéile. Ceartaigh na ceangail bhuí leis na saighde.",
-  adLabel: "Fógra"
+  adLabel: "Fógra",
+  jNit: "Géaraigh grianghraif doiléire",
+  jNitHint: "Grianghraif dhoiléire amháin: tomhaistear an doiléire agus ceartaítear í roimh an athchomhbhrú. Tógann sé cúpla soicind breise in aghaidh an ghrianghraif.",
+  jNitDone: "níos géire",
+  newsNitT: "Grianghraif níos géire!",
+  newsNitP: "Éiríonn scananna doiléire níos géire leo féin anois. In JPG cas air «Géaraigh grianghraif doiléire» agus deiseoidh mé do ghrianghraif freisin."
 };

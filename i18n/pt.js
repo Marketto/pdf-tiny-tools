@@ -343,5 +343,10 @@
   pzWait: "Pedaços por juntar: {n}",
   uniRead: "A ler o texto dos pedaços…",
   uniFila: "Não encontrei sozinho todos os pontos de união: pus os pedaços em fila. Acerta as junções amarelas com as setas.",
-  adLabel: "Publicidade"
+  adLabel: "Publicidade",
+  jNit: "Tornar nítidas as fotos desfocadas",
+  jNitHint: "Só as fotos desfocadas: mede a desfocagem e corrige-a antes de recomprimir. Demora mais alguns segundos por foto.",
+  jNitDone: "mais nítida",
+  newsNitT: "Fotos mais nítidas!",
+  newsNitP: "As digitalizações desfocadas ficam nítidas sozinhas. Em JPG, liga «Tornar nítidas as fotos desfocadas» e também corrijo as tuas fotos."
 };

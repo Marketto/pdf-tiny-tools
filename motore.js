@@ -140,8 +140,9 @@ async function squeezeJpg(file,o,onPct){
   var tp=performance.now();try{return await squeezeJpg0(file,o,onPct)}finally{perf("jpg",tp)}
 }
 async function squeezeJpg0(file,o,onPct){
-  var r=await runTask({kind:"jpg",file:file,side:o.side,q:o.q,ios:isIOS},null,onPct);
-  return {blob:new Blob([r.bytes],{type:"image/jpeg"}),images:1,changed:1};
+  /* o.nitido (facoltativo, R-JPG-04): opzioni di nitido.js; la foto si rende nitida solo se è sfocata */
+  var r=await runTask({kind:"jpg",file:file,side:o.side,q:o.q,ios:isIOS,nitido:o.nitido||null},null,onPct);
+  return {blob:new Blob([r.bytes],{type:"image/jpeg"}),images:1,changed:1,nitido:r.nitido||null};
 }
 
 async function squeezePdf(file,preset,onPct){

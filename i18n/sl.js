@@ -343,5 +343,10 @@
   pzWait: "Kosi za združitev: {n}",
   uniRead: "Berem besedilo kosov…",
   uniFila: "Nisem sam našel vseh stičišč, zato sem kose postavil v vrsto. Popravi rumene stike s puščicami.",
-  adLabel: "Oglas"
+  adLabel: "Oglas",
+  jNit: "Izostri zamegljene fotografije",
+  jNitHint: "Samo zamegljene fotografije: zameglitev se izmeri in popravi pred ponovnim stiskanjem. Za vsako fotografijo traja nekaj sekund dlje.",
+  jNitDone: "ostrejša",
+  newsNitT: "Ostrejše fotografije!",
+  newsNitP: "Zamegljeni skeni se zdaj izostrijo sami. V JPG vklopi »Izostri zamegljene fotografije« in popravim tudi tvoje fotografije."
 };

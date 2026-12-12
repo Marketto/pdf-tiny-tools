@@ -343,5 +343,10 @@
   pzWait: "Morceaux à assembler : {n}",
   uniRead: "Je lis le texte des morceaux…",
   uniFila: "Je n'ai pas trouvé seul tous les points de raccord : j'ai mis les morceaux à la suite. Ajuste les raccords jaunes avec les flèches.",
-  adLabel: "Publicité"
+  adLabel: "Publicité",
+  jNit: "Rendre nettes les photos floues",
+  jNitHint: "Seulement les photos floues : je mesure le flou et le corrige avant de recompresser. Quelques secondes de plus par photo.",
+  jNitDone: "plus nette",
+  newsNitT: "Des photos plus nettes !",
+  newsNitP: "Les numérisations floues deviennent nettes toutes seules. En JPG, active « Rendre nettes les photos floues » et je corrige aussi tes photos."
 };

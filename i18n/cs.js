@@ -343,5 +343,10 @@
   pzWait: "Kusy ke spojení: {n}",
   uniRead: "Čtu text kusů…",
   uniFila: "Sám jsem nenašel všechna místa spojení, tak jsem kusy seřadil za sebou. Uprav žluté spoje šipkami.",
-  adLabel: "Reklama"
+  adLabel: "Reklama",
+  jNit: "Zaostřit rozmazané fotky",
+  jNitHint: "Jen rozmazané fotky: rozmazání se změří a opraví před novou kompresí. U každé fotky to trvá pár sekund navíc.",
+  jNitDone: "ostřejší",
+  newsNitT: "Ostřejší fotky!",
+  newsNitP: "Rozmazané skeny se teď zaostří samy. V JPG zapni „Zaostřit rozmazané fotky“ a opravím i tvoje fotky."
 };

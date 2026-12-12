@@ -343,5 +343,10 @@
   pzWait: "Bitar att sätta ihop: {n}",
   uniRead: "Jag läser texten på bitarna…",
   uniFila: "Jag hittade inte alla skarvar själv, så jag lade bitarna i rad. Justera de gula skarvarna med pilarna.",
-  adLabel: "Annons"
+  adLabel: "Annons",
+  jNit: "Gör suddiga foton skarpa",
+  jNitHint: "Bara suddiga foton: oskärpan mäts och rättas innan omkomprimeringen. Det tar några sekunder extra per foto.",
+  jNitDone: "skarpare",
+  newsNitT: "Skarpare foton!",
+  newsNitP: "Suddiga skanningar blir nu skarpa av sig själva. I JPG slår du på «Gör suddiga foton skarpa» så fixar jag dina foton också."
 };

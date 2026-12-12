@@ -343,5 +343,10 @@
   pzWait: "Komadi za spajanje: {n}",
   uniRead: "Čitam tekst komada…",
   uniFila: "Nisam sam pronašao sva mjesta spajanja pa sam komade složio u red. Namjesti žute spojeve strelicama.",
-  adLabel: "Oglas"
+  adLabel: "Oglas",
+  jNit: "Izoštri mutne fotografije",
+  jNitHint: "Samo mutne fotografije: zamućenje se izmjeri i ispravi prije ponovnog sažimanja. Za svaku fotografiju treba nekoliko sekundi više.",
+  jNitDone: "oštrija",
+  newsNitT: "Oštrije fotografije!",
+  newsNitP: "Mutna skeniranja sada se sama izoštravaju. U JPG-u uključi „Izoštri mutne fotografije” i popravit ću i tvoje fotografije."
 };

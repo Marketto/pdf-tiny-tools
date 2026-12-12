@@ -343,5 +343,10 @@
   pzWait: "Stukken om samen te voegen: {n}",
   uniRead: "Ik lees de tekst van de stukken…",
   uniFila: "Ik heb niet alle aansluitpunten zelf gevonden, dus ik heb de stukken onder elkaar gezet. Zet de gele naden goed met de pijlen.",
-  adLabel: "Advertentie"
+  adLabel: "Advertentie",
+  jNit: "Wazige foto's verscherpen",
+  jNitHint: "Alleen wazige foto's: de onscherpte wordt gemeten en gecorrigeerd vóór het opnieuw comprimeren. Kost per foto een paar seconden extra.",
+  jNitDone: "scherper",
+  newsNitT: "Scherpere foto's!",
+  newsNitP: "Wazige scans worden nu vanzelf scherper. Zet in JPG «Wazige foto's verscherpen» aan en ik verbeter ook je foto's."
 };

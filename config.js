@@ -125,7 +125,7 @@ window.CONFIG = {
     split: { size: 600, minDiff: 10, noise: 1.5, close: 4, open: 2, minArea: 0.02, fill: 0.88, grow: 10 } },
   /* novità per versione (R-BEN-03): una voce per funzione nuova, con i testi (chiavi <key>T e <key>P) e dove porta «Provalo!».
      Le versioni con sole correzioni non hanno voci: per loro niente fumetti */
-  news: [ { v: "4.0.0", key: "newsFill", go: "fill" }, { v: "4.2.0", key: "newsEdit", go: "edit" }, { v: "4.7.0", key: "newsLook" }, { v: "4.9.0", key: "newsCall" }, { v: "4.10.0", key: "newsJoin", go: "capture" } ],
+  news: [ { v: "4.0.0", key: "newsFill", go: "fill" }, { v: "4.2.0", key: "newsEdit", go: "edit" }, { v: "4.7.0", key: "newsLook" }, { v: "4.9.0", key: "newsCall" }, { v: "4.10.0", key: "newsJoin", go: "capture" }, { v: "4.12.0", key: "newsNit", go: "jpg" } ],
   /* mascotte che reagisce (R-UI-19): quanto resta il fumetto, dopo quanto parla durante un lavoro */
   mascot: { bubbleMs: 2500, waitMs: 8000 },
   /* condizioni d'uso e note legali (R-PRI-06/07): version = versione delle condizioni accettate (cambiandola, la finestra torna una
@@ -135,6 +135,9 @@ window.CONFIG = {
   /* statistiche d'uso anonime (R-PRI-05): codice del sito GoatCounter, scritto qui dal flusso di pubblicazione
      dalla variabile GC_CODE del repository; vuoto = nessun conteggio. host = solo su questo sito, mai in locale */
   stats: { code: "", host: "marketto.github.io" },
+  /* nitidezza (R-JPG-04, R-SCN-55, nitido.js): soglia = σ della sfocatura (px) da cui si corregge; iter = passate di
+     Richardson–Lucy; max = σ massimo usato; fattore = quanto spingere il σ stimato (i documenti reggono un po' di più) */
+  nitido: { soglia: 1.3, iter: 6, max: 4, campione: 1200, cattura: true, doc: { fattore: 1.25 }, jpg: { fattore: 1 } },
   /* R-PRI-08: annunci Google AdSense, solo sul sito pubblicato; gli slot sono quelli delle due unità «display» create in AdSense (vuoti = riquadro assente) */
   ads: { client: "ca-pub-1784664232445762", host: "marketto.github.io", slotLavoro: "", slotRisultati: "" },
   ui: {

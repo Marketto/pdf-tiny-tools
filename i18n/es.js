@@ -343,5 +343,10 @@
   pzWait: "Trozos por unir: {n}",
   uniRead: "Leyendo el texto de los trozos…",
   uniFila: "No he encontrado solo todos los puntos de unión: he puesto los trozos en fila. Ajusta las uniones amarillas con las flechas.",
-  adLabel: "Publicidad"
+  adLabel: "Publicidad",
+  jNit: "Enfocar las fotos borrosas",
+  jNitHint: "Solo las fotos borrosas: mide el desenfoque y lo corrige antes de recomprimir. Tarda unos segundos más por foto.",
+  jNitDone: "más nítida",
+  newsNitT: "¡Fotos más nítidas!",
+  newsNitP: "Los escaneos borrosos ahora se vuelven nítidos solos. En JPG activa «Enfocar las fotos borrosas» y arreglo también tus fotos."
 };

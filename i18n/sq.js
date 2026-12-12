@@ -343,5 +343,10 @@
   pzWait: "Pjesë për t'u bashkuar: {n}",
   uniRead: "Po lexoj tekstin e pjesëve…",
   uniFila: "Nuk i gjeta vetë të gjitha pikat e bashkimit, ndaj i vura pjesët në radhë. Rregulloji bashkimet e verdha me shigjetat.",
-  adLabel: "Reklamë"
+  adLabel: "Reklamë",
+  jNit: "Bëj të qarta fotot e turbullta",
+  jNitHint: "Vetëm fotot e turbullta: mat turbullimin dhe e korrigjon para rikompresimit. Merr disa sekonda më shumë për çdo foto.",
+  jNitDone: "më e qartë",
+  newsNitT: "Foto më të qarta!",
+  newsNitP: "Skanimet e turbullta tani bëhen të qarta vetë. Në JPG ndiz «Bëj të qarta fotot e turbullta» dhe rregulloj edhe fotot e tua."
 };

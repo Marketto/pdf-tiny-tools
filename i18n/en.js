@@ -343,5 +343,10 @@
   pzWait: "Pieces waiting to be joined: {n}",
   uniRead: "Reading the text of the pieces…",
   uniFila: "I couldn't find every joining point on my own, so I lined the pieces up. Fix the yellow joins with the arrows.",
-  adLabel: "Advertisement"
+  adLabel: "Advertisement",
+  jNit: "Sharpen blurry photos",
+  jNitHint: "Only blurry photos: it measures the blur and corrects it before recompressing. It takes a few extra seconds per photo.",
+  jNitDone: "sharper",
+  newsNitT: "Sharper photos!",
+  newsNitP: "Blurry scans now get sharper on their own. In JPG, turn on «Sharpen blurry photos» and I'll fix your photos too."
 };

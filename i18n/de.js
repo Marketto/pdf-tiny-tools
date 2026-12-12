@@ -343,5 +343,10 @@
   pzWait: "Teile zum Zusammensetzen: {n}",
   uniRead: "Ich lese den Text der Teile…",
   uniFila: "Ich habe nicht alle Verbindungsstellen allein gefunden und die Teile untereinander gelegt. Richte die gelben Übergänge mit den Pfeilen aus.",
-  adLabel: "Anzeige"
+  adLabel: "Anzeige",
+  jNit: "Unscharfe Fotos schärfen",
+  jNitHint: "Nur unscharfe Fotos: Die Unschärfe wird gemessen und vor dem Neukomprimieren korrigiert. Dauert pro Foto ein paar Sekunden länger.",
+  jNitDone: "schärfer",
+  newsNitT: "Schärfere Fotos!",
+  newsNitP: "Unscharfe Scans werden jetzt von selbst schärfer. In JPG schaltest du «Unscharfe Fotos schärfen» ein, dann korrigiere ich auch deine Fotos."
 };

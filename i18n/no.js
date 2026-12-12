@@ -343,5 +343,10 @@
   pzWait: "Biter som skal settes sammen: {n}",
   uniRead: "Jeg leser teksten på bitene…",
   uniFila: "Jeg fant ikke alle skjøtene selv, så jeg la bitene etter hverandre. Juster de gule skjøtene med pilene.",
-  adLabel: "Annonse"
+  adLabel: "Annonse",
+  jNit: "Gjør uskarpe bilder skarpe",
+  jNitHint: "Bare uskarpe bilder: uskarpheten måles og rettes før ny komprimering. Det tar noen sekunder ekstra per bilde.",
+  jNitDone: "skarpere",
+  newsNitT: "Skarpere bilder!",
+  newsNitP: "Uskarpe skanninger blir nå skarpe av seg selv. I JPG slår du på «Gjør uskarpe bilder skarpe», så fikser jeg bildene dine også."
 };

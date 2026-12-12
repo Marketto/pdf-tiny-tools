@@ -343,5 +343,10 @@
   pzWait: "Biċċiet li jridu jingħaqdu: {n}",
   uniRead: "Qed naqra t-test tal-biċċiet…",
   uniFila: "Ma sibtx waħdi l-punti kollha fejn jingħaqdu, għalhekk poġġejt il-biċċiet wara xulxin. Irranġa l-għaqdiet sofor bil-vleġeġ.",
-  adLabel: "Reklam"
+  adLabel: "Reklam",
+  jNit: "Agħmel ċari r-ritratti mċajpra",
+  jNitHint: "Ir-ritratti mċajpra biss: titkejjel iċ-ċajpra u tiġi kkoreġuta qabel il-kompressjoni mill-ġdid. Tieħu ftit sekondi aktar għal kull ritratt.",
+  jNitDone: "aktar ċar",
+  newsNitT: "Ritratti aktar ċari!",
+  newsNitP: "L-iskens imċajpra issa jsiru ċari waħedhom. Fil-JPG ixgħel «Agħmel ċari r-ritratti mċajpra» u nirranġa wkoll ir-ritratti tiegħek."
 };

@@ -343,5 +343,10 @@
   pzWait: "Hlutar sem bíða sameiningar: {n}",
   uniRead: "Ég les textann á hlutunum…",
   uniFila: "Ég fann ekki alla samskeytin sjálf(ur), svo ég raðaði hlutunum í röð. Lagaðu gulu samskeytin með örvunum.",
-  adLabel: "Auglýsing"
+  adLabel: "Auglýsing",
+  jNit: "Skerpa óskýrar myndir",
+  jNitHint: "Aðeins óskýrar myndir: óskýrleikinn er mældur og lagaður fyrir endurþjöppun. Tekur nokkrar sekúndur í viðbót á hverja mynd.",
+  jNitDone: "skarpari",
+  newsNitT: "Skarpari myndir!",
+  newsNitP: "Óskýrar skannanir verða nú skarpar af sjálfu sér. Í JPG kveikirðu á «Skerpa óskýrar myndir» og ég laga líka myndirnar þínar."
 };

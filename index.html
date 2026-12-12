@@ -518,6 +518,7 @@ body.act-fill #capMsg,body.act-edit #capMsg{display:block}
 .check input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .check .bx{flex:none;width:30px;height:30px;box-sizing:border-box;border-radius:9px;border:3px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--shade);display:grid;place-items:center;transform:rotate(-4deg);transition:background .15s}
 .check .bx svg{width:20px;height:20px;opacity:0;transition:opacity .15s}
+.check.jNit{margin:14px 0 2px}#optsJpg .hint{margin:4px 0 0}
 .check input:checked+.bx{background:var(--acc-s)}
 .check input:checked+.bx svg{opacity:1}
 .check input:focus-visible+.bx{outline:4px solid var(--acc-s);outline-offset:3px}
@@ -724,6 +725,8 @@ html.cb .ty-pdf,html.cb #optsPdf::before{background:#f5c46b}html.cb .ty-jpg,html
       <label class="lvl"><input type="radio" name="jlvl" id="jlvlMid" value="mid"><span><b data-i18n="mid">Stretta</b><small data-lv="jpg.mid"></small></span></label>
       <label class="lvl"><input type="radio" name="jlvl" id="jlvlHard" value="hard"><span><b data-i18n="hard">Martellata</b><small data-lv="jpg.hard"></small></span></label>
     </div>
+    <label class="check jNit"><input type="checkbox" id="jNit"><span data-i18n="jNit">Rendi nitide le foto sfocate</span></label>
+    <p class="hint" data-i18n="jNitHint">Solo le foto sfocate: misura la sfocatura e la corregge prima di ricomprimere. Ci vuole qualche secondo in più per foto.</p>
     </div>
     <div id="optsVid" hidden>
     <div class="lvls" role="radiogroup" aria-label="Qualità minima" data-i18n-aria="vLvlAria">
@@ -1390,7 +1393,9 @@ function render(){
     if(it.status==="same")side.appendChild(el("span","badge same",t("alreadyMin")));
     if(it.status==="over")side.appendChild(el("span","badge",t("replaced")));
     if(it.status==="done"){
-      side.appendChild(el("span","badge","−"+nf(Math.round((1-it.out.size/it.size)*100))+"%"));
+      var pc=Math.round((1-it.out.size/it.size)*100);
+      side.appendChild(el("span","badge",(pc<0?"+"+nf(-pc):"−"+nf(pc))+"%"));
+      if(it.nitida)side.appendChild(el("span","badge nit",t("jNitDone")));
       done++;inB+=it.size;outB+=it.out.size;
     }
     if(it.status==="kept"){
@@ -1442,7 +1447,10 @@ var poolWidth=MI.poolWidth;
 function squeezeJpg(it,o,onPct){return MI.squeezeJpg(it.file,o,onPct)}
 function squeezePdf(it,preset,onPct){return MI.squeezePdf(it.file,preset,onPct)}
 /* qualità e lato lungo massimo del livello scelto (R-JPG-01); dati dello scatto e profilo colore restano sempre (R-JPG-02) */
-function jpgOpts(){return LV(lvlOf("jlvl")).jpg}
+/* R-JPG-04: con «Rendi nitide le foto sfocate» acceso, le opzioni di nitido.js passano al motore */
+function jpgOpts(){var o=Object.assign({},LV(lvlOf("jlvl")).jpg);if(jNitOn()){var N=CFG.nitido;o.nitido={soglia:N.soglia,iter:N.iter,max:N.max,fattore:N.jpg.fattore,campione:N.campione}}return o}
+function jNitOn(){return lsGet("jNit")==="1"}
+(function(){var c=$("jNit");if(!c)return;c.checked=jNitOn();c.after(checkBx());c.addEventListener("change",function(){lsSet("jNit",c.checked?"1":"0")})})();
 /* PDF: un file alla volta, le sue immagini in parallelo; JPG: più foto insieme (R-APP-09) */
 async function squashList(list,jpg){
   if(!list.length)return;
@@ -1455,7 +1463,9 @@ async function squashList(list,jpg){
       try{
         var last=-1;
         var r=await (jpg?squeezeJpg:squeezePdf)(it,preset,function(p){if(p-last>=5){last=p;it.pct=p;render()}});
-        if(r.blob.size<it.size*(jpg?CFG.jpg.fileKeep:CFG.pdf.fileKeep)){it.out=r.blob;it.status="done";await keepDone(it)}
+        /* una foto resa nitida (R-JPG-04) si tiene anche se non pesa meno: il miglioramento è il motivo del lavoro */
+        it.nitida=!!(r.nitido&&r.nitido.fatto);
+        if(it.nitida||r.blob.size<it.size*(jpg?CFG.jpg.fileKeep:CFG.pdf.fileKeep)){it.out=r.blob;it.status="done";await keepDone(it)}
         else{it.status="same";it.note=r.images?"noGain":"noImages"}
       }catch(e){
         it.status="err";
@@ -3754,6 +3764,8 @@ function tourEnd(go){
   lsSet("tour","1");var v=verNow();if(v!=="dev")lsSet("seen",v);
   turnVerb(false);
   if(go==="fill"||go==="edit"||go==="capture")setTimeout(function(){if(!capOff())setAction(go);else{setMode("pdf").then(function(){setAction(go)})}},300);
+  /* novità della nitidezza (R-JPG-04): porta in JPG, sulla Schiaccia, con l'interruttore in vista */
+  if(go==="jpg")setTimeout(function(){setAction("squash");setMode("jpg").then(function(){var c=$("jNit");if(c)c.scrollIntoView({block:"center",behavior:"smooth"})})},300);
   setTimeout(function(){if(!items.length&&!loading)jobsDialog()},400);
 }
 /* la mascotte del fumetto e della lente: copia di quella della testata, senza gli accessori di Cattura */

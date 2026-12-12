@@ -130,3 +130,29 @@ test("Unisci dal testo (R-SCN-45): parole uguali ai bordi danno lo spostamento, 
   assert.deepEqual(json(SC._uni.parole([{ t: "Coupon", x: 0, y: 0, x1: 9, y1: 9, line: "1" }, { t: "Coupon", x: 0, y: 20, x1: 9, y1: 29, line: "2" }, { t: "Coupon", x: 0, y: 40, x1: 9, y1: 49, line: "3" }, { t: "BANANE", x: 0, y: 60, x1: 9, y1: 69, line: "4" }]).map((w) => w.k)), ["banane"]);
 });
 function Scansione_testo(A, B) { return SC._uni.testoLato(A, B); }
+
+/* nitidezza (R-JPG-04, R-SCN-55): stima della sfocatura su un'immagine finta di bordi netti, sfocata di quantità note */
+const NIT = (() => { const w = { }; w.self = w; vm.runInContext(readFileSync(root + "nitido.js", "utf8"), vm.createContext(w), { filename: "nitido.js" }); return w.Nitido; })();
+function scacchi(W, H, sig) {
+  const Y = new Float32Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) Y[y * W + x] = ((x >> 4) + (y >> 4)) & 1 ? 220 : 40;
+  const B = sig ? NIT._gauss(Y, W, H, sig) : Y, d = new Uint8ClampedArray(W * H * 4);
+  for (let i = 0; i < W * H; i++) { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = B[i]; d[i * 4 + 3] = 255; }
+  return d;
+}
+test("Nitidezza: una foto nitida non si tocca, una sfocata sì", () => {
+  const W = 200, H = 200, a = scacchi(W, H, 0), b = new Uint8ClampedArray(a);
+  const r = NIT.migliora(a, W, H, {});
+  assert.equal(r.fatto, false, `nitida scambiata per sfocata (σ=${r.sigma})`);
+  assert.deepEqual(Array.from(a.slice(0, 400)), Array.from(b.slice(0, 400)));
+  const s = scacchi(W, H, 2.5), r2 = NIT.migliora(s, W, H, {});
+  assert.ok(r2.fatto && r2.sigma > 1.3 && r2.sigma < 4, `σ stimato ${r2.sigma}`);
+});
+test("Nitidezza: la stima cresce con la sfocatura", () => {
+  const W = 200, H = 200, v = [1.5, 2.5, 3.5].map((s) => NIT.stima(scacchi(W, H, s), W, H, {}));
+  assert.ok(v[0] < v[1] && v[1] < v[2], JSON.stringify(v));
+});
+test("Nitidezza: la correzione avvicina la sfocata all'originale", () => {
+  const W = 160, H = 160, ref = scacchi(W, H, 0), s = scacchi(W, H, 2);
+  const err = (d) => { let e = 0; for (let i = 0; i < d.length; i += 4) e += (d[i] - ref[i]) ** 2; return e; };
+  const e0 = err(s); NIT.migliora(s, W, H, { sigma: 2 }); assert.ok(err(s) < e0 * 0.8, `${err(s)} vs ${e0}`);
+});

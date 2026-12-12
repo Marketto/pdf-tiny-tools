@@ -343,5 +343,10 @@
   pzWait: "Pezzi scattati da unire: {n}",
   uniRead: "Leggo il testo dei pezzi…",
   uniFila: "Non ho trovato da solo tutti i punti d'unione: ho messo i pezzi in fila. Sistema le giunte gialle con le frecce.",
-  adLabel: "Pubblicità"
+  adLabel: "Pubblicità",
+  jNit: "Rendi nitide le foto sfocate",
+  jNitHint: "Solo le foto sfocate: misura la sfocatura e la corregge prima di ricomprimere. Ci vuole qualche secondo in più per foto.",
+  jNitDone: "più nitida",
+  newsNitT: "Foto più nitide!",
+  newsNitP: "Le scansioni sfocate diventano più nitide da sole. In JPG accendi «Rendi nitide le foto sfocate» e sistemo anche le tue foto."
 };

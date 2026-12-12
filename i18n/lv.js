@@ -343,5 +343,10 @@
   pzWait: "Gabali savienošanai: {n}",
   uniRead: "Lasu gabalu tekstu…",
   uniFila: "Es pats neatradu visas savienojuma vietas, tāpēc saliku gabalus rindā. Pielāgo dzeltenās šuves ar bultiņām.",
-  adLabel: "Reklāma"
+  adLabel: "Reklāma",
+  jNit: "Padarīt asas izplūdušās fotogrāfijas",
+  jNitHint: "Tikai izplūdušās fotogrāfijas: izplūdums tiek izmērīts un izlabots pirms atkārtotas saspiešanas. Katrai fotogrāfijai vajag dažas sekundes vairāk.",
+  jNitDone: "asāka",
+  newsNitT: "Asākas fotogrāfijas!",
+  newsNitP: "Izplūdušie skenējumi tagad paši kļūst asāki. JPG režīmā ieslēdz «Padarīt asas izplūdušās fotogrāfijas», un es salabošu arī tavas fotogrāfijas."
 };

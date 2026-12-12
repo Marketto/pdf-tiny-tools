@@ -1022,6 +1022,46 @@ for (const [locale, lang, dir] of [["it-IT", "it", "ltr"], ["en-US", "en", "ltr"
   check(errors.length === 0, `Unisci: nessun errore${errors.length ? " → " + errors.join("; ") : ""}`);
   await ctx.close();
 }
+// --- Nitidezza (R-JPG-04, R-SCN-55): in JPG con l'interruttore la foto sfocata si corregge e quella nitida no; in Cattura da sola
+{
+  const errors = [];
+  const ctx = await browser.newContext({ locale: "it-IT", viewport: { width: 400, height: 900 } });
+  const page = await ctx.newPage(); page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(url + "?perf=1#jpg"); await page.waitForTimeout(800);
+  check(await page.locator("#jNit").count() === 1 && await page.evaluate(() => !document.getElementById("jNit").checked), "Nitidezza: interruttore in JPG, spento all'inizio");
+  await page.click("label.jNit");
+  check(await page.evaluate(() => localStorage.getItem("jNit") === "1"), "Nitidezza: l'interruttore si ricorda");
+  await page.evaluate(async () => {
+    const mk = async (nome, sfoca) => { const c = document.createElement("canvas"); c.width = 1600; c.height = 1200; const g = c.getContext("2d");
+      const t = document.createElement("canvas"); t.width = 1600; t.height = 1200; const h = t.getContext("2d"); h.fillStyle = "#f4f1ea"; h.fillRect(0, 0, 1600, 1200); h.fillStyle = "#222";
+      for (let y = 60; y < 1180; y += 46) { h.font = "28px monospace"; h.fillText("SCONTRINO 12,95 RICICLIAMO " + y, 40, y); }
+      for (let i = 0; i < 30; i++) { h.strokeStyle = "#333"; h.lineWidth = 3; h.strokeRect(100 + i * 40, 300 + (i % 5) * 120, 30, 60); }
+      if (sfoca) g.filter = "blur(3px)"; g.drawImage(t, 0, 0);
+      return new File([await new Promise((r) => c.toBlob(r, "image/jpeg", .95))], nome, { type: "image/jpeg" }); };
+    const dt = new DataTransfer(); dt.items.add(await mk("mossa.jpg", true)); dt.items.add(await mk("nitida.jpg", false));
+    const input = document.getElementById("pickFiles"); input.files = dt.files; input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.click("#go");
+  await page.waitForFunction(() => !document.getElementById("total").hidden, null, { timeout: 180000 });
+  const rows = await page.evaluate(() => [...document.querySelectorAll("#rows .row:not(.demo)")].map((r) => r.querySelector(".name").textContent + ":" + [...r.querySelectorAll(".badge")].map((b) => b.textContent).join(",")));
+  check(rows.some((r) => /^mossa\.jpg:.*più nitida/.test(r)) && rows.some((r) => /^nitida\.jpg:/.test(r) && !/più nitida/.test(r)), `Nitidezza JPG: corretta solo la foto sfocata (${rows.join(" | ")})`);
+  await ctx.close();
+  // Cattura: una pagina sfocata su un tavolo scuro si corregge da sola (sessione pulita: niente lavoro da riprendere)
+  const ctx2 = await browser.newContext({ locale: "it-IT", viewport: { width: 400, height: 900 } });
+  const p2 = await ctx2.newPage(); p2.on("pageerror", (e) => errors.push(e.message));
+  await p2.goto(url + "?perf=1#pdf"); await p2.waitForTimeout(800);
+  await p2.click("#actBtn"); await p2.waitForTimeout(800);
+  const b64 = await p2.evaluate(() => { const c = document.createElement("canvas"); c.width = 2000; c.height = 2600; const g = c.getContext("2d"); g.fillStyle = "#2b2f36"; g.fillRect(0, 0, 2000, 2600);
+    const t = document.createElement("canvas"); t.width = 2000; t.height = 2600; const h = t.getContext("2d"); h.fillStyle = "#f6f3ec"; h.fillRect(200, 200, 1600, 2200); h.fillStyle = "#1d1d1d";
+    for (let y = 320; y < 2340; y += 52) { h.font = "32px serif"; h.fillText("Documento di prova con testo sfocato " + y, 280, y); }
+    g.filter = "blur(3.5px)"; g.drawImage(t, 0, 0); return c.toDataURL("image/jpeg", .93).split(",")[1]; });
+  await p2.setInputFiles("#galInput", { name: "sfocata.jpg", mimeType: "image/jpeg", buffer: Buffer.from(b64, "base64") });
+  await p2.waitForFunction(() => window.__cap && __cap.pages.length === 1 && __cap.pages[0].url && document.getElementById("loader").hidden, null, { timeout: 180000 });
+  const nit = await p2.evaluate(() => __cap.pages[0].nitido || null);
+  check(nit && nit.fatto && nit.sigma > 1.3, `Nitidezza Cattura: pagina sfocata corretta da sola (${JSON.stringify(nit)})`);
+  check(errors.length === 0, `Nitidezza: nessun errore${errors.length ? " → " + errors.join("; ") : ""}`);
+  await ctx2.close();
+}
 // --- Pubblicità (R-PRI-08): con ?ads=test i riquadri compaiono nella schermata di lavoro e in «3 · Salva»; in locale nessuna richiesta a Google
 {
   const ctx = await browser.newContext({ locale: "it-IT", viewport: { width: 400, height: 900 } });

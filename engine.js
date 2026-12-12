@@ -82,7 +82,14 @@
     return out;
   }
   function exifSegment(bytes) { return jpgMeta(bytes).exif; }
-  /* una foto: {file, side, q, ios} → {bytes}. Ridisegna entro il lato lungo del livello (0 = misure originali)
+  /* motore della nitidezza (nitido.js, R-JPG-04): nel worker con importScripts, nella pagina con un tag script */
+  var nitP = null, SRC = (typeof document !== "undefined" && document.currentScript && document.currentScript.src) || G.location.href;
+  function nitido() {
+    if (G.Nitido) return Promise.resolve(G.Nitido);
+    if (typeof document === "undefined") { importScripts("nitido.js"); return Promise.resolve(G.Nitido); }
+    return nitP || (nitP = new Promise(function (res, rej) { var sc = document.createElement("script"); sc.src = new URL("nitido.js", SRC).href; sc.onload = function () { res(G.Nitido); }; sc.onerror = function () { nitP = null; rej(new Error("nitido")); }; document.head.appendChild(sc); }));
+  }
+  /* una foto: {file, side, q, ios, nitido} → {bytes, nitido}. Ridisegna entro il lato lungo del livello (0 = misure originali)
      e ricodifica con la qualità del livello (R-JPG-01). */
   async function squeezeJpgFile(o, onPct) {
     var meta = { exif: null, icc: [] };
@@ -97,6 +104,16 @@
     var g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
     g.imageSmoothingQuality = "high"; g.drawImage(bmp, 0, 0, cv.width, cv.height);
     if (bmp.close) bmp.close();
+    /* foto sfocata (R-JPG-04): si misura e, solo se serve, si rende nitida prima di ricomprimere */
+    var nit = null;
+    if (o.nitido) {
+      try {
+        var N = await nitido(), id = g.getImageData(0, 0, cv.width, cv.height);
+        nit = N.migliora(id.data, cv.width, cv.height, o.nitido);
+        if (nit.fatto) g.putImageData(id, 0, 0);
+        id = null;
+      } catch (e) { nit = null; }
+    }
     if (onPct) onPct(50);
     var blob = await jpeg(cv, o.q || 0.82); cv.width = cv.height = 0;
     if (!blob) throw new Error("unreadable");
@@ -108,7 +125,7 @@
       extra.forEach(function (x) { out.set(x, at); at += x.length; });
       out.set(bytes.subarray(2), at); bytes = out;
     }
-    return { bytes: bytes };
+    return { bytes: bytes, nitido: nit };
   }
   /* il worker sa disegnare? (canvas fuori schermo con 2D e JPEG) */
   function canWork() {

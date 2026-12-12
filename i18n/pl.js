@@ -343,5 +343,10 @@
   pzWait: "Kawałki do połączenia: {n}",
   uniRead: "Czytam tekst kawałków…",
   uniFila: "Nie znalazłem sam wszystkich miejsc połączenia, więc ułożyłem kawałki jeden pod drugim. Popraw żółte łączenia strzałkami.",
-  adLabel: "Reklama"
+  adLabel: "Reklama",
+  jNit: "Wyostrz rozmyte zdjęcia",
+  jNitHint: "Tylko rozmyte zdjęcia: rozmycie jest mierzone i poprawiane przed ponowną kompresją. Każde zdjęcie zajmuje kilka sekund dłużej.",
+  jNitDone: "ostrzejsze",
+  newsNitT: "Ostrzejsze zdjęcia!",
+  newsNitP: "Rozmyte skany same stają się ostrzejsze. W JPG włącz „Wyostrz rozmyte zdjęcia”, a poprawię też twoje zdjęcia."
 };

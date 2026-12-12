@@ -343,5 +343,10 @@
   pzWait: "Összeillesztésre váró darabok: {n}",
   uniRead: "Olvasom a darabok szövegét…",
   uniFila: "Nem találtam meg magamtól minden illesztési pontot, ezért egymás alá tettem a darabokat. A sárga illesztéseket igazítsd a nyilakkal.",
-  adLabel: "Hirdetés"
+  adLabel: "Hirdetés",
+  jNit: "Elmosódott fotók élesítése",
+  jNitHint: "Csak az elmosódott fotók: megméri az elmosódást, és újratömörítés előtt kijavítja. Fotónként néhány másodperccel tovább tart.",
+  jNitDone: "élesebb",
+  newsNitT: "Élesebb fotók!",
+  newsNitP: "Az elmosódott beolvasások most maguktól élesednek. JPG-ben kapcsold be az «Elmosódott fotók élesítése» lehetőséget, és a fotóidat is kijavítom."
 };

@@ -343,5 +343,10 @@
   pzWait: "Bagian yang menunggu digabung: {n}",
   uniRead: "Membaca teks potongan…",
   uniFila: "Aku tidak menemukan semua titik sambungan sendiri, jadi potongannya kujajarkan. Rapikan sambungan kuning dengan panah.",
-  adLabel: "Iklan"
+  adLabel: "Iklan",
+  jNit: "Pertajam foto yang buram",
+  jNitHint: "Hanya foto yang buram: keburaman diukur dan diperbaiki sebelum dikompresi ulang. Butuh beberapa detik lebih lama per foto.",
+  jNitDone: "lebih tajam",
+  newsNitT: "Foto lebih tajam!",
+  newsNitP: "Hasil pindaian yang buram kini menjadi tajam sendiri. Di JPG, nyalakan «Pertajam foto yang buram» dan aku perbaiki fotomu juga."
 };

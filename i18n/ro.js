@@ -343,5 +343,10 @@
   pzWait: "Bucăți de unit: {n}",
   uniRead: "Citesc textul bucăților…",
   uniFila: "Nu am găsit singur toate punctele de îmbinare, așa că am pus bucățile la rând. Potrivește îmbinările galbene cu săgețile.",
-  adLabel: "Publicitate"
+  adLabel: "Publicitate",
+  jNit: "Clarifică fotografiile neclare",
+  jNitHint: "Doar fotografiile neclare: neclaritatea se măsoară și se corectează înainte de recomprimare. Durează câteva secunde în plus pe fotografie.",
+  jNitDone: "mai clară",
+  newsNitT: "Fotografii mai clare!",
+  newsNitP: "Scanările neclare devin acum clare singure. În JPG pornește «Clarifică fotografiile neclare» și îți repar și fotografiile."
 };

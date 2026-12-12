@@ -343,5 +343,10 @@
   pzWait: "Birleştirilecek parçalar: {n}",
   uniRead: "Parçaların yazısını okuyorum…",
   uniFila: "Tüm birleşme noktalarını kendim bulamadım, parçaları alt alta dizdim. Sarı birleşimleri oklarla düzelt.",
-  adLabel: "Reklam"
+  adLabel: "Reklam",
+  jNit: "Bulanık fotoğrafları netleştir",
+  jNitHint: "Yalnızca bulanık fotoğraflar: bulanıklık ölçülür ve yeniden sıkıştırmadan önce düzeltilir. Fotoğraf başına birkaç saniye daha sürer.",
+  jNitDone: "daha net",
+  newsNitT: "Daha net fotoğraflar!",
+  newsNitP: "Bulanık taramalar artık kendiliğinden netleşiyor. JPG'de «Bulanık fotoğrafları netleştir»i aç, fotoğraflarını da düzelteyim."
 };

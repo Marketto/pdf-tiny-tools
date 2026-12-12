@@ -343,5 +343,10 @@
   pzWait: "Stykker der venter på at blive sat sammen: {n}",
   uniRead: "Jeg læser teksten på stykkerne…",
   uniFila: "Jeg fandt ikke alle samlingspunkter selv, så jeg har sat stykkerne i række. Ret de gule samlinger med pilene.",
-  adLabel: "Annonce"
+  adLabel: "Annonce",
+  jNit: "Gør slørede fotos skarpe",
+  jNitHint: "Kun slørede fotos: sløringen måles og rettes før genkomprimering. Det tager et par sekunder ekstra pr. foto.",
+  jNitDone: "skarpere",
+  newsNitT: "Skarpere fotos!",
+  newsNitP: "Slørede scanninger bliver nu skarpe af sig selv. I JPG slår du «Gør slørede fotos skarpe» til, så retter jeg også dine fotos."
 };

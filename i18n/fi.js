@@ -343,5 +343,10 @@
   pzWait: "Yhdistettäviä paloja: {n}",
   uniRead: "Luen palojen tekstiä…",
   uniFila: "En löytänyt kaikkia liitoskohtia itse, joten laitoin palat jonoon. Korjaa keltaiset saumat nuolilla.",
-  adLabel: "Mainos"
+  adLabel: "Mainos",
+  jNit: "Terävöitä epätarkat kuvat",
+  jNitHint: "Vain epätarkat kuvat: epätarkkuus mitataan ja korjataan ennen uudelleenpakkausta. Vie muutaman sekunnin lisää kuvaa kohden.",
+  jNitDone: "terävämpi",
+  newsNitT: "Terävämpiä kuvia!",
+  newsNitP: "Epätarkat skannaukset terävöityvät nyt itsestään. Kytke JPG:ssä päälle «Terävöitä epätarkat kuvat», niin korjaan myös kuvasi."
 };

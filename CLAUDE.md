@@ -13,6 +13,7 @@ Web app statica che alleggerisce nel browser PDF, foto JPG e video; fa anche da 
 | `scansione.js` | Scansione riusabile (R-APP-21): calcolo di Cattura, lettura delle parole, motori di Tesseract, `window.Scansione`; usata anche da altre app sullo stesso dominio: non cambiare l'API senza aggiornarle |
 | `sfondo.js` | Lavoro in secondo piano riusabile (R-APP-23), `window.Sfondo`, usato anche da altre app |
 | `engine.js` | Motore delle immagini di PDF e JPG, eseguito nei worker in parallelo (o nella pagina) |
+| `nitido.js` | Nitidezza riusabile (R-JPG-04, R-SCN-55): stima della sfocatura e deconvoluzione su pixel RGBA, `self.Nitido`; la caricano `engine.js` (worker) e `scansione.js` quando serve |
 | `compila.js` | Compila (campi, schermata, PDF compilabile), scaricato quando serve, parla con la pagina tramite `window.APP` |
 | `modifica.js` | Modifica (testi e immagini di un PDF già fatto), scaricato quando serve, tramite `window.APP` |
 | `compila/` | Dati di Compila: parole chiave per lingua (`lingue/<sigla>.js`) ed elenchi per paese (`paesi/<sigla>.js`), scaricati solo quando servono |

@@ -343,5 +343,10 @@
   pzWait: "Ühendamist ootavaid tükke: {n}",
   uniRead: "Loen tükkide teksti…",
   uniFila: "Ma ei leidnud kõiki liitekohti ise, seega panin tükid ritta. Paranda kollased liitekohad nooltega.",
-  adLabel: "Reklaam"
+  adLabel: "Reklaam",
+  jNit: "Teravda udused fotod",
+  jNitHint: "Ainult udused fotod: hägusus mõõdetakse ja parandatakse enne uuesti tihendamist. Võtab foto kohta paar sekundit kauem.",
+  jNitDone: "teravam",
+  newsNitT: "Teravamad fotod!",
+  newsNitP: "Udused skaneeringud muutuvad nüüd ise teravamaks. JPG-s lülita sisse «Teravda udused fotod» ja parandan ka sinu fotod."
 };

@@ -343,5 +343,10 @@
   pzWait: "Dalys, laukiančios sujungimo: {n}",
   uniRead: "Skaitau dalių tekstą…",
   uniFila: "Pats neradau visų sujungimo vietų, todėl sudėjau dalis eile. Sutvarkyk geltonas siūles rodyklėmis.",
-  adLabel: "Reklama"
+  adLabel: "Reklama",
+  jNit: "Paryškinti neryškias nuotraukas",
+  jNitHint: "Tik neryškios nuotraukos: neryškumas išmatuojamas ir pataisomas prieš suspaudžiant iš naujo. Kiekvienai nuotraukai prireikia kelių sekundžių daugiau.",
+  jNitDone: "ryškesnė",
+  newsNitT: "Ryškesnės nuotraukos!",
+  newsNitP: "Neryškūs skenavimai dabar patys tampa ryškesni. JPG režime įjunk „Paryškinti neryškias nuotraukas“ ir pataisysiu ir tavo nuotraukas."
 };
