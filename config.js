@@ -136,8 +136,10 @@ window.CONFIG = {
      dalla variabile GC_CODE del repository; vuoto = nessun conteggio. host = solo su questo sito, mai in locale */
   stats: { code: "", host: "marketto.github.io" },
   /* nitidezza (R-JPG-04, R-SCN-55, nitido.js): soglia = σ della sfocatura (px) da cui si corregge; iter = passate di
-     Richardson–Lucy; max = σ massimo usato; fattore = quanto spingere il σ stimato (i documenti reggono un po' di più) */
-  nitido: { soglia: 1.3, iter: 6, max: 4, campione: 1200, cattura: true, doc: { fattore: 1.25 }, jpg: { fattore: 1 } },
+     Richardson–Lucy; max = σ massimo usato; fattore = quanto spingere il σ stimato (i documenti reggono un po' di più);
+     zone = sfocatura della zona, in frazioni del σ trovato, sotto cui la zona si lascia com'è e sopra cui si corregge
+     del tutto (in mezzo sfuma: soggetti già a fuoco, carta liscia); finestra = raggio minimo (px) della zona */
+  nitido: { soglia: 1.3, iter: 6, max: 4, campione: 1200, zone: [0.35, 0.75], finestra: 6, cattura: true, doc: { fattore: 1.25 }, jpg: { fattore: 1 } },
   /* R-PRI-08: annunci Google AdSense, solo sul sito pubblicato; gli slot sono quelli delle due unità «display» create in AdSense (vuoti = riquadro assente) */
   ads: { client: "ca-pub-1784664232445762", host: "marketto.github.io", slotLavoro: "", slotRisultati: "" },
   ui: {

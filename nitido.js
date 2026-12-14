@@ -9,7 +9,7 @@
      leggero mosso; una foto molto mossa (strisce lunghe in una direzione) migliora poco. */
 (function (G) {
   "use strict";
-  var DEF = { soglia: 1.3, max: 4, iter: 6, banda: 384, campione: 1200, sigmaR: 1, sigma0: 0.7, minBordo: 6, quota: 0.006, forma: "gradino", fattore: 1 };
+  var DEF = { soglia: 1.3, max: 4, iter: 6, banda: 384, campione: 1200, sigmaR: 1, sigma0: 0.7, minBordo: 6, quota: 0.006, forma: "gradino", fattore: 1, zone: [0.35, 0.75], finestra: 6 };
   function opt(o) { var r = {}, k; for (k in DEF) r[k] = DEF[k]; if (o) for (k in o) if (o[k] != null) r[k] = o[k]; return r; }
 
   /* luminanza in virgola mobile di una zona (x0,y0,w,h) dell'immagine di larghezza W */
@@ -108,6 +108,22 @@
     }
     return u;
   }
+  /* peso della correzione pixel per pixel (0–1): stessa risfocatura della stima, ma misurata zona per zona con
+     l'energia dei gradienti (∝ 1/σ per un bordo sfocato di σ: dal rapporto q prima/dopo la risfocatura σ² = σr²/(q²−1)).
+     Dove i bordi sono già più netti della sfocatura trovata (un soggetto a fuoco davanti a uno sfondo sfocato) il peso
+     scende a 0, così la correzione non crea aloni; sulle zone lisce (carta, cielo) il rumore sembra «nitido» e il peso
+     è 0 anche lì, che è giusto: non c'è niente da correggere e il rumore non si gonfia. */
+  function peso(Y0, w, h, se, o) {
+    var n = w * h, t = new Float32Array(n), A = blur(Y0, new Float32Array(n), t, w, h, o.sigma0), B = blur(A, new Float32Array(n), t, w, h, o.sigmaR);
+    var g0 = grad(A, w, h), g1 = grad(B, w, h), i;
+    for (i = 0; i < n; i++) { g0[i] *= g0[i]; g1[i] *= g1[i]; }
+    var fw = Math.max(o.finestra, 3 * se), E0 = blur(g0, A, t, w, h, fw), E1 = blur(g1, B, t, w, h, fw), P = g0, lo = o.zone[0] * se, hi = o.zone[1] * se;
+    for (i = 0; i < n; i++) {
+      var q = E1[i] > 1e-6 ? E0[i] / E1[i] : 99, sb2 = q > 1.0001 ? o.sigmaR * o.sigmaR / (q * q - 1) : 99, sl = Math.sqrt(Math.max(0, sb2 - o.sigma0 * o.sigma0));
+      var u = (sl - lo) / (hi - lo); u = u < 0 ? 0 : u > 1 ? 1 : u; P[i] = u * u * (3 - 2 * u);
+    }
+    return blur(P, g1, t, w, h, Math.max(2, se));
+  }
   /* migliora l'immagine sul posto; restituisce {sigma, fatto} */
   function migliora(d, W, H, o) {
     o = opt(o);
@@ -116,12 +132,12 @@
     var se = Math.min(s * (o.fattore || 1), o.max), M = Math.ceil(Math.min(o.iter, 6) * 3 * se) + 4, B = Math.max(o.banda, 2 * M);
     for (var y0 = 0; y0 < H; y0 += B) {
       var a = Math.max(0, y0 - M), b = Math.min(H, y0 + B + M), h = b - a;
-      var Y = luma(d, W, 0, a, W, h), Y0 = new Float32Array(Y), U = rl(Y, W, h, se, o.iter);
+      var Y = luma(d, W, 0, a, W, h), Y0 = new Float32Array(Y), P = o.zone ? peso(Y0, W, h, se, o) : null, U = rl(Y, W, h, se, o.iter);
       var from = y0 - a, to = Math.min(H, y0 + B) - a;
       for (var y = from; y < to; y++) {
         var p = ((a + y) * W) * 4, j = y * W;
         for (var x = 0; x < W; x++, p += 4, j++) {
-          var dl = U[j] - Y0[j];
+          var dl = U[j] - Y0[j]; if (P) dl *= P[j];
           var r = d[p] + dl, g = d[p + 1] + dl, bb = d[p + 2] + dl;
           d[p] = r < 0 ? 0 : r > 255 ? 255 : r; d[p + 1] = g < 0 ? 0 : g > 255 ? 255 : g; d[p + 2] = bb < 0 ? 0 : bb > 255 ? 255 : bb;
         }
@@ -129,5 +145,5 @@
     }
     return { sigma: s, fatto: true, usato: se };
   }
-  G.Nitido = { stima: stima, migliora: migliora, DEF: DEF, _blur: blur, _gauss: gauss, _rl: rl, _boxes: boxes };
+  G.Nitido = { stima: stima, migliora: migliora, DEF: DEF, _peso: peso, _blur: blur, _gauss: gauss, _rl: rl, _boxes: boxes };
 })(typeof self !== "undefined" ? self : this);

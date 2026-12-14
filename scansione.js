@@ -1518,7 +1518,7 @@ async function costruisci(p,style,hooks){
         /* σ dalla foto alla scala della pagina (la pagina di solito è più piccola della foto) */
         var sg=sgF*cv.width/Math.max(1,quadLarghezza(p.q));
         if(sg>=CN.soglia){var N=await nitidoLib(),cn=cv.getContext("2d",{willReadFrequently:true}),dn=cn.getImageData(0,0,cv.width,cv.height);
-          p.nitido=N.migliora(dn.data,cv.width,cv.height,{sigma:sg,soglia:CN.soglia,iter:CN.iter,fattore:CN.doc.fattore,max:CN.max});cn.putImageData(dn,0,0)}
+          p.nitido=N.migliora(dn.data,cv.width,cv.height,{sigma:sg,soglia:CN.soglia,iter:CN.iter,fattore:CN.doc.fattore,max:CN.max,zone:CN.zone,finestra:CN.finestra});cn.putImageData(dn,0,0)}
       }
       if(ombra){var om=ombreMap(cv);if(om)await shadeApply(cv,om)}
       if(style!=="photo"){var cx=cv.getContext("2d",{willReadFrequently:true}),im=cx.getImageData(0,0,cv.width,cv.height);

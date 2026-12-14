@@ -147,6 +147,13 @@ test("Nitidezza: una foto nitida non si tocca, una sfocata sì", () => {
   const s = scacchi(W, H, 2.5), r2 = NIT.migliora(s, W, H, {});
   assert.ok(r2.fatto && r2.sigma > 1.3 && r2.sigma < 4, `σ stimato ${r2.sigma}`);
 });
+test("Nitidezza: la metà già a fuoco di una foto resta com'è", () => {
+  const W = 240, H = 160, a = scacchi(W, H, 0), b = scacchi(W, H, 3), m = new Uint8ClampedArray(a);
+  for (let i = 0; i < m.length; i += 4) if ((i / 4) % W >= W / 2) for (let c = 0; c < 3; c++) m[i + c] = b[i + c];
+  const c = new Uint8ClampedArray(m); NIT.migliora(c, W, H, { sigma: 3 });
+  let e = 0, n = 0; for (let i = 0; i < c.length; i += 4) if ((i / 4) % W < W / 2 - 24) { e += (c[i] - a[i]) ** 2; n++; }
+  assert.ok(e / n < 4, `la metà nitida è cambiata (errore medio ${(e / n).toFixed(1)})`);
+});
 test("Nitidezza: la stima cresce con la sfocatura", () => {
   const W = 200, H = 200, v = [1.5, 2.5, 3.5].map((s) => NIT.stima(scacchi(W, H, s), W, H, {}));
   assert.ok(v[0] < v[1] && v[1] < v[2], JSON.stringify(v));
