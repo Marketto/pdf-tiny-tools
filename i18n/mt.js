@@ -348,5 +348,7 @@
   jNitHint: "Ir-ritratti mċajpra biss: titkejjel iċ-ċajpra u tiġi kkoreġuta qabel il-kompressjoni mill-ġdid. Tieħu ftit sekondi aktar għal kull ritratt.",
   jNitDone: "aktar ċar",
   newsNitT: "Ritratti aktar ċari!",
-  newsNitP: "L-iskens imċajpra issa jsiru ċari waħedhom. Fil-JPG ixgħel «Agħmel ċari r-ritratti mċajpra» u nirranġa wkoll ir-ritratti tiegħek."
+  newsNitP: "L-iskens imċajpra issa jsiru ċari waħedhom. Fil-JPG ixgħel «Agħmel ċari r-ritratti mċajpra» u nirranġa wkoll ir-ritratti tiegħek.",
+  newsMosT: "Anke r-ritratti mċaqalqa!",
+  newsMosP: "Issa nirranġa wkoll ir-ritratti mċaqalqa, mhux biss dawk barra mill-fokus: nifhem waħdi kif inhu mċajpar ir-ritratt. Jaħdem fl-iskens u fil-JPG b'«Agħmel ċari r-ritratti mċajpra»."
 };

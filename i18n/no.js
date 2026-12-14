@@ -348,5 +348,7 @@
   jNitHint: "Bare uskarpe bilder: uskarpheten måles og rettes før ny komprimering. Det tar noen sekunder ekstra per bilde.",
   jNitDone: "skarpere",
   newsNitT: "Skarpere bilder!",
-  newsNitP: "Uskarpe skanninger blir nå skarpe av seg selv. I JPG slår du på «Gjør uskarpe bilder skarpe», så fikser jeg bildene dine også."
+  newsNitP: "Uskarpe skanninger blir nå skarpe av seg selv. I JPG slår du på «Gjør uskarpe bilder skarpe», så fikser jeg bildene dine også.",
+  newsMosT: "Også ristede bilder!",
+  newsMosP: "Nå retter jeg også ristede bilder, ikke bare de som er ute av fokus: jeg finner selv ut hvordan bildet er uskarpt. Det virker i skanninger og i JPG med «Gjør uskarpe bilder skarpe»."
 };

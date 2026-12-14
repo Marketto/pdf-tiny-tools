@@ -348,5 +348,7 @@
   jNitHint: "Tik neryškios nuotraukos: neryškumas išmatuojamas ir pataisomas prieš suspaudžiant iš naujo. Kiekvienai nuotraukai prireikia kelių sekundžių daugiau.",
   jNitDone: "ryškesnė",
   newsNitT: "Ryškesnės nuotraukos!",
-  newsNitP: "Neryškūs skenavimai dabar patys tampa ryškesni. JPG režime įjunk „Paryškinti neryškias nuotraukas“ ir pataisysiu ir tavo nuotraukas."
+  newsNitP: "Neryškūs skenavimai dabar patys tampa ryškesni. JPG režime įjunk „Paryškinti neryškias nuotraukas“ ir pataisysiu ir tavo nuotraukas.",
+  newsMosT: "Ir sujudintos nuotraukos!",
+  newsMosP: "Dabar taisau ir sujudintas nuotraukas, ne tik nesufokusuotas: pats suprantu, kaip nuotrauka išsiliejusi. Veikia skenuojant ir JPG su „Paryškinti neryškias nuotraukas“."
 };

@@ -348,5 +348,7 @@
   jNitHint: "Csak az elmosódott fotók: megméri az elmosódást, és újratömörítés előtt kijavítja. Fotónként néhány másodperccel tovább tart.",
   jNitDone: "élesebb",
   newsNitT: "Élesebb fotók!",
-  newsNitP: "Az elmosódott beolvasások most maguktól élesednek. JPG-ben kapcsold be az «Elmosódott fotók élesítése» lehetőséget, és a fotóidat is kijavítom."
+  newsNitP: "Az elmosódott beolvasások most maguktól élesednek. JPG-ben kapcsold be az «Elmosódott fotók élesítése» lehetőséget, és a fotóidat is kijavítom.",
+  newsMosT: "A bemozdult fotók is!",
+  newsMosP: "Most már a bemozdult fotókat is javítom, nem csak az életlen fókuszúakat: magam ismerem fel, hogyan homályos a kép. Működik a szkennelésben és JPG-ben a(z) «Elmosódott fotók élesítése» beállítással."
 };

@@ -348,5 +348,7 @@
   jNitHint: "Seulement les photos floues : je mesure le flou et le corrige avant de recompresser. Quelques secondes de plus par photo.",
   jNitDone: "plus nette",
   newsNitT: "Des photos plus nettes !",
-  newsNitP: "Les numérisations floues deviennent nettes toutes seules. En JPG, active « Rendre nettes les photos floues » et je corrige aussi tes photos."
+  newsNitP: "Les numérisations floues deviennent nettes toutes seules. En JPG, active « Rendre nettes les photos floues » et je corrige aussi tes photos.",
+  newsMosT: "Les photos bougées aussi !",
+  newsMosP: "Je corrige maintenant aussi les photos bougées, pas seulement celles mal mises au point : je comprends tout seul comment la photo est floue. Ça marche dans les scans et en JPG avec «Rendre nettes les photos floues»."
 };

@@ -348,5 +348,7 @@
   jNitHint: "Nur unscharfe Fotos: Die Unschärfe wird gemessen und vor dem Neukomprimieren korrigiert. Dauert pro Foto ein paar Sekunden länger.",
   jNitDone: "schärfer",
   newsNitT: "Schärfere Fotos!",
-  newsNitP: "Unscharfe Scans werden jetzt von selbst schärfer. In JPG schaltest du «Unscharfe Fotos schärfen» ein, dann korrigiere ich auch deine Fotos."
+  newsNitP: "Unscharfe Scans werden jetzt von selbst schärfer. In JPG schaltest du «Unscharfe Fotos schärfen» ein, dann korrigiere ich auch deine Fotos.",
+  newsMosT: "Auch verwackelte Fotos!",
+  newsMosP: "Jetzt korrigiere ich auch verwackelte Fotos, nicht nur unscharf fokussierte: Ich erkenne selbst, wie das Foto verschwommen ist. Das gilt für Scans und in JPG mit «Unscharfe Fotos schärfen»."
 };

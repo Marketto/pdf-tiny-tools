@@ -348,5 +348,7 @@
   jNitHint: "Hanya foto yang buram: keburaman diukur dan diperbaiki sebelum dikompresi ulang. Butuh beberapa detik lebih lama per foto.",
   jNitDone: "lebih tajam",
   newsNitT: "Foto lebih tajam!",
-  newsNitP: "Hasil pindaian yang buram kini menjadi tajam sendiri. Di JPG, nyalakan «Pertajam foto yang buram» dan aku perbaiki fotomu juga."
+  newsNitP: "Hasil pindaian yang buram kini menjadi tajam sendiri. Di JPG, nyalakan «Pertajam foto yang buram» dan aku perbaiki fotomu juga.",
+  newsMosT: "Foto goyang juga!",
+  newsMosP: "Sekarang aku juga memperbaiki foto yang goyang, bukan hanya yang tidak fokus: aku sendiri yang mengenali bagaimana foto itu buram. Berlaku di pindaian dan di JPG dengan «Pertajam foto yang buram»."
 };

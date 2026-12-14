@@ -348,5 +348,7 @@
   jNitHint: "Vetëm fotot e turbullta: mat turbullimin dhe e korrigjon para rikompresimit. Merr disa sekonda më shumë për çdo foto.",
   jNitDone: "më e qartë",
   newsNitT: "Foto më të qarta!",
-  newsNitP: "Skanimet e turbullta tani bëhen të qarta vetë. Në JPG ndiz «Bëj të qarta fotot e turbullta» dhe rregulloj edhe fotot e tua."
+  newsNitP: "Skanimet e turbullta tani bëhen të qarta vetë. Në JPG ndiz «Bëj të qarta fotot e turbullta» dhe rregulloj edhe fotot e tua.",
+  newsMosT: "Edhe fotot e lëvizura!",
+  newsMosP: "Tani rregulloj edhe fotot e lëvizura, jo vetëm ato jashtë fokusit: e kuptoj vetë si është e turbullt fotoja. Vlen në skanime dhe në JPG me «Bëj të qarta fotot e turbullta»."
 };

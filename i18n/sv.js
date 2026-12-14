@@ -348,5 +348,7 @@
   jNitHint: "Bara suddiga foton: oskärpan mäts och rättas innan omkomprimeringen. Det tar några sekunder extra per foto.",
   jNitDone: "skarpare",
   newsNitT: "Skarpare foton!",
-  newsNitP: "Suddiga skanningar blir nu skarpa av sig själva. I JPG slår du på «Gör suddiga foton skarpa» så fixar jag dina foton också."
+  newsNitP: "Suddiga skanningar blir nu skarpa av sig själva. I JPG slår du på «Gör suddiga foton skarpa» så fixar jag dina foton också.",
+  newsMosT: "Även skakiga foton!",
+  newsMosP: "Nu rättar jag även skakiga foton, inte bara de som är ur fokus: jag listar själv ut hur bilden är suddig. Det fungerar i skanningar och i JPG med «Gör suddiga foton skarpa»."
 };

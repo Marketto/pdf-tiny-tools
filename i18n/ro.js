@@ -348,5 +348,7 @@
   jNitHint: "Doar fotografiile neclare: neclaritatea se măsoară și se corectează înainte de recomprimare. Durează câteva secunde în plus pe fotografie.",
   jNitDone: "mai clară",
   newsNitT: "Fotografii mai clare!",
-  newsNitP: "Scanările neclare devin acum clare singure. În JPG pornește «Clarifică fotografiile neclare» și îți repar și fotografiile."
+  newsNitP: "Scanările neclare devin acum clare singure. În JPG pornește «Clarifică fotografiile neclare» și îți repar și fotografiile.",
+  newsMosT: "Și fotografiile mișcate!",
+  newsMosP: "Acum repar și fotografiile mișcate, nu doar pe cele nefocalizate: îmi dau seama singur cum e neclară fotografia. Merge la scanări și în JPG cu «Clarifică fotografiile neclare»."
 };

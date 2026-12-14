@@ -348,5 +348,7 @@
   jNitHint: "Solo las fotos borrosas: mide el desenfoque y lo corrige antes de recomprimir. Tarda unos segundos más por foto.",
   jNitDone: "más nítida",
   newsNitT: "¡Fotos más nítidas!",
-  newsNitP: "Los escaneos borrosos ahora se vuelven nítidos solos. En JPG activa «Enfocar las fotos borrosas» y arreglo también tus fotos."
+  newsNitP: "Los escaneos borrosos ahora se vuelven nítidos solos. En JPG activa «Enfocar las fotos borrosas» y arreglo también tus fotos.",
+  newsMosT: "¡También las fotos movidas!",
+  newsMosP: "Ahora arreglo también las fotos movidas, no solo las desenfocadas: entiendo yo solo cómo está borrosa la foto. Funciona en los escaneos y en JPG con «Enfocar las fotos borrosas»."
 };

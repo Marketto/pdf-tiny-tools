@@ -348,5 +348,7 @@
   jNitHint: "Kun slørede fotos: sløringen måles og rettes før genkomprimering. Det tager et par sekunder ekstra pr. foto.",
   jNitDone: "skarpere",
   newsNitT: "Skarpere fotos!",
-  newsNitP: "Slørede scanninger bliver nu skarpe af sig selv. I JPG slår du «Gør slørede fotos skarpe» til, så retter jeg også dine fotos."
+  newsNitP: "Slørede scanninger bliver nu skarpe af sig selv. I JPG slår du «Gør slørede fotos skarpe» til, så retter jeg også dine fotos.",
+  newsMosT: "Også rystede fotos!",
+  newsMosP: "Nu retter jeg også rystede fotos, ikke kun dem uden for fokus: jeg finder selv ud af, hvordan billedet er sløret. Det virker i scanninger og i JPG med «Gør slørede fotos skarpe»."
 };

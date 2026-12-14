@@ -125,7 +125,7 @@ window.CONFIG = {
     split: { size: 600, minDiff: 10, noise: 1.5, close: 4, open: 2, minArea: 0.02, fill: 0.88, grow: 10 } },
   /* novità per versione (R-BEN-03): una voce per funzione nuova, con i testi (chiavi <key>T e <key>P) e dove porta «Provalo!».
      Le versioni con sole correzioni non hanno voci: per loro niente fumetti */
-  news: [ { v: "4.0.0", key: "newsFill", go: "fill" }, { v: "4.2.0", key: "newsEdit", go: "edit" }, { v: "4.7.0", key: "newsLook" }, { v: "4.9.0", key: "newsCall" }, { v: "4.10.0", key: "newsJoin", go: "capture" }, { v: "4.12.0", key: "newsNit", go: "jpg" } ],
+  news: [ { v: "4.0.0", key: "newsFill", go: "fill" }, { v: "4.2.0", key: "newsEdit", go: "edit" }, { v: "4.7.0", key: "newsLook" }, { v: "4.9.0", key: "newsCall" }, { v: "4.10.0", key: "newsJoin", go: "capture" }, { v: "4.12.0", key: "newsNit", go: "jpg" }, { v: "4.13.0", key: "newsMos", go: "jpg" } ],
   /* mascotte che reagisce (R-UI-19): quanto resta il fumetto, dopo quanto parla durante un lavoro */
   mascot: { bubbleMs: 2500, waitMs: 8000 },
   /* condizioni d'uso e note legali (R-PRI-06/07): version = versione delle condizioni accettate (cambiandola, la finestra torna una
@@ -139,7 +139,10 @@ window.CONFIG = {
      Richardson–Lucy; max = σ massimo usato; fattore = quanto spingere il σ stimato (i documenti reggono un po' di più);
      zone = sfocatura della zona, in frazioni del σ trovato, sotto cui la zona si lascia com'è e sopra cui si corregge
      del tutto (in mezzo sfuma: soggetti già a fuoco, carta liscia); finestra = raggio minimo (px) della zona */
-  nitido: { soglia: 1.3, iter: 6, max: 4, campione: 1200, zone: [0.35, 0.75], finestra: 6, cattura: true, doc: { fattore: 1.25 }, jpg: { fattore: 1 } },
+  /* 4.13.0: lavoro = lato della copia su cui si misura la sfocatura (soglia in px di quella copia) e si stima la sua forma
+     (mosso o fuori fuoco); traccia = usare la forma (false = solo la gaussiana di prima); k = lato massimo della forma a
+     1000 px di lavoro; mu = freno della correzione; limite = correzione massima per pixel (livelli di grigio) */
+  nitido: { soglia: 1.2, iter: 6, max: 4, campione: 1200, zone: [0.25, 0.6], finestra: 6, lavoro: 1000, traccia: true, k: 41, mu: 0.004, limite: 60, cattura: true, doc: { fattore: 1.25 }, jpg: { fattore: 1 } },
   /* R-PRI-08: annunci Google AdSense, solo sul sito pubblicato; gli slot sono quelli delle due unità «display» create in AdSense (vuoti = riquadro assente) */
   ads: { client: "ca-pub-1784664232445762", host: "marketto.github.io", slotLavoro: "", slotRisultati: "" },
   ui: {

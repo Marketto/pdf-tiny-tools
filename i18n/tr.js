@@ -348,5 +348,7 @@
   jNitHint: "Yalnızca bulanık fotoğraflar: bulanıklık ölçülür ve yeniden sıkıştırmadan önce düzeltilir. Fotoğraf başına birkaç saniye daha sürer.",
   jNitDone: "daha net",
   newsNitT: "Daha net fotoğraflar!",
-  newsNitP: "Bulanık taramalar artık kendiliğinden netleşiyor. JPG'de «Bulanık fotoğrafları netleştir»i aç, fotoğraflarını da düzelteyim."
+  newsNitP: "Bulanık taramalar artık kendiliğinden netleşiyor. JPG'de «Bulanık fotoğrafları netleştir»i aç, fotoğraflarını da düzelteyim.",
+  newsMosT: "Titrek fotoğraflar da!",
+  newsMosP: "Artık yalnızca odak dışı değil, titrek fotoğrafları da düzeltiyorum: fotoğrafın nasıl bulanık olduğunu kendim anlıyorum. Taramalarda ve JPG'de «Bulanık fotoğrafları netleştir» ile çalışır."
 };

@@ -348,5 +348,7 @@
   jNitHint: "Tikai izplūdušās fotogrāfijas: izplūdums tiek izmērīts un izlabots pirms atkārtotas saspiešanas. Katrai fotogrāfijai vajag dažas sekundes vairāk.",
   jNitDone: "asāka",
   newsNitT: "Asākas fotogrāfijas!",
-  newsNitP: "Izplūdušie skenējumi tagad paši kļūst asāki. JPG režīmā ieslēdz «Padarīt asas izplūdušās fotogrāfijas», un es salabošu arī tavas fotogrāfijas."
+  newsNitP: "Izplūdušie skenējumi tagad paši kļūst asāki. JPG režīmā ieslēdz «Padarīt asas izplūdušās fotogrāfijas», un es salabošu arī tavas fotogrāfijas.",
+  newsMosT: "Arī izkustējušās fotogrāfijas!",
+  newsMosP: "Tagad laboju arī izkustējušās fotogrāfijas, ne tikai nefokusētās: pats saprotu, kā fotogrāfija ir izplūdusi. Darbojas skenējumos un JPG ar «Padarīt asas izplūdušās fotogrāfijas»."
 };

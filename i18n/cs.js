@@ -348,5 +348,7 @@
   jNitHint: "Jen rozmazané fotky: rozmazání se změří a opraví před novou kompresí. U každé fotky to trvá pár sekund navíc.",
   jNitDone: "ostřejší",
   newsNitT: "Ostřejší fotky!",
-  newsNitP: "Rozmazané skeny se teď zaostří samy. V JPG zapni „Zaostřit rozmazané fotky“ a opravím i tvoje fotky."
+  newsNitP: "Rozmazané skeny se teď zaostří samy. V JPG zapni „Zaostřit rozmazané fotky“ a opravím i tvoje fotky.",
+  newsMosT: "I roztřesené fotky!",
+  newsMosP: "Teď opravím i fotky rozmazané pohybem, nejen ty mimo ostření: sám poznám, jak je fotka rozmazaná. Funguje to ve skenech a v JPG s „Zaostřit rozmazané fotky“."
 };

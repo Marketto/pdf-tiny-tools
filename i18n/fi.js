@@ -348,5 +348,7 @@
   jNitHint: "Vain epätarkat kuvat: epätarkkuus mitataan ja korjataan ennen uudelleenpakkausta. Vie muutaman sekunnin lisää kuvaa kohden.",
   jNitDone: "terävämpi",
   newsNitT: "Terävämpiä kuvia!",
-  newsNitP: "Epätarkat skannaukset terävöityvät nyt itsestään. Kytke JPG:ssä päälle «Terävöitä epätarkat kuvat», niin korjaan myös kuvasi."
+  newsNitP: "Epätarkat skannaukset terävöityvät nyt itsestään. Kytke JPG:ssä päälle «Terävöitä epätarkat kuvat», niin korjaan myös kuvasi.",
+  newsMosT: "Myös tärähtäneet kuvat!",
+  newsMosP: "Nyt korjaan myös tärähtäneet kuvat, en vain epätarkkoja: päättelen itse, miten kuva on sumea. Toimii skannauksissa ja JPG:ssä valinnalla «Terävöitä epätarkat kuvat»."
 };

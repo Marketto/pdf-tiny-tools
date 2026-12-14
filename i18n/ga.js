@@ -348,5 +348,7 @@
   jNitHint: "Grianghraif dhoiléire amháin: tomhaistear an doiléire agus ceartaítear í roimh an athchomhbhrú. Tógann sé cúpla soicind breise in aghaidh an ghrianghraif.",
   jNitDone: "níos géire",
   newsNitT: "Grianghraif níos géire!",
-  newsNitP: "Éiríonn scananna doiléire níos géire leo féin anois. In JPG cas air «Géaraigh grianghraif doiléire» agus deiseoidh mé do ghrianghraif freisin."
+  newsNitP: "Éiríonn scananna doiléire níos géire leo féin anois. In JPG cas air «Géaraigh grianghraif doiléire» agus deiseoidh mé do ghrianghraif freisin.",
+  newsMosT: "Grianghraif chreathacha freisin!",
+  newsMosP: "Anois deisím grianghraif chreathacha freisin, ní hamháin cinn atá as fócas: oibrím amach féin cén chaoi a bhfuil an grianghraf doiléir. Oibríonn sé i scananna agus in JPG le «Géaraigh grianghraif doiléire»."
 };

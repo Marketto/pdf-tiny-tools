@@ -348,5 +348,7 @@
   jNitHint: "Tylko rozmyte zdjęcia: rozmycie jest mierzone i poprawiane przed ponowną kompresją. Każde zdjęcie zajmuje kilka sekund dłużej.",
   jNitDone: "ostrzejsze",
   newsNitT: "Ostrzejsze zdjęcia!",
-  newsNitP: "Rozmyte skany same stają się ostrzejsze. W JPG włącz „Wyostrz rozmyte zdjęcia”, a poprawię też twoje zdjęcia."
+  newsNitP: "Rozmyte skany same stają się ostrzejsze. W JPG włącz „Wyostrz rozmyte zdjęcia”, a poprawię też twoje zdjęcia.",
+  newsMosT: "Także poruszone zdjęcia!",
+  newsMosP: "Teraz poprawiam też poruszone zdjęcia, nie tylko nieostre: sam rozpoznaję, jak zdjęcie jest rozmyte. Działa w skanach i w JPG z opcją „Wyostrz rozmyte zdjęcia”."
 };

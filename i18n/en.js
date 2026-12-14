@@ -348,5 +348,7 @@
   jNitHint: "Only blurry photos: it measures the blur and corrects it before recompressing. It takes a few extra seconds per photo.",
   jNitDone: "sharper",
   newsNitT: "Sharper photos!",
-  newsNitP: "Blurry scans now get sharper on their own. In JPG, turn on «Sharpen blurry photos» and I'll fix your photos too."
+  newsNitP: "Blurry scans now get sharper on their own. In JPG, turn on «Sharpen blurry photos» and I'll fix your photos too.",
+  newsMosT: "Shaky photos too!",
+  newsMosP: "Now I also fix shaky photos, not just out-of-focus ones: I work out on my own how the photo is blurred. It works in scans and in JPG with «Sharpen blurry photos»."
 };

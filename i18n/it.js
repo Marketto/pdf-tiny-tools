@@ -348,5 +348,7 @@
   jNitHint: "Solo le foto sfocate: misura la sfocatura e la corregge prima di ricomprimere. Ci vuole qualche secondo in più per foto.",
   jNitDone: "più nitida",
   newsNitT: "Foto più nitide!",
-  newsNitP: "Le scansioni sfocate diventano più nitide da sole. In JPG accendi «Rendi nitide le foto sfocate» e sistemo anche le tue foto."
+  newsNitP: "Le scansioni sfocate diventano più nitide da sole. In JPG accendi «Rendi nitide le foto sfocate» e sistemo anche le tue foto.",
+  newsMosT: "Anche le foto mosse!",
+  newsMosP: "Ora sistemo anche le foto mosse, non solo quelle fuori fuoco: capisco da solo com'è sfocata la foto. Vale nelle scansioni e in JPG con «Rendi nitide le foto sfocate»."
 };

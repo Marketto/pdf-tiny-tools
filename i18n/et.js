@@ -348,5 +348,7 @@
   jNitHint: "Ainult udused fotod: hägusus mõõdetakse ja parandatakse enne uuesti tihendamist. Võtab foto kohta paar sekundit kauem.",
   jNitDone: "teravam",
   newsNitT: "Teravamad fotod!",
-  newsNitP: "Udused skaneeringud muutuvad nüüd ise teravamaks. JPG-s lülita sisse «Teravda udused fotod» ja parandan ka sinu fotod."
+  newsNitP: "Udused skaneeringud muutuvad nüüd ise teravamaks. JPG-s lülita sisse «Teravda udused fotod» ja parandan ka sinu fotod.",
+  newsMosT: "Ka väristatud fotod!",
+  newsMosP: "Nüüd parandan ka liikumisest udused fotod, mitte ainult fookusest väljas olevad: saan ise aru, kuidas foto on udune. Toimib skannides ja JPG-s valikuga «Teravda udused fotod»."
 };

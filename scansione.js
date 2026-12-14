@@ -1483,18 +1483,17 @@ function insetQuad(w,m){var W=w.width,H=w.height;m=m==null?.06:m;var q=[[W*m,H*m
 /* R-SCN-55: motore della nitidezza (nitido.js), scaricato la prima volta che serve dalla stessa cartella */
 var nitP=null;
 function nitidoLib(){if(G.Nitido)return Promise.resolve(G.Nitido);return nitP||(nitP=loadScript("nitido.js").then(function(){if(!G.Nitido)throw new Error("nitido");return G.Nitido},function(e){nitP=null;throw e}))}
-/* larghezza media della pagina sulla foto (lati in alto e in basso) */
-function quadLarghezza(q){return (Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1])+Math.hypot(q[2][0]-q[3][0],q[2][1]-q[3][1]))/2}
-/* sfocatura della foto in pixel della foto, misurata su un ritaglio al centro della pagina (0 = non si sa o nitida) */
+/* sfocatura della pagina sulla foto (riquadro della pagina ridotto al lato `CFG.nitido.lavoro`: la soglia vale in px di
+   quella copia, qualunque sia la risoluzione; 0 = non si sa o nitida). 4.13.0: prima era un ritaglio centrale a piena
+   risoluzione, dove una sfocatura forte (decine di px) non si misurava */
 async function sfocaturaFoto(p){
   var CN=CFG.nitido,q=p.q,xs=q.map(function(a){return a[0]}),ys=q.map(function(a){return a[1]});
   var x0=Math.max(0,Math.min.apply(0,xs)),x1=Math.min(p.work.width,Math.max.apply(0,xs)),y0=Math.max(0,Math.min.apply(0,ys)),y1=Math.min(p.work.height,Math.max.apply(0,ys));
-  var L=CN.campione||1200,w=Math.min(L,Math.round((x1-x0)*.7)),h=Math.min(L,Math.round((y1-y0)*.7));
-  if(w<64||h<64)return 0;
-  var cx=Math.round((x0+x1-w)/2),cy=Math.round((y0+y1-h)/2),c=document.createElement("canvas");c.width=w;c.height=h;
-  var g=c.getContext("2d",{willReadFrequently:true});g.drawImage(p.work,cx,cy,w,h,0,0,w,h);
+  var bw=x1-x0,bh=y1-y0;if(bw<64||bh<64)return 0;
+  var f=Math.min(1,(CN.lavoro||1000)/Math.max(bw,bh)),w=Math.max(32,Math.round(bw*f)),h=Math.max(32,Math.round(bh*f)),c=document.createElement("canvas");c.width=w;c.height=h;
+  var g=c.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";g.drawImage(p.work,x0,y0,bw,bh,0,0,w,h);
   var d=g.getImageData(0,0,w,h).data;c.width=c.height=0;
-  var N=await nitidoLib();return N.stima(d,w,h,{campione:L});
+  var N=await nitidoLib();return N.stima(d,w,h,{campione:CN.campione});
 }
 async function costruisci(p,style,hooks){
   hooks=hooks||{};
@@ -1515,10 +1514,10 @@ async function costruisci(p,style,hooks){
     try{var to=performance.now();
       cv=await pageCanvas({work:p.work,q:p.q,mids:p.mids,style:"photo",max:p.max});
       if(sfoca){
-        /* σ dalla foto alla scala della pagina (la pagina di solito è più piccola della foto) */
-        var sg=sgF*cv.width/Math.max(1,quadLarghezza(p.q));
-        if(sg>=CN.soglia){var N=await nitidoLib(),cn=cv.getContext("2d",{willReadFrequently:true}),dn=cn.getImageData(0,0,cv.width,cv.height);
-          p.nitido=N.migliora(dn.data,cv.width,cv.height,{sigma:sg,soglia:CN.soglia,iter:CN.iter,fattore:CN.doc.fattore,max:CN.max,zone:CN.zone,finestra:CN.finestra});cn.putImageData(dn,0,0)}
+        /* σ già misurata alla scala di lavoro (vale per la pagina come per la foto); nei documenti niente protezione delle
+           zone nitide: la pagina è un piano solo e la protezione scambierebbe carta e lettere per zone nitide */
+        var N=await nitidoLib(),cn=cv.getContext("2d",{willReadFrequently:true}),dn=cn.getImageData(0,0,cv.width,cv.height);
+        p.nitido=N.migliora(dn.data,cv.width,cv.height,{sigma:sgF,soglia:CN.soglia,iter:CN.iter,fattore:CN.doc.fattore,max:CN.max,zone:style==="photo"?CN.zone:false,finestra:CN.finestra,lavoro:CN.lavoro,traccia:CN.traccia,k:CN.k,mu:CN.mu,limite:CN.limite});cn.putImageData(dn,0,0)
       }
       if(ombra){var om=ombreMap(cv);if(om)await shadeApply(cv,om)}
       if(style!=="photo"){var cx=cv.getContext("2d",{willReadFrequently:true}),im=cx.getImageData(0,0,cv.width,cv.height);

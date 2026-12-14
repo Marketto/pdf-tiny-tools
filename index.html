@@ -1448,7 +1448,7 @@ function squeezeJpg(it,o,onPct){return MI.squeezeJpg(it.file,o,onPct)}
 function squeezePdf(it,preset,onPct){return MI.squeezePdf(it.file,preset,onPct)}
 /* qualità e lato lungo massimo del livello scelto (R-JPG-01); dati dello scatto e profilo colore restano sempre (R-JPG-02) */
 /* R-JPG-04: con «Rendi nitide le foto sfocate» acceso, le opzioni di nitido.js passano al motore */
-function jpgOpts(){var o=Object.assign({},LV(lvlOf("jlvl")).jpg);if(jNitOn()){var N=CFG.nitido;o.nitido={soglia:N.soglia,iter:N.iter,max:N.max,fattore:N.jpg.fattore,campione:N.campione,zone:N.zone,finestra:N.finestra}}return o}
+function jpgOpts(){var o=Object.assign({},LV(lvlOf("jlvl")).jpg);if(jNitOn()){var N=CFG.nitido;o.nitido={soglia:N.soglia,iter:N.iter,max:N.max,fattore:N.jpg.fattore,campione:N.campione,zone:N.zone,finestra:N.finestra,lavoro:N.lavoro,traccia:N.traccia,k:N.k,mu:N.mu,limite:N.limite}}return o}
 function jNitOn(){return lsGet("jNit")==="1"}
 (function(){var c=$("jNit");if(!c)return;c.checked=jNitOn();c.after(checkBx());c.addEventListener("change",function(){lsSet("jNit",c.checked?"1":"0")})})();
 /* PDF: un file alla volta, le sue immagini in parallelo; JPG: più foto insieme (R-APP-09) */

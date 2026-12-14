@@ -348,5 +348,7 @@
   jNitHint: "Só as fotos desfocadas: mede a desfocagem e corrige-a antes de recomprimir. Demora mais alguns segundos por foto.",
   jNitDone: "mais nítida",
   newsNitT: "Fotos mais nítidas!",
-  newsNitP: "As digitalizações desfocadas ficam nítidas sozinhas. Em JPG, liga «Tornar nítidas as fotos desfocadas» e também corrijo as tuas fotos."
+  newsNitP: "As digitalizações desfocadas ficam nítidas sozinhas. Em JPG, liga «Tornar nítidas as fotos desfocadas» e também corrijo as tuas fotos.",
+  newsMosT: "As fotos tremidas também!",
+  newsMosP: "Agora também corrijo as fotos tremidas, não só as desfocadas: percebo sozinho como a foto está desfocada. Funciona nas digitalizações e em JPG com «Tornar nítidas as fotos desfocadas»."
 };

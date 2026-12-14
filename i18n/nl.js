@@ -348,5 +348,7 @@
   jNitHint: "Alleen wazige foto's: de onscherpte wordt gemeten en gecorrigeerd vóór het opnieuw comprimeren. Kost per foto een paar seconden extra.",
   jNitDone: "scherper",
   newsNitT: "Scherpere foto's!",
-  newsNitP: "Wazige scans worden nu vanzelf scherper. Zet in JPG «Wazige foto's verscherpen» aan en ik verbeter ook je foto's."
+  newsNitP: "Wazige scans worden nu vanzelf scherper. Zet in JPG «Wazige foto's verscherpen» aan en ik verbeter ook je foto's.",
+  newsMosT: "Ook bewogen foto's!",
+  newsMosP: "Nu verbeter ik ook bewogen foto's, niet alleen onscherp gefocuste: ik zie zelf hoe de foto vaag is. Het werkt in scans en in JPG met «Wazige foto's verscherpen»."
 };

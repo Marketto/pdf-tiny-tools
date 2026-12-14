@@ -348,5 +348,7 @@
   jNitHint: "Samo zamegljene fotografije: zameglitev se izmeri in popravi pred ponovnim stiskanjem. Za vsako fotografijo traja nekaj sekund dlje.",
   jNitDone: "ostrejša",
   newsNitT: "Ostrejše fotografije!",
-  newsNitP: "Zamegljeni skeni se zdaj izostrijo sami. V JPG vklopi »Izostri zamegljene fotografije« in popravim tudi tvoje fotografije."
+  newsNitP: "Zamegljeni skeni se zdaj izostrijo sami. V JPG vklopi »Izostri zamegljene fotografije« in popravim tudi tvoje fotografije.",
+  newsMosT: "Tudi tresene fotografije!",
+  newsMosP: "Zdaj popravim tudi fotografije, zamegljene zaradi tresenja, ne le tistih izven fokusa: sam ugotovim, kako je fotografija zamegljena. Deluje pri skeniranju in v JPG z »Izostri zamegljene fotografije«."
 };

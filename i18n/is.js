@@ -348,5 +348,7 @@
   jNitHint: "Aðeins óskýrar myndir: óskýrleikinn er mældur og lagaður fyrir endurþjöppun. Tekur nokkrar sekúndur í viðbót á hverja mynd.",
   jNitDone: "skarpari",
   newsNitT: "Skarpari myndir!",
-  newsNitP: "Óskýrar skannanir verða nú skarpar af sjálfu sér. Í JPG kveikirðu á «Skerpa óskýrar myndir» og ég laga líka myndirnar þínar."
+  newsNitP: "Óskýrar skannanir verða nú skarpar af sjálfu sér. Í JPG kveikirðu á «Skerpa óskýrar myndir» og ég laga líka myndirnar þínar.",
+  newsMosT: "Líka hreyfðar myndir!",
+  newsMosP: "Nú laga ég líka hreyfðar myndir, ekki bara þær sem eru úr fókus: ég átta mig sjálfur á því hvernig myndin er óskýr. Virkar í skönnun og í JPG með «Skerpa óskýrar myndir»."
 };

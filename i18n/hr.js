@@ -348,5 +348,7 @@
   jNitHint: "Samo mutne fotografije: zamućenje se izmjeri i ispravi prije ponovnog sažimanja. Za svaku fotografiju treba nekoliko sekundi više.",
   jNitDone: "oštrija",
   newsNitT: "Oštrije fotografije!",
-  newsNitP: "Mutna skeniranja sada se sama izoštravaju. U JPG-u uključi „Izoštri mutne fotografije” i popravit ću i tvoje fotografije."
+  newsNitP: "Mutna skeniranja sada se sama izoštravaju. U JPG-u uključi „Izoštri mutne fotografije” i popravit ću i tvoje fotografije.",
+  newsMosT: "I fotografije zamućene pokretom!",
+  newsMosP: "Sada popravljam i fotografije zamućene pokretom, ne samo one izvan fokusa: sam shvatim kako je fotografija mutna. Radi u skeniranju i u JPG-u uz „Izoštri mutne fotografije”."
 };
